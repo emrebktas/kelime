@@ -563,7 +563,44 @@ function gramTopicHtml(t) {
       <div class="ftr-expl">${esc(t.erklaerung_tr || '').replace(/\n/g, '<br>')}</div>
       ${t.beispiele?.length ? `<h3>Örnekler</h3><ul class="ftr-ex">${t.beispiele.map((b) => `<li><span lang="de">${esc(b)}</span>${sayBtn(b)}</li>`).join('')}</ul>` : ''}
       <div class="ftr-actions">${n ? `<button class="primary" data-tr="g-start">Alıştırmalara başla (${n})</button>` : '<span class="muted">Bu konuda alıştırma yok.</span>'}</div>
+    </section>${verbListHtml(t)}`;
+}
+
+/* ---------- Edatlı fiil listesi (verbliste): tablo + listeden boşluk doldurma testi ---------- */
+
+const VL_TEST = 15;
+const vlItems = (t) => (t.verbliste || []).flatMap((g) => g.items || []);
+/** "Er leidet {an} Asthma." → edat vurgulu HTML */
+const vlMark = (s) => esc(s).replace(/\{([^}]*)\}/, '<mark>$1</mark>');
+const vlPlain = (s) => String(s || '').replace(/[{}]/g, '');
+const kasusTag = (k) => `<span class="ftr-kasus ${k === 'Akk' ? 'akk' : 'dat'}">+ ${k === 'Akk' ? 'Akkusativ' : 'Dativ'}</span>`;
+
+function verbListHtml(t) {
+  const all = vlItems(t);
+  if (!all.length) return '';
+  return `<section class="panel ftr-vl">
+      <div class="ftr-sec-head"><h3>Fiil listesi (${all.length})</h3>
+        <button class="primary" data-tr="g-start" data-trv="vl">Listeden test (${Math.min(VL_TEST, all.length)} soru)</button></div>
+      <p class="muted ftr-vl-legend">${kasusTag('Dat')} ${kasusTag('Akk')} Cümlede edat vurgulu.</p>
+      ${t.verbliste.map((g) => `<h4 lang="de">${esc(g.gruppe)}</h4>
+        <ul class="ftr-vl-list">${g.items.map((it) => `<li>
+          <div class="ftr-vl-verb"><b lang="de">${esc(it.verb)} <span class="ftr-vl-p ${it.kasus === 'Akk' ? 'akk' : 'dat'}">${esc(it.praep)}</span></b>${kasusTag(it.kasus)}</div>
+          <div class="ftr-vl-tr muted">${esc(it.tr)}</div>
+          <div class="ftr-vl-bsp"><span lang="de">${vlMark(it.beispiel)}</span>${sayBtn(vlPlain(it.beispiel))}</div>
+        </li>`).join('')}</ul>`).join('')}
+      ${t.kontraste?.length ? `<h4>Aynı fiil, farklı edat</h4><ul class="ftr-vl-kon">${t.kontraste.map((k) => `<li><span><b lang="de">${esc(k.a)}</b> <span class="muted">${esc(k.a_tr)}</span></span><span><b lang="de">${esc(k.b)}</b> <span class="muted">${esc(k.b_tr)}</span></span></li>`).join('')}</ul>` : ''}
     </section>`;
+}
+
+/** Listeden rastgele boşluk doldurma soruları üretir. */
+function vlQuestions(t) {
+  return shuffle(vlItems(t)).slice(0, VL_TEST).map((it) => ({
+    typ: 'cloze',
+    aufgabe: it.beispiel.replace(/\{[^}]*\}/, '___'),
+    loesung: (it.beispiel.match(/\{([^}]*)\}/) || [])[1] || it.praep,
+    optionen: [],
+    erklaerung_tr: `${it.verb} ${it.praep} + ${it.kasus === 'Akk' ? 'Akkusativ' : 'Dativ'}: ${it.tr}.`,
+  }));
 }
 
 /** Seçmeli alıştırmada doğru seçeneğin sırası */
@@ -693,8 +730,10 @@ function gramClick(act, el) {
     case 'g-back': saveGramScore(); g.topicId = null; g.run = null; render(); break;
     case 'g-start': {
       const t = topicOf(g.topicId);
-      if (!t?.uebungen?.length) return;
-      g.run = { items: t.uebungen, i: 0, res: [], draft: '', saved: false };
+      const mode = el.dataset.trv === 'vl' || (el.dataset.trv == null && run?.mode === 'vl') ? 'vl' : '';
+      const items = mode === 'vl' ? (t ? vlQuestions(t) : []) : t?.uebungen;
+      if (!items?.length) return;
+      g.run = { items, mode, i: 0, res: [], draft: '', saved: false };
       render();
       break;
     }

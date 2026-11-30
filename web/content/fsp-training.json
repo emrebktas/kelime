@@ -1130,6 +1130,408 @@
      "optionen": [],
      "erklaerung_tr": "Nesne bir şeyse soru 'wo(r) + Edat': worüber, wogegen, wovor."
     }
+   ],
+   "verbliste": [
+    {
+     "gruppe": "Beschwerden und Anamnese",
+     "items": [
+      {
+       "verb": "leiden",
+       "praep": "an",
+       "kasus": "Dat",
+       "tr": "(bir hastalıktan) muzdarip olmak",
+       "beispiel": "Mein Vater leidet {an} Asthma."
+      },
+      {
+       "verb": "leiden",
+       "praep": "unter",
+       "kasus": "Dat",
+       "tr": "(bir sıkıntı/şikâyetten) çekmek",
+       "beispiel": "Viele Patienten leiden {unter} Mundtrockenheit."
+      },
+      {
+       "verb": "klagen",
+       "praep": "über",
+       "kasus": "Akk",
+       "tr": "-den şikâyet etmek",
+       "beispiel": "Er klagt {über} ein Druckgefühl am Zahn."
+      },
+      {
+       "verb": "sich vorstellen",
+       "praep": "mit",
+       "kasus": "Dat",
+       "tr": "(şikâyetle) başvurmak",
+       "beispiel": "Die Patientin stellt sich {mit} einer Schwellung an der Wange vor."
+      },
+      {
+       "verb": "berichten",
+       "praep": "über",
+       "kasus": "Akk",
+       "tr": "-den bahsetmek, anlatmak",
+       "beispiel": "Sie berichtet {über} nächtliches Zähneknirschen."
+      },
+      {
+       "verb": "fragen",
+       "praep": "nach",
+       "kasus": "Dat",
+       "tr": "-i sormak",
+       "beispiel": "Ich frage Sie jetzt {nach} Ihren Medikamenten."
+      },
+      {
+       "verb": "sich erinnern",
+       "praep": "an",
+       "kasus": "Akk",
+       "tr": "-i hatırlamak",
+       "beispiel": "Können Sie sich {an} die letzte Röntgenaufnahme erinnern?"
+      },
+      {
+       "verb": "allergisch sein",
+       "praep": "gegen",
+       "kasus": "Akk",
+       "tr": "-e alerjisi olmak",
+       "beispiel": "Der Junge ist allergisch {gegen} Latex."
+      },
+      {
+       "verb": "reagieren",
+       "praep": "auf",
+       "kasus": "Akk",
+       "tr": "-e tepki vermek",
+       "beispiel": "Der Zahn reagiert stark {auf} Süßes."
+      },
+      {
+       "verb": "ausstrahlen",
+       "praep": "in",
+       "kasus": "Akk",
+       "tr": "-e yayılmak (ağrı)",
+       "beispiel": "Der Schmerz strahlt {in} die Schläfe aus."
+      },
+      {
+       "verb": "Angst haben",
+       "praep": "vor",
+       "kasus": "Dat",
+       "tr": "-den korkmak",
+       "beispiel": "Viele Kinder haben Angst {vor} dem Bohrer."
+      },
+      {
+       "verb": "erkranken",
+       "praep": "an",
+       "kasus": "Dat",
+       "tr": "-e yakalanmak (hastalık)",
+       "beispiel": "Ihr Bruder ist {an} Hepatitis B erkrankt."
+      },
+      {
+       "verb": "sterben",
+       "praep": "an",
+       "kasus": "Dat",
+       "tr": "-den ölmek",
+       "beispiel": "Die Großmutter ist {an} Krebs gestorben."
+      }
+     ]
+    },
+    {
+     "gruppe": "Untersuchung und Befund",
+     "items": [
+      {
+       "verb": "untersuchen",
+       "praep": "auf",
+       "kasus": "Akk",
+       "tr": "-i (bir bulgu açısından) incelemek",
+       "beispiel": "Wir untersuchen die Zähne {auf} Karies."
+      },
+      {
+       "verb": "sich handeln",
+       "praep": "um",
+       "kasus": "Akk",
+       "tr": "söz konusu olmak",
+       "beispiel": "Hier handelt es sich {um} eine Zyste."
+      },
+      {
+       "verb": "hindeuten",
+       "praep": "auf",
+       "kasus": "Akk",
+       "tr": "-e işaret etmek",
+       "beispiel": "Die Taschentiefen deuten {auf} eine Parodontitis hin."
+      },
+      {
+       "verb": "sprechen",
+       "praep": "für",
+       "kasus": "Akk",
+       "tr": "-i destekler (tanıyı güçlendirir)",
+       "beispiel": "Die Klopfempfindlichkeit spricht {für} eine Entzündung an der Wurzelspitze."
+      },
+      {
+       "verb": "sprechen",
+       "praep": "gegen",
+       "kasus": "Akk",
+       "tr": "-e karşı bulgu olmak (tanıyı zayıflatır)",
+       "beispiel": "Der positive Kältetest spricht {gegen} einen avitalen Zahn."
+      },
+      {
+       "verb": "zusammenhängen",
+       "praep": "mit",
+       "kasus": "Dat",
+       "tr": "-le ilgili olmak",
+       "beispiel": "Das Zahnfleischbluten hängt {mit} der Schwangerschaft zusammen."
+      },
+      {
+       "verb": "abhängen",
+       "praep": "von",
+       "kasus": "Dat",
+       "tr": "-e bağlı olmak",
+       "beispiel": "Das weitere Vorgehen hängt {von} der Diagnose ab."
+      },
+      {
+       "verb": "warten",
+       "praep": "auf",
+       "kasus": "Akk",
+       "tr": "-i beklemek",
+       "beispiel": "Wir warten noch {auf} den Laborbefund."
+      }
+     ]
+    },
+    {
+     "gruppe": "Aufklärung und Beratung",
+     "items": [
+      {
+       "verb": "aufklären",
+       "praep": "über",
+       "kasus": "Akk",
+       "tr": "-i (hastaya) açıklamak, bilgilendirmek",
+       "beispiel": "Vor dem Eingriff kläre ich Sie {über} mögliche Nebenwirkungen auf."
+      },
+      {
+       "verb": "informieren",
+       "praep": "über",
+       "kasus": "Akk",
+       "tr": "-hakkında bilgi vermek",
+       "beispiel": "Wir informieren Sie {über} die Kosten der Behandlung."
+      },
+      {
+       "verb": "raten",
+       "praep": "zu",
+       "kasus": "Dat",
+       "tr": "-i tavsiye etmek",
+       "beispiel": "Wir raten Ihnen {zu} einer professionellen Zahnreinigung."
+      },
+      {
+       "verb": "abraten",
+       "praep": "von",
+       "kasus": "Dat",
+       "tr": "-den vazgeçirmek, önermemek",
+       "beispiel": "Ich rate Ihnen {von} harten Speisen ab."
+      },
+      {
+       "verb": "sich entscheiden",
+       "praep": "für",
+       "kasus": "Akk",
+       "tr": "-i seçmek, -de karar kılmak",
+       "beispiel": "Der Patient hat sich {für} eine Teilprothese entschieden."
+      },
+      {
+       "verb": "sich entscheiden",
+       "praep": "gegen",
+       "kasus": "Akk",
+       "tr": "-e karşı karar vermek",
+       "beispiel": "Sie hat sich {gegen} die Extraktion entschieden."
+      },
+      {
+       "verb": "einverstanden sein",
+       "praep": "mit",
+       "kasus": "Dat",
+       "tr": "-e razı olmak",
+       "beispiel": "Ist der Patient {mit} dem Therapieplan einverstanden?"
+      },
+      {
+       "verb": "rechnen",
+       "praep": "mit",
+       "kasus": "Dat",
+       "tr": "-i beklemek, hesaba katmak",
+       "beispiel": "Nach dem Eingriff müssen Sie {mit} leichten Schmerzen rechnen."
+      },
+      {
+       "verb": "bestehen",
+       "praep": "auf",
+       "kasus": "Dat",
+       "tr": "-de ısrar etmek",
+       "beispiel": "Die Mutter besteht {auf} einem Röntgenbild."
+      }
+     ]
+    },
+    {
+     "gruppe": "Behandlung",
+     "items": [
+      {
+       "verb": "beginnen",
+       "praep": "mit",
+       "kasus": "Dat",
+       "tr": "-e başlamak",
+       "beispiel": "Heute beginnen wir {mit} der Wurzelkanalbehandlung."
+      },
+      {
+       "verb": "versorgen",
+       "praep": "mit",
+       "kasus": "Dat",
+       "tr": "-ile donatmak/tedavi etmek",
+       "beispiel": "Der Zahn wird {mit} einer Teilkrone versorgt."
+      },
+      {
+       "verb": "behandeln",
+       "praep": "mit",
+       "kasus": "Dat",
+       "tr": "-ile tedavi etmek",
+       "beispiel": "Die Aphthen behandeln wir {mit} einem Gel."
+      },
+      {
+       "verb": "befreien",
+       "praep": "von",
+       "kasus": "Dat",
+       "tr": "-den arındırmak",
+       "beispiel": "Die Zahnoberflächen werden {von} Belägen befreit."
+      },
+      {
+       "verb": "bestehen",
+       "praep": "aus",
+       "kasus": "Dat",
+       "tr": "-den oluşmak",
+       "beispiel": "Die Krone besteht {aus} Zirkonoxid."
+      },
+      {
+       "verb": "ersetzen",
+       "praep": "durch",
+       "kasus": "Akk",
+       "tr": "-ile değiştirmek",
+       "beispiel": "Den fehlenden Zahn ersetzen wir {durch} ein Implantat."
+      },
+      {
+       "verb": "verschreiben",
+       "praep": "gegen",
+       "kasus": "Akk",
+       "tr": "-e karşı reçete yazmak",
+       "beispiel": "Ich verschreibe Ihnen ein Mittel {gegen} die Entzündung."
+      },
+      {
+       "verb": "überweisen",
+       "praep": "an",
+       "kasus": "Akk",
+       "tr": "-e sevk etmek",
+       "beispiel": "Wir überweisen den Patienten {an} die Kieferchirurgie."
+      }
+     ]
+    },
+    {
+     "gruppe": "Nach der Behandlung",
+     "items": [
+      {
+       "verb": "verzichten",
+       "praep": "auf",
+       "kasus": "Akk",
+       "tr": "-den vazgeçmek, -i yapmamak",
+       "beispiel": "Bitte verzichten Sie heute {auf} heiße Getränke."
+      },
+      {
+       "verb": "achten",
+       "praep": "auf",
+       "kasus": "Akk",
+       "tr": "-e dikkat etmek",
+       "beispiel": "Achten Sie bitte {auf} regelmäßiges Zähneputzen."
+      },
+      {
+       "verb": "schützen",
+       "praep": "vor",
+       "kasus": "Dat",
+       "tr": "-den korumak",
+       "beispiel": "Eine Versiegelung schützt die Backenzähne {vor} Karies."
+      },
+      {
+       "verb": "führen",
+       "praep": "zu",
+       "kasus": "Dat",
+       "tr": "-e yol açmak",
+       "beispiel": "Rauchen kann {zu} Zahnverlust führen."
+      },
+      {
+       "verb": "sich gewöhnen",
+       "praep": "an",
+       "kasus": "Akk",
+       "tr": "-e alışmak",
+       "beispiel": "Man gewöhnt sich schnell {an} die Zahnspange."
+      },
+      {
+       "verb": "sich erholen",
+       "praep": "von",
+       "kasus": "Dat",
+       "tr": "-den sonra toparlanmak",
+       "beispiel": "Der Patient hat sich gut {von} der Operation erholt."
+      },
+      {
+       "verb": "sich melden",
+       "praep": "bei",
+       "kasus": "Dat",
+       "tr": "-e haber vermek, başvurmak",
+       "beispiel": "Bei Fieber melden Sie sich bitte sofort {bei} uns."
+      },
+      {
+       "verb": "danken",
+       "praep": "für",
+       "kasus": "Akk",
+       "tr": "-için teşekkür etmek",
+       "beispiel": "Wir danken Ihnen {für} Ihre Geduld."
+      }
+     ]
+    },
+    {
+     "gruppe": "Im Arzt-Arzt-Gespräch",
+     "items": [
+      {
+       "verb": "ausgehen",
+       "praep": "von",
+       "kasus": "Dat",
+       "tr": "-i varsaymak",
+       "beispiel": "Wir gehen {von} einer Fraktur des Zahnes aus."
+      },
+      {
+       "verb": "denken",
+       "praep": "an",
+       "kasus": "Akk",
+       "tr": "-i düşünmek (ayırıcı tanı)",
+       "beispiel": "Bei diesem Befund denke ich auch {an} eine Zyste."
+      },
+      {
+       "verb": "abgrenzen",
+       "praep": "von",
+       "kasus": "Dat",
+       "tr": "-den ayırmak (ayırıcı tanı)",
+       "beispiel": "Eine Gingivitis muss {von} einer Parodontitis abgegrenzt werden."
+      },
+      {
+       "verb": "bitten",
+       "praep": "um",
+       "kasus": "Akk",
+       "tr": "-i rica etmek",
+       "beispiel": "Ich bitte Sie {um} eine zweite Meinung."
+      }
+     ]
+    }
+   ],
+   "kontraste": [
+    {
+     "a": "leiden an",
+     "a_tr": "kalıcı bir hastalık (an Diabetes)",
+     "b": "leiden unter",
+     "b_tr": "rahatsız eden şikâyet/durum (unter Stress)"
+    },
+    {
+     "a": "bestehen aus",
+     "a_tr": "malzeme, içerik",
+     "b": "bestehen auf",
+     "b_tr": "bir şeyi mutlaka istemek, ısrar"
+    },
+    {
+     "a": "sprechen für",
+     "a_tr": "tanıyı olası kılar",
+     "b": "sprechen gegen",
+     "b_tr": "tanıyı olası olmaktan çıkarır"
+    }
    ]
   }
  ],

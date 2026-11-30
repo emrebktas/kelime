@@ -162,3 +162,23 @@
   .ftr-miss { columns: 1; }
   .ftr-given { margin-left: 0; width: 100%; }
 }
+
+/* ---------- Edatlı fiil listesi ---------- */
+.ftr-vl { margin-top: var(--sp-3); }
+.ftr-vl h4 { margin: var(--sp-4) 0 var(--sp-2); padding-bottom: var(--sp-1); border-bottom: 1px solid var(--border-strong); }
+.ftr-vl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; }
+.ftr-vl-list { list-style: none; margin: 0; padding: 0; }
+.ftr-vl-list li { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 2px var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--border); }
+.ftr-vl-verb { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); }
+.ftr-vl-tr { grid-column: 1; font-size: var(--fs-xs); }
+.ftr-vl-bsp { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: var(--sp-1); }
+.ftr-vl-bsp mark { background: var(--warning-soft); color: inherit; font-weight: 600; padding: 0 3px; border-radius: var(--r-sm); }
+.ftr-vl-p.dat, .ftr-kasus.dat { color: var(--info); }
+.ftr-vl-p.akk, .ftr-kasus.akk { color: var(--danger); }
+.ftr-kasus { font-size: var(--fs-xs); font-weight: 600; border: 1px solid currentColor; border-radius: 999px; padding: 0 var(--sp-2); white-space: nowrap; }
+.ftr-vl-kon { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.ftr-vl-kon li { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius); }
+@media (max-width: 640px) {
+  .ftr-vl-list li, .ftr-vl-kon li { grid-template-columns: 1fr; }
+  .ftr-vl-bsp { grid-column: 1; grid-row: auto; }
+}
