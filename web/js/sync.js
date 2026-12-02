@@ -598,6 +598,16 @@ export const chatMessages = (other, before = null, limit = 50) =>
 export const sendMessage = async (to, body) => (await chatRpc('send_message', { p_to: to, p_body: body }))?.[0] || null;
 export const markChatRead = (other) => chatRpc('mark_chat_read', { p_other: other });
 export const chatUnread = () => chatRpc('chat_unread');
+// Sohbeti sadece kendin için temizler. SQL çalıştırılmadıysa false döner (mesajlaşma kapanmaz).
+export async function clearChat(other) {
+  if (!session) return false;
+  const { error } = await client.rpc('clear_chat', { p_other: other });
+  if (error) {
+    if (isMissingFn(error)) return false;
+    throw new Error(message(error));
+  }
+  return true;
+}
 
 /* ------------------------------------------------------------------ paylaşım ve geçmiş */
 

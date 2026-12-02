@@ -3580,6 +3580,28 @@ function closeThread() {
   renderContacts();
 }
 
+// Sohbeti sadece kendin için temizler; karşı taraf mesajları görmeye devam eder
+async function clearThread() {
+  const peer = chat.peer;
+  if (!peer) return;
+  const name = contactOf(peer)?.display_name || chat.peerName || 'bu kişi';
+  const ok = await confirmBox(`${name} ile olan tüm mesajlar senin tarafında silinecek. Karşı taraf mesajları görmeye devam eder.`,
+    { ok: 'Temizle', danger: true, title: 'Sohbeti temizle' });
+  if (!ok || chat.peer !== peer) return;
+  try {
+    if (!(await sync.clearChat(peer))) {
+      toast('Sohbet temizleme sunucuda henüz kurulmadı (sohbet_temizle SQL dosyası çalıştırılmalı).', 'error', 5000);
+      return;
+    }
+  } catch (e) { toast(`Temizlenemedi: ${e.message}`, 'error'); return; }
+  if (chat.peer !== peer) return;
+  Object.assign(chat, { msgs: chat.msgs.filter((m) => m.pending), hasMore: false });
+  renderMessages(true);
+  const c = contactOf(peer);
+  if (c) { Object.assign(c, { last_body: null, last_at: null, unread: 0 }); renderContacts(); }
+  toast('Sohbet temizlendi.');
+}
+
 function renderThreadHead() {
   const head = $('#chat-head');
   if (!head) return;
@@ -3588,7 +3610,8 @@ function renderThreadHead() {
   head.innerHTML = `
     <button type="button" class="icon-btn chat-back" data-act="chat-back" aria-label="Kişilere dön">${ICON.back}</button>
     <span class="avatar sm">${initialOf(name)}</span>
-    <b>${esc(name)}</b>`;
+    <b>${esc(name)}</b>
+    <button type="button" class="icon-btn chat-clear" data-act="chat-clear" title="Sohbeti temizle" aria-label="Sohbeti temizle">${ICON.trash}</button>`;
   // Kişi listesinde varsa ve artık ortak deste yoksa sadece okunur
   const readonly = !!c && !c.can_send;
   $('#chat-compose')?.classList.toggle('hidden', readonly);
@@ -4833,6 +4856,7 @@ document.addEventListener('click', (e) => {
         break;
       case 'chat-back': closeThread(); break;
       case 'chat-more': await loadOlderMessages(); break;
+      case 'chat-clear': await clearThread(); break;
       case 'essay-new': newEssayModal(); break;
       case 'essay-timer': {
         const t = ESSAY_TASKS[$('#es-task')?.value] || ESSAY_TASKS.task2;
