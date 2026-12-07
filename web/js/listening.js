@@ -234,6 +234,9 @@ export function leaveListening() {
 
 /* ---- sınav akışı */
 
+/** Deneme sınavı Listening bölümünü buradan başlatır (sınav modu, ilk part'tan ya da yarıda kalan part'tan). */
+export function startListeningExam(fromPart) { startExam(fromPart); }
+
 function startExam(fromPart) {
   const t = curTest();
   if (!t) return;
@@ -269,6 +272,8 @@ function onEnded() {
 function finishExam() {
   stopAudio();
   saveMeta({ _examPart: undefined });
+  // deneme sınavındaysa sonucu deneme akışı kaydeder ve sonraki bölüme geçer
+  if (C.onExamDone?.(curTest())) return;
   if (!C.reading.checked) C.checkReading();
   renderBar();
 }
@@ -312,7 +317,7 @@ function renderBar() {
           <h2>${ic('headphones')} Nasıl çözmek istersin?</h2>
           <div class="ls-modes">
             <button type="button" data-ls="exam"><b>Sınav modu</b><span>Dört part bir kez, durdurmadan çalar. Sonunda 2 dakika gözden geçirme süresi var.</span></button>
-            <button type="button" data-ls="practice"><b>Pratik modu</b><span>Sesi durdurup geri sarabilir, part'lar arasında gezebilirsin.</span></button>
+            ${C.mockActive?.() ? '' : `<button type="button" data-ls="practice"><b>Pratik modu</b><span>Sesi durdurup geri sarabilir, part'lar arasında gezebilirsin.</span></button>`}
           </div>
           <p class="muted">Her iki modda da transkript, cevaplar kontrol edildikten sonra açılır.</p>
         </div>`;
@@ -376,7 +381,9 @@ export function onBarClick(e) {
   if (!t) return;
   if (act === 'exam') { startExam(0); return; }
   if (act === 'resume') { startExam(Number(btn.dataset.part) || 0); return; }
-  if (act === 'practice') { saveMeta({ _mode: 'practice' }); renderBar(); loadPart(t, C.reading.part, { prompt: true }); return; }
+  if (act === 'practice') {
+    if (C.mockActive?.()) return; // denemede pratik modu yok
+    saveMeta({ _mode: 'practice' }); renderBar(); loadPart(t, C.reading.part, { prompt: true }); return; }
   if (act === 'pick') { pickRoot().then((h) => { if (h && modeOf() !== 'exam') loadPart(t, Math.max(0, L.part)); else { L.error = null; renderBar(); } }); return; }
   if (L.exam || L.reviewTimer) return;
   const a = audioEl();
