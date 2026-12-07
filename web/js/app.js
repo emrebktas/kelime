@@ -4318,12 +4318,12 @@ function readingImportModal() {
       PDF'teki bir testi uygulamanın okuma biçimine (JSON) çevirip buradan ekleyebilirsin.</p>
     <div class="rd-import">
       <button type="button" class="primary" data-ri="pdf">${ic('doc')} PDF'den oluştur</button>
-      <button type="button" data-ri="file">JSON dosyası seç</button>
+      <button type="button" data-ri="file" title="Birden fazla dosya aynı anda seçilebilir">JSON dosyası seç</button>
       <button type="button" data-ri="sample">${ic('flask')} Örnek testi ekle</button>
       <button type="button" data-ri="prompt" title="PDF'i JSON'a çevirmesi için bir yapay zekâya verilecek komut">${ic('clipboard')} PDF → JSON komutunu kopyala</button>
     </div>
     <label>ya da JSON'u buraya yapıştır<textarea name="json" rows="5" placeholder='{"format": "kelime-reading", "title": "...", "parts": [ ... ]}'></textarea></label>
-    <input type="file" accept=".json,application/json" hidden id="ri-file">
+    <input type="file" accept=".json,application/json" multiple hidden id="ri-file">
     <div class="modal-actions">
       <button type="button" data-close>Vazgeç</button>
       <button type="submit" class="primary">Ekle</button>
@@ -4348,8 +4348,9 @@ function readingImportModal() {
     }
   });
   $('#ri-file', form).addEventListener('change', async (e) => {
-    const file = e.target.files?.[0];
-    if (file) add(await file.text());
+    const files = [...(e.target.files || [])];
+    if (files.length === 1) add(await files[0].text());
+    else if (files.length) { closeModal(); addReadingFiles(await Promise.all(files.map((f) => f.text()))); }
   });
 }
 
@@ -4363,6 +4364,29 @@ function addReading(text) {
   const noKey = allQuestions(content).filter((q) => !hasKey(q)).reduce((a, q) => a + qCount(q), 0);
   toast(`“${r.title}” eklendi: ${content.parts.length} part, ${totalQuestions(content)} soru${noKey ? ` (${noKey} sorunun cevap anahtarı yok)` : ''}.`, 'success', 5000);
   openReading(r.id);
+}
+
+/** Birden fazla okuma testi dosyasını ekler; aynı başlıklı test zaten varsa atlar. */
+function addReadingFiles(texts) {
+  const have = new Set(store.listReadings().map((t) => t.title));
+  let added = 0;
+  let skipped = 0;
+  const errors = [];
+  for (const text of texts) {
+    let content;
+    try { content = normalizeReading(text, { lenient: true }); } catch (e) {
+      errors.push(e instanceof SyntaxError ? 'JSON okunamadı' : e.message);
+      continue;
+    }
+    if (content.kind === 'listening') { errors.push(`“${content.title}” bir listening testi; Listening bölümünden ekle`); continue; }
+    if (have.has(content.title)) { skipped++; continue; }
+    store.createReading(content);
+    have.add(content.title);
+    added++;
+  }
+  const msg = `${added} test eklendi${skipped ? `, ${skipped} test zaten vardı` : ''}.${errors.length ? ` Eklenemeyen: ${errors.join('; ')}` : ''}`;
+  toast(msg, errors.length ? 'error' : 'success', errors.length ? 8000 : 4000);
+  showReadings();
 }
 
 const READING_PROMPT = `Ekteki IELTS Academic Reading testini aşağıdaki JSON biçimine çevir. Sadece JSON döndür.
