@@ -7,6 +7,7 @@ import { initGerman, showGerman, germanBack, germanKey } from './german.js';
 import { initListening, showListenings, isListening, onOpen as listeningOpen, onPart as listeningPart, onBarClick as listeningBarClick, onBarInput as listeningBarInput, listeningKey, leaveListening, examRunning as listeningExamRunning, beforeCheck as listeningBeforeCheck } from './listening.js';
 import { svg, ICON, ic } from './icons.js';
 import { normalizeWriting } from './mock-core.js';
+import { initMock, showMocks, resumeMock, mockActive, mockActAllowed, mockBack, mockAct, mockNavBack, onReadingOpen as mockReadingOpen, onListeningDone } from './mock.js';
 
 // Android uygulaması (Capacitor) içinde mi çalışıyoruz? Orada bazı işler yerel eklentilerle yapılır.
 const Cap = window.Capacitor;
@@ -390,7 +391,9 @@ function renderSidebar() {
   $('#nav-decks')?.classList.toggle('active', ['decks', 'deck', 'study'].includes(state.view));
   document.body.classList.toggle('in-study', state.view === 'study');
   // Telefonda alttaki sekme çubuğu tam ekran gereken görünümlerde gizlenir
-  document.body.classList.toggle('focus-view', ['study', 'reading', 'essay', 'fsp-run', 'speaking-run'].includes(state.view));
+  document.body.classList.toggle('focus-view', ['study', 'reading', 'essay', 'fsp-run', 'speaking-run', 'mock-writing'].includes(state.view));
+  document.body.classList.toggle('mock-on', mockActive()); // deneme sürerken kenar çubuğu ve menü gizli
+  $('#nav-mock')?.classList.toggle('active', String(state.view).startsWith('mock'));
   $('#nav-essays')?.classList.toggle('active', ['essays', 'essay', 'phrases', 'criteria'].includes(state.view));
   const onListening = state.view === 'listenings' || (state.view === 'reading' && isListening(store.getReading(state.readingId)));
   $('#nav-reading')?.classList.toggle('active', !onListening && ['readings', 'reading'].includes(state.view));
@@ -3193,6 +3196,19 @@ async function readEssayFigure(id, img) {
   return { sig, notes: res.notes || '', model: res.model || '', error: res.error || '' };
 }
 
+/** Bir yazının IELTS raporunu ister ve kaydeder (Task 1'de önce görsel okunur). Deneme sınavı da kullanır. */
+async function essayReportFor(id) {
+  const e = store.getEssay(id);
+  if (!e) throw new Error('Yazı bulunamadı.');
+  if (!sync.user()) throw new Error('IELTS analizi için giriş yapman gerekiyor.');
+  // Academic Task 1: önce görsel ayrı istekte okunur (aynı görsel için sonuç saklanır), sonra analiz
+  const img = e.task === 'task1' ? store.getEssayImage(e.id) : '';
+  const figure = img ? await readEssayFigure(e.id, img) : null;
+  const report = await sync.aiEssayReport({ task: e.task, prompt: e.prompt, body: e.body, targetWords: essayTargetWords(), figure });
+  store.saveEssayReport(e.id, report);
+  return report;
+}
+
 async function runEssayReport() {
   if (reportBusy) return;
   state.flushEssay?.();
@@ -3221,11 +3237,7 @@ async function runEssayReport() {
   const box = $('#es-report');
   if (box) box.innerHTML = `<div class="panel es-report-wait">${ic('grad')} Yazın IELTS ölçütlerine göre değerlendiriliyor. Bu genelde 20-60 saniye sürer; bu sırada yazmaya devam edebilirsin.</div>`;
   try {
-    // Academic Task 1: önce görsel ayrı istekte okunur (aynı görsel için sonuç saklanır), sonra analiz
-    const img = e.task === 'task1' ? store.getEssayImage(e.id) : '';
-    const figure = img ? await readEssayFigure(e.id, img) : null;
-    const report = await sync.aiEssayReport({ task: e.task, prompt: e.prompt, body: e.body, targetWords: essayTargetWords(), figure });
-    store.saveEssayReport(e.id, report);
+    const report = await essayReportFor(e.id);
     const here = state.view === 'essay' && state.essayId === e.id;
     if (here) {
       renderEssayReport();
@@ -4421,6 +4433,7 @@ Kurallar: soru numaraları testteki gibi 1–40; "matching" için seçenek liste
 function openReading(id) {
   const t = store.getReading(id);
   if (!t) return showReadings();
+  if (t.content.kind === 'writing') return showMocks(); // Writing soruları deneme sınavında açılır
   leaveStudy();
   state.view = 'reading';
   state.readingId = id;
@@ -4509,6 +4522,7 @@ function openReading(id) {
   if (c.kind === 'listening') listeningOpen(t);
   renderReadingMarks();
   renderReadingBar();
+  mockReadingOpen(t); // denemedeki testse kontroller gizlenir, deneme çubuğu eklenir
 }
 
 function readingGroupHtml(g, answers) {
@@ -4776,6 +4790,8 @@ function onRemoteChange() {
       showReadings();
     } else if (state.view === 'listenings') {
       showListenings();
+    } else if (state.view === 'mocks') {
+      showMocks();
     } else if (state.view === 'decks') {
       showDecks();
     } else if (state.view === 'fsp' || state.view === 'fsp-run') {
@@ -4821,6 +4837,12 @@ function toggleDeckMenu(open) {
   if (open) m.querySelector('button')?.focus({ preventScroll: true });
 }
 
+/** Deneme sürerken tıklanan öğe izinli mi? data-deck / data-essay / data-reading gezinmeleri de kapalı. */
+function mockAllowedEl(el) {
+  if (!mockActive()) return true;
+  return !el.dataset.deck && !el.dataset.essay && !el.dataset.reading && !el.dataset.card && mockActAllowed(el.dataset.act);
+}
+
 document.addEventListener('click', (e) => {
   // Deste menüsü: ⚙ dışında bir yere (ya da bir seçeneğe) tıklanınca kapanır
   if (deckMenuOpen() && !e.target.closest('[data-act=deck-menu]')) toggleDeckMenu(false);
@@ -4831,6 +4853,8 @@ document.addEventListener('click', (e) => {
   }
   const el = e.target.closest('[data-act], [data-deck], [data-card], [data-essay], [data-reading]');
   if (!el || (el.closest('#modal-root') && !el.dataset.act)) return;
+  if (!mockAllowedEl(el)) return; // deneme sürerken gezinme kilitli
+  if (el.dataset.act?.startsWith('mock-')) return guard(() => mockAct(el.dataset.act, el));
   if (el.dataset.deck) return guard(() => openDeck(el.dataset.deck));
   if (el.dataset.essay) return guard(() => openEssay(el.dataset.essay));
   if (el.dataset.reading) return guard(() => openReading(el.dataset.reading));
@@ -4872,6 +4896,7 @@ document.addEventListener('click', (e) => {
       case 'essays': showEssays(); break;
       case 'readings': flushReading(); showReadings(); break;
       case 'listenings': flushReading(); showListenings(); break;
+      case 'mocks': flushReading(); showMocks(); break;
       case 'test-list': flushReading(); showTestList(); break;
       case 'listening-import': $('#ls-file')?.click(); break;
       case 'fsp': await showFsp(); break;
@@ -5049,6 +5074,14 @@ document.addEventListener('keydown', (e) => {
   const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
   const key = e.key.toLowerCase();
 
+  // Deneme sürerken kısayollar ve Esc ile çıkış yok (yazı alanından çıkmak dışında)
+  if (mockBack()) {
+    if (e.key === 'Escape' && typing) document.activeElement.blur();
+    if (e.ctrlKey && (key === 'n' || key === 'o' || key === 's')) e.preventDefault();
+    return;
+  }
+  if ((state.view === 'mocks' || state.view === 'mock-result') && e.key === 'Escape' && !typing) { mockNavBack(); return; }
+
   if (e.ctrlKey && key === 'n') { e.preventDefault(); deckForm(); return; }
   if (e.ctrlKey && key === 'o') { e.preventDefault(); guard(() => importFlow(state.view === 'home' ? null : state.deckId)); return; }
 
@@ -5164,7 +5197,9 @@ async function init() {
     renderSidebar, setTitle, leaveStudy, refreshDecks, showHome });
   initSpeaking({ $, $$, main, state, prefs, savePrefs, sync, ICON, toast, openModal, confirmBox, setTitle, leaveStudy, renderSidebar, showHome });
   initGerman({ $, $$, main, state, ICON, toast, speak, setTitle, leaveStudy, renderSidebar, showHome });
-  initListening({ store, state, main, reading, confirmBox, checkReading, renderReadingBar, showReadingPart, toast, setTitle, leaveStudy, renderSidebar, normalizeReading, readingItemHtml, openReading });
+  initListening({ store, state, main, reading, confirmBox, checkReading, renderReadingBar, showReadingPart, toast, setTitle, leaveStudy, renderSidebar, normalizeReading, readingItemHtml, openReading,
+    onExamDone: onListeningDone, mockActive });
+  initMock({ store, state, main, reading, confirmBox, toast, setTitle, leaveStudy, renderSidebar, showHome, normalizeReading, openReading, readingResult, flushReading, essayReportFor });
   store.onRemoteChange(onRemoteChange);
   sync.setPresenceProvider(() => (timer.status === 'running' ? Math.floor((Date.now() - liveSec() * 1000) / 1000) : null));
   sync.onStatus(() => renderAccount());
@@ -5180,7 +5215,7 @@ async function init() {
   // Önce cihazdaki verilerle hemen aç. Senkron arka planda başlar: oturumun süresi dolmuşken
   // çevrimdışıysak Supabase oturumu yenilemeyi uzun süre dener; arayüz bunu beklememeli.
   refreshDecks();
-  showHome(); // açılışta (ve F5'te) her zaman ana sayfa
+  if (!resumeMock()) showHome(); // açılışta (ve F5'te) ana sayfa; süren deneme varsa kaldığı yer
   setInterval(checkUnread, 30_000);
   addEventListener('focus', () => checkUnread());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUnread(); });
@@ -5199,6 +5234,8 @@ async function init() {
     // Android geri tuşu: önce pencere/menü kapanır, sonra bir üst ekrana dönülür, en son uygulamadan çıkılır
     NativeApp.addListener('backButton', () => {
       if (modalOpen()) closeModal();
+      else if (mockBack()) { /* deneme sürerken geri tuşu bir şey yapmaz */ }
+      else if (mockNavBack()) { /* deneme sayfalarında bir üst ekran */ }
       else if (document.body.classList.contains('menu-open')) document.body.classList.remove('menu-open');
       else if (state.view === 'study') backToDeck();
       else if (state.view === 'chat' && chat.peer) closeThread();

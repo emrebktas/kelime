@@ -1,0 +1,64 @@
+/* IELTS deneme sınavı (mock.js) */
+
+/* Deneme sürerken kenar çubuğu, mobil menü ve alt sekme çubuğu yok */
+body.mock-on #sidebar, body.mock-on #rail-hot, body.mock-on #scrim, body.mock-on #topbar [data-act="menu"] { display: none !important; }
+body.mock-on #app { grid-template-columns: 1fr; }
+body.mock-on #main { padding-bottom: 0; }
+
+/* Test sayfasında denemenin dışındaki kontroller gizli (renderReadingBar yeniden yazsa da) */
+.rd-page.mk-exam [data-act="test-list"],
+.rd-page.mk-exam #rd-timer-btn,
+.rd-page.mk-exam #rd-check,
+.rd-page.mk-exam .rd-bar .menu-wrap { display: none !important; }
+.mk-inbar { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+.mk-time { font-variant-numeric: tabular-nums; font-size: var(--fs-lg); min-width: 4.5ch; text-align: right; }
+.mk-time.warn { color: var(--danger); }
+
+/* liste */
+.mk-rules { margin-bottom: var(--sp-5); }
+.mk-rules ul { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); color: var(--muted); }
+.mk-rules li { margin: var(--sp-1) 0; }
+.mk-h { font-size: var(--fs-lg); margin: var(--sp-5) 0 var(--sp-3); }
+.mk-sets { display: grid; gap: var(--sp-2); }
+.mk-set { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-3) var(--sp-4); }
+.mk-set-title { min-width: 180px; }
+.mk-chips { display: inline-flex; gap: var(--sp-1); flex: 1; flex-wrap: wrap; }
+.mk-chip { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); font-weight: 600; padding: 2px 8px; border-radius: var(--r-full); }
+.mk-chip svg { width: 12px; height: 12px; }
+.mk-chip.ok { background: var(--success-soft); color: var(--good); }
+.mk-chip.miss { background: var(--hover); color: var(--muted); }
+.mk-miss { font-size: var(--fs-sm); }
+
+/* Writing ekranı */
+#main:has(> .mk-write) { overflow: hidden; }
+.mk-write { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.mk-tasks { flex: 1; min-height: 0; overflow: auto; padding: var(--sp-4); }
+.mk-task { display: grid; gap: var(--sp-4); height: 100%; }
+.mk-task[hidden] { display: none; }
+@media (min-width: 900px) { .mk-task { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.mk-prompt { overflow: auto; }
+.mk-prompt-text { white-space: pre-wrap; line-height: 1.55; margin-bottom: var(--sp-3); }
+.mk-prompt img { display: block; max-width: 100%; height: auto; border-radius: var(--r-sm); }
+.mk-editor { display: flex; flex-direction: column; min-height: 50vh; }
+.mk-editor textarea { flex: 1; resize: none; font-size: var(--fs-lg); line-height: 1.6; padding: var(--sp-3) var(--sp-4); }
+.mk-count { font-size: var(--fs-sm); margin-top: var(--sp-1); text-align: right; }
+.mk-count.low { color: var(--warning); }
+.mk-tabs small { font-weight: 500; color: var(--muted); }
+
+/* sonuç */
+.mk-status { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+.mk-status.warn { background: var(--warning-soft); }
+.mk-overall { display: flex; align-items: baseline; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.mk-overall b { font-family: var(--font-display); font-size: 44px; line-height: 1; }
+.mk-cards { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.mk-card { display: flex; flex-direction: column; gap: var(--sp-1); }
+.mk-band { font-family: var(--font-display); font-size: var(--fs-2xl); }
+.mk-sub { font-size: var(--fs-sm); }
+.mk-links { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-top: var(--sp-2); }
+.mk-note { font-size: var(--fs-sm); margin-top: var(--sp-4); }
+
+@media (max-width: 760px) {
+  .mk-hide-sm { display: none; }
+  .mk-tasks { padding: var(--sp-3); }
+}
