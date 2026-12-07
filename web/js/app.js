@@ -4,6 +4,7 @@ import { nowSec } from './srs.js';
 import { initFsp, showFsp, fspBack, fspRemote, flushFsp } from './fsp.js';
 import { initSpeaking, showSpeaking, speakingBack, leaveSpeaking } from './speaking.js';
 import { initGerman, showGerman, germanBack, germanKey } from './german.js';
+import { initListening, showListenings, isListening } from './listening.js';
 import { svg, ICON, ic } from './icons.js';
 
 // Android uygulaması (Capacitor) içinde mi çalışıyoruz? Orada bazı işler yerel eklentilerle yapılır.
@@ -390,7 +391,9 @@ function renderSidebar() {
   // Telefonda alttaki sekme çubuğu tam ekran gereken görünümlerde gizlenir
   document.body.classList.toggle('focus-view', ['study', 'reading', 'essay', 'fsp-run', 'speaking-run'].includes(state.view));
   $('#nav-essays')?.classList.toggle('active', ['essays', 'essay', 'phrases', 'criteria'].includes(state.view));
-  $('#nav-reading')?.classList.toggle('active', ['readings', 'reading'].includes(state.view));
+  const onListening = state.view === 'listenings' || (state.view === 'reading' && isListening(store.getReading(state.readingId)));
+  $('#nav-reading')?.classList.toggle('active', !onListening && ['readings', 'reading'].includes(state.view));
+  $('#nav-listening')?.classList.toggle('active', onListening);
   $('#nav-fsp')?.classList.toggle('active', ['fsp', 'fsp-run'].includes(state.view));
   $('#nav-speaking')?.classList.toggle('active', String(state.view).startsWith('speaking'));
   $('#nav-german')?.classList.toggle('active', String(state.view).startsWith('german'));
@@ -3977,6 +3980,8 @@ const READING_TYPES = ['tfng', 'ynng', 'mcq', 'mcq_multi', 'matching', 'gap', 's
 const TFNG = { tfng: ['TRUE', 'FALSE', 'NOT GIVEN'], ynng: ['YES', 'NO', 'NOT GIVEN'] };
 // Academic Reading: doğru sayısı → band (yaklaşık, resmi dönüşüm tablolarına göre)
 const READING_BANDS = [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]];
+// Listening (40 soru): doğru sayısı → band
+const LISTENING_BANDS = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [11, 4], [8, 3.5], [6, 3], [4, 2.5]];
 const reading = { id: null, part: 0, saveTimer: null, checked: false, pane: 'text', answers: {} };
 
 const qKey = (q) => (Array.isArray(q.n) ? q.n.join('-') : String(q.n));
@@ -4051,12 +4056,33 @@ function readingResult(content, answers) {
   }
   const total = qs.reduce((a, q) => a + qCount(q), 0);
   const scaled = Math.round((score / Math.max(total, 1)) * 40); // 40 soruluk teste göre
-  const band = total >= 30 ? (READING_BANDS.find(([min]) => scaled >= min)?.[1] ?? 2) : null;
+  const bands = content.kind === 'listening' ? LISTENING_BANDS : READING_BANDS;
+  const band = total >= 30 ? (bands.find(([min]) => scaled >= min)?.[1] ?? 2) : null;
   return { score, total, band, marks, at: Math.floor(Date.now() / 1000) };
 }
 const correctText = (q) => (Array.isArray(q.answer) ? q.answer.join(', ') : String(q.answer).split('/')[0]);
 
 /* ---- liste sayfası */
+
+/** Okuma ve Listening listelerindeki test kartı. */
+function readingItemHtml(t) {
+  let total = 0;
+  try { total = totalQuestions(t.content); } catch { /* bozuk içerik */ }
+  // _mode gibi alt çizgiyle başlayan alanlar cevap değil (Listening modu vb.)
+  const done = Object.entries(t.answers || {}).filter(([k, v]) => !k.startsWith('_') && (Array.isArray(v) ? v.length : String(v).trim())).length;
+  return `<button class="essay-item" data-reading="${t.id}">
+    <span class="ei-title">${esc(t.title)}</span>
+    <span class="ei-meta"><span class="badge">${t.content.kind === 'listening' ? `${ic('headphones')} Listening · ` : ''}${(t.content.parts || []).length} part · ${total} soru</span>
+      ${t.result ? `<span class="ei-ok">${t.result.score}/${t.result.total} doğru${t.result.band ? ` · Band ${t.result.band.toFixed(1)}` : ''}</span>`
+        : done ? `<span class="muted">${done} soru cevaplandı</span>` : '<span class="muted">başlanmadı</span>'}
+      <span class="muted">${new Date(t.edited_at * 1000).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' })}</span></span>
+  </button>`;
+}
+
+/** Açık test listening ise Listening listesine, değilse Okuma listesine döner. */
+function showTestList() {
+  if (isListening(store.getReading(state.readingId))) showListenings(); else showReadings();
+}
 
 function showReadings() {
   leaveStudy();
@@ -4064,7 +4090,7 @@ function showReadings() {
   document.body.classList.remove('menu-open');
   renderSidebar();
   setTitle('Okuma');
-  const tests = store.listReadings();
+  const tests = store.listReadings().filter((t) => !isListening(t));
   main.innerHTML = `
     <div class="page">
       <header class="deck-head">
@@ -4076,18 +4102,7 @@ function showReadings() {
         <button class="primary" data-act="reading-import">+ Test ekle</button>
       </header>
       <div id="rd-jobs"></div>
-      ${tests.length ? `<div class="essay-list">${tests.map((t) => {
-        let total = 0;
-        try { total = totalQuestions(t.content); } catch { /* bozuk içerik */ }
-        const done = Object.values(t.answers || {}).filter((v) => (Array.isArray(v) ? v.length : String(v).trim())).length;
-        return `<button class="essay-item" data-reading="${t.id}">
-          <span class="ei-title">${esc(t.title)}</span>
-          <span class="ei-meta"><span class="badge">${t.content.kind === 'listening' ? `${ic('headphones')} Listening · ` : ''}${(t.content.parts || []).length} part · ${total} soru</span>
-            ${t.result ? `<span class="ei-ok">${t.result.score}/${t.result.total} doğru${t.result.band ? ` · Band ${t.result.band.toFixed(1)}` : ''}</span>`
-              : done ? `<span class="muted">${done} soru cevaplandı</span>` : '<span class="muted">başlanmadı</span>'}
-            <span class="muted">${new Date(t.edited_at * 1000).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' })}</span></span>
-        </button>`;
-      }).join('')}</div>` : `<div class="panel empty">Henüz okuma testi yok. “+ Test ekle” ile bir test ekleyebilir ya da örnek testle deneyebilirsin.</div>`}
+      ${tests.length ? `<div class="essay-list">${tests.map(readingItemHtml).join('')}</div>` : `<div class="panel empty">Henüz okuma testi yok. “+ Test ekle” ile bir test ekleyebilir ya da örnek testle deneyebilirsin.</div>`}
     </div>`;
   renderReadingJobs();
 }
@@ -4389,7 +4404,7 @@ function openReading(id) {
   main.innerHTML = `
     <div class="rd-page">
       <header class="rd-bar">
-        <button class="icon-btn head-btn" data-act="readings" title="Testlere dön (Esc)" aria-label="Testlere dön">${ICON.back.replace(/width="16" height="16"[^>]*/, '')}</button>
+        <button class="icon-btn head-btn" data-act="test-list" title="Testlere dön (Esc)" aria-label="Testlere dön">${ICON.back.replace(/width="16" height="16"[^>]*/, '')}</button>
         <b class="rd-title" title="${esc(t.title)}">${esc(t.title)}</b>
         <div class="seg rd-parts" role="tablist">${c.parts.map((p, i) => `<button type="button" role="tab" data-rd-part="${i}">${esc(p.title)}</button>`).join('')}</div>
         <span class="spacer"></span>
@@ -4483,7 +4498,9 @@ function readingGroupHtml(g, answers) {
         <div class="rd-opts">${opts.map((o) => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="q${qKey(q)}" data-q="${qKey(q)}" ${multi ? `data-max="${q.n.length}"` : ''} value="${esc(o.key)}" ${picked.includes(o.key) ? 'checked' : ''}><b>${esc(o.key)}</b><span>${esc(o.text)}</span></label>`).join('')}</div></div></div>`;
     }).join('');
   } else if (g.type === 'matching') {
-    body = `<div class="rd-optlist">${(g.options || []).map((o) => `<div><b>${esc(o.key)}</b><span>${esc(o.text)}</span></div>`).join('')}</div>
+    // harita/plan etiketlemede seçenekler sadece harflerdir (metinleri görselde); boş liste gösterilmez
+    const optList = (g.options || []).some((o) => o.text) ? `<div class="rd-optlist">${(g.options || []).map((o) => `<div><b>${esc(o.key)}</b><span>${esc(o.text)}</span></div>`).join('')}</div>` : '';
+    body = `${optList}
       ${g.questions.map((q) => `<div class="rd-q rd-q-inline">${numTag(q)}<p>${esc(q.text || '')}</p>${choice(q, g.options || [])}</div>`).join('')}`;
   } else if (g.type === 'gap') {
     const byN = new Map(g.questions.map((q) => [String(q.n), q]));
@@ -4511,6 +4528,7 @@ function readingGroupHtml(g, answers) {
   return `<section class="rd-group">
     <h3>${range}</h3>
     ${g.instructions ? `<p class="rd-instr">${esc(g.instructions)}</p>` : ''}
+    ${/^data:image\/(jpeg|png|webp);base64,/.test(g.image || '') ? `<img class="rd-img" src="${g.image}" alt="Soru görseli">` : ''}
     ${body}
   </section>`;
 }
@@ -4713,12 +4731,14 @@ function onRemoteChange() {
       showEssays();
     } else if (state.view === 'readings') {
       showReadings();
+    } else if (state.view === 'listenings') {
+      showListenings();
     } else if (state.view === 'decks') {
       showDecks();
     } else if (state.view === 'fsp' || state.view === 'fsp-run') {
       fspRemote();
     } else if (state.view === 'reading') {
-      if (!store.getReading(state.readingId)) { toast('Bu test başka bir cihazda silindi.', 'info'); showReadings(); return; }
+      if (!store.getReading(state.readingId)) { toast('Bu test başka bir cihazda silindi.', 'info'); showTestList(); return; }
       // cevaplar yazılırken sayfa baştan çizilmez (vurgular ve kaydırma yeri korunur)
     } else if (state.view === 'essay') {
       // Yazarken ekranı yenileme; sadece başka cihazda değiştiyse ve şu an yazılmıyorsa
@@ -4808,6 +4828,9 @@ document.addEventListener('click', (e) => {
       case 'timer': timerModal(); break;
       case 'essays': showEssays(); break;
       case 'readings': flushReading(); showReadings(); break;
+      case 'listenings': flushReading(); showListenings(); break;
+      case 'test-list': flushReading(); showTestList(); break;
+      case 'listening-import': $('#ls-file')?.click(); break;
       case 'fsp': await showFsp(); break;
       case 'speaking': await showSpeaking(); break;
       case 'german': await showGerman(); break;
@@ -4840,8 +4863,9 @@ document.addEventListener('click', (e) => {
       }
       case 'reading-delete':
         if (await confirmBox('Bu test ve cevapların kalıcı olarak silinecek.', { ok: 'Sil', danger: true })) {
+          const wasListening = isListening(store.getReading(state.readingId));
           store.deleteReading(state.readingId);
-          showReadings();
+          if (wasListening) showListenings(); else showReadings();
         }
         break;
       case 'phrases': showPhrases(); break;
@@ -5022,8 +5046,8 @@ document.addEventListener('keydown', (e) => {
       else showEssays();
     }
   } else if (state.view === 'reading') {
-    if (e.key === 'Escape') { if (typing) document.activeElement.blur(); else showReadings(); }
-  } else if (state.view === 'readings' || state.view === 'decks') {
+    if (e.key === 'Escape') { if (typing) document.activeElement.blur(); else { flushReading(); showTestList(); } }
+  } else if (state.view === 'readings' || state.view === 'listenings' || state.view === 'decks') {
     if (e.key === 'Escape' && !typing) showHome();
   } else if (state.view === 'essays' || state.view === 'phrases' || state.view === 'criteria') {
     if (e.key === 'Escape' && !typing) { if (state.view === 'essays') showHome(); else showEssays(); }
@@ -5093,6 +5117,7 @@ async function init() {
     renderSidebar, setTitle, leaveStudy, refreshDecks, showHome });
   initSpeaking({ $, $$, main, state, prefs, savePrefs, sync, ICON, toast, openModal, confirmBox, setTitle, leaveStudy, renderSidebar, showHome });
   initGerman({ $, $$, main, state, ICON, toast, speak, setTitle, leaveStudy, renderSidebar, showHome });
+  initListening({ store, state, main, toast, setTitle, leaveStudy, renderSidebar, normalizeReading, readingItemHtml, openReading });
   store.onRemoteChange(onRemoteChange);
   sync.setPresenceProvider(() => (timer.status === 'running' ? Math.floor((Date.now() - liveSec() * 1000) / 1000) : null));
   sync.onStatus(() => renderAccount());
@@ -5131,8 +5156,8 @@ async function init() {
       else if (state.view === 'study') backToDeck();
       else if (state.view === 'chat' && chat.peer) closeThread();
       else if (state.view === 'essay' || state.view === 'phrases' || state.view === 'criteria') showEssays();
-      else if (state.view === 'reading') showReadings();
-      else if (state.view === 'readings') showHome();
+      else if (state.view === 'reading') { flushReading(); showTestList(); }
+      else if (state.view === 'readings' || state.view === 'listenings') showHome();
       else if (state.view === 'deck') showDecks();
       else if (fspBack()) { /* FSP kendi geri adımını yaptı */ }
       else if (String(state.view).startsWith('german') && germanBack()) { /* Almanca kendi geri adımını yaptı */ }

@@ -1310,6 +1310,8 @@ body.reading-on #main { overflow: hidden; }
 .rd-group { margin-bottom: var(--sp-6); }
 .rd-group h3 { font-size: var(--fs-lg); margin: 0 0 var(--sp-1); font-family: inherit; }
 .rd-instr { font-size: var(--fs-sm); color: var(--muted); margin: 0 0 var(--sp-3); line-height: 1.5; font-style: italic; max-width: 75ch; }
+/* Listening harita/diyagram görseli: koyu temada da okunsun diye beyaz zemin */
+.rd-img { display: block; max-width: min(100%, 760px); height: auto; margin: 0 0 var(--sp-3); border-radius: var(--radius-sm, 6px); background: #fff; border: 1px solid var(--border); }
 .rd-gtitle { margin: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-md); text-align: center; }
 .rd-q { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); align-items: start; padding: var(--sp-2) 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.6; }
 .rd-q p { margin: 0 0 var(--sp-2); max-width: 75ch; }
