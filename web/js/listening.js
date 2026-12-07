@@ -110,8 +110,7 @@ export async function pickRoot() {
   return h;
 }
 
-let curUrl = null;
-/** Cambridge klasörüne göre göreli yoldaki ses dosyası için geçici adres. */
+/** Cambridge klasörüne göre göreli yoldaki ses dosyası için geçici adres (çağıran işi bitince serbest bırakır). */
 export async function audioUrl(relPath, root) {
   root ||= await getRootHandle();
   if (!root) throw Object.assign(new Error('Cambridge klasörü bağlı değil ya da erişim izni yok.'), { code: 'noroot' });
@@ -123,9 +122,7 @@ export async function audioUrl(relPath, root) {
   try {
     for (const name of rest.slice(0, -1)) dir = await dir.getDirectoryHandle(name);
     const file = await (await dir.getFileHandle(rest[rest.length - 1])).getFile();
-    if (curUrl) URL.revokeObjectURL(curUrl);
-    curUrl = URL.createObjectURL(file);
-    return curUrl;
+    return URL.createObjectURL(file);
   } catch {
     throw Object.assign(new Error(`Ses dosyası bulunamadı: ${relPath}`), { code: 'nofile' });
   }
@@ -145,6 +142,8 @@ async function renderFolder() {
 
 /* ---- test sayfasındaki ses çubuğu: başlangıç kartı, pratik ve sınav modu */
 
+let curUrl = null; // çalan sesin geçici adresi
+let loadTok = 0;
 const REVIEW_SEC = 120; // sınavda son part bittikten sonraki gözden geçirme süresi
 const L = { id: null, part: -1, audio: null, error: null, loading: false, exam: false, review: 0, reviewTimer: null };
 const fmt = (s) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '–:––');
@@ -188,6 +187,7 @@ export function onPart(i) {
 
 async function loadPart(t, i, { play = false, prompt = false } = {}) {
   const a = audioEl();
+  const tok = ++loadTok; // part'lar hızlı değiştirilirse eski yükleme yeni sesin üstüne yazmasın
   L.part = i;
   L.error = null;
   L.loading = true;
@@ -195,9 +195,14 @@ async function loadPart(t, i, { play = false, prompt = false } = {}) {
   try {
     const root = await getRootHandle({ prompt });
     if (!root) throw Object.assign(new Error('Cambridge klasörü bağlı değil ya da erişim izni yok.'), { code: (await storedRoot()) ? 'perm' : 'noroot' });
-    a.src = await audioUrl(t.content.parts[i].audio, root);
+    const url = await audioUrl(t.content.parts[i].audio, root);
+    if (tok !== loadTok) { URL.revokeObjectURL(url); return; }
+    if (curUrl) URL.revokeObjectURL(curUrl);
+    curUrl = url;
+    a.src = url;
     if (play) await a.play();
   } catch (e) {
+    if (tok !== loadTok) return;
     a.removeAttribute('src');
     L.error = e;
     if (L.exam) { L.exam = false; } // sınav duraklar; devam kartından sürdürülebilir
@@ -207,6 +212,8 @@ async function loadPart(t, i, { play = false, prompt = false } = {}) {
 }
 
 function stopAudio() {
+  loadTok++; // süren yükleme sonradan ses başlatmasın
+  L.loading = false;
   clearInterval(L.reviewTimer);
   L.reviewTimer = null;
   L.review = 0;
@@ -345,7 +352,7 @@ function renderTime() {
   const a = L.audio;
   const time = $('#ls-bar .ls-time');
   if (!a || !time || L.reviewTimer) return;
-  time.textContent = L.exam ? `${fmt(a.currentTime)} / ${fmt(a.duration)}` : `${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+  time.textContent = `${fmt(a.currentTime)} / ${fmt(a.duration)}`;
   const seek = $('#ls-bar .ls-seek');
   if (seek && document.activeElement !== seek && a.duration) seek.value = String(Math.round((a.currentTime / a.duration) * 1000));
   const prog = $('#ls-bar .ls-prog i');
