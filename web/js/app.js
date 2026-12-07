@@ -4,7 +4,7 @@ import { nowSec } from './srs.js';
 import { initFsp, showFsp, fspBack, fspRemote, flushFsp } from './fsp.js';
 import { initSpeaking, showSpeaking, speakingBack, leaveSpeaking } from './speaking.js';
 import { initGerman, showGerman, germanBack, germanKey } from './german.js';
-import { initListening, showListenings, isListening } from './listening.js';
+import { initListening, showListenings, isListening, onOpen as listeningOpen, onPart as listeningPart, onBarClick as listeningBarClick, onBarInput as listeningBarInput, listeningKey, leaveListening } from './listening.js';
 import { svg, ICON, ic } from './icons.js';
 
 // Android uygulaması (Capacitor) içinde mi çalışıyoruz? Orada bazı işler yerel eklentilerle yapılır.
@@ -398,6 +398,7 @@ function renderSidebar() {
   $('#nav-speaking')?.classList.toggle('active', String(state.view).startsWith('speaking'));
   $('#nav-german')?.classList.toggle('active', String(state.view).startsWith('german'));
   if (!String(state.view).startsWith('speaking')) leaveSpeaking(); // mikrofon ve kayıt açık kalmasın
+  leaveListening(); // test sayfasından çıkınca ses durur
   document.body.classList.toggle('reading-on', state.view === 'reading');
   renderChatBadges();
   checkFigDock();
@@ -4013,7 +4014,8 @@ function normalizeReading(raw, { lenient = false } = {}) {
       }).filter(Boolean);
       return { ...g, questions };
     });
-    return { title: p.title || `Part ${pi + 1}`, passage_title: p.passage_title || '', passage_subtitle: p.passage_subtitle || '', passage, groups };
+    return { title: p.title || `Part ${pi + 1}`, passage_title: p.passage_title || '', passage_subtitle: p.passage_subtitle || '', passage, groups,
+      ...(p.audio ? { audio: String(p.audio).slice(0, 500) } : {}) }; // Listening: Cambridge klasörüne göre ses yolu
   });
   return { format: 'kelime-reading', version: 1, kind: d.kind === 'listening' ? 'listening' : 'reading',
     title: String(d.title || 'Reading testi').slice(0, 200), source: d.source || '', minutes: Number(d.minutes) || 60, parts };
@@ -4409,7 +4411,7 @@ function openReading(id) {
         <div class="seg rd-parts" role="tablist">${c.parts.map((p, i) => `<button type="button" role="tab" data-rd-part="${i}">${esc(p.title)}</button>`).join('')}</div>
         <span class="spacer"></span>
         <span class="rd-progress muted" id="rd-progress"></span>
-        <button type="button" data-act="reading-timer" id="rd-timer-btn"></button>
+        <button type="button" data-act="reading-timer" id="rd-timer-btn" ${c.kind === 'listening' ? 'hidden' : ''}></button>
         <button type="button" class="primary" data-act="reading-check" id="rd-check"></button>
         <div class="menu-wrap">
           <button class="icon-btn head-btn" data-act="deck-menu" title="Test işlemleri" aria-label="Test işlemleri" aria-haspopup="menu">${ICON.gear}</button>
@@ -4421,6 +4423,7 @@ function openReading(id) {
           </div>
         </div>
       </header>
+      ${c.kind === 'listening' ? '<div class="ls-bar" id="ls-bar"></div>' : ''}
       <div class="seg rd-panes ${c.kind === 'listening' ? 'hidden' : ''}" role="tablist">
         <button type="button" data-rd-pane="text">${ic('doc')} Metin</button>
         <button type="button" data-rd-pane="questions">${ic('note')} Sorular</button>
@@ -4471,7 +4474,12 @@ function openReading(id) {
     if (pane) { reading.pane = pane; showReadingPart(); }
   });
   setupPassageTools($('#rd-passage'));
+  if (c.kind === 'listening') {
+    $('#ls-bar').addEventListener('click', listeningBarClick);
+    $('#ls-bar').addEventListener('input', listeningBarInput);
+  }
   showReadingPart();
+  if (c.kind === 'listening') listeningOpen(t);
   renderReadingMarks();
   renderReadingBar();
 }
@@ -4542,6 +4550,7 @@ function flushReading() {
 }
 
 function showReadingPart() {
+  if ($('#ls-bar')) listeningPart(reading.part);
   $$('.rd-part').forEach((el) => el.classList.toggle('hidden', Number(el.dataset.part) !== reading.part));
   $$('[data-rd-part]').forEach((b) => b.classList.toggle('on', !b.classList.contains('rd-next') && Number(b.dataset.rdPart) === reading.part));
   $('#rd-split')?.setAttribute('data-pane', reading.pane);
@@ -5046,6 +5055,7 @@ document.addEventListener('keydown', (e) => {
       else showEssays();
     }
   } else if (state.view === 'reading') {
+    if (listeningKey(e, typing)) return;
     if (e.key === 'Escape') { if (typing) document.activeElement.blur(); else { flushReading(); showTestList(); } }
   } else if (state.view === 'readings' || state.view === 'listenings' || state.view === 'decks') {
     if (e.key === 'Escape' && !typing) showHome();
@@ -5117,7 +5127,7 @@ async function init() {
     renderSidebar, setTitle, leaveStudy, refreshDecks, showHome });
   initSpeaking({ $, $$, main, state, prefs, savePrefs, sync, ICON, toast, openModal, confirmBox, setTitle, leaveStudy, renderSidebar, showHome });
   initGerman({ $, $$, main, state, ICON, toast, speak, setTitle, leaveStudy, renderSidebar, showHome });
-  initListening({ store, state, main, toast, setTitle, leaveStudy, renderSidebar, normalizeReading, readingItemHtml, openReading });
+  initListening({ store, state, main, reading, toast, setTitle, leaveStudy, renderSidebar, normalizeReading, readingItemHtml, openReading });
   store.onRemoteChange(onRemoteChange);
   sync.setPresenceProvider(() => (timer.status === 'running' ? Math.floor((Date.now() - liveSec() * 1000) / 1000) : null));
   sync.onStatus(() => renderAccount());

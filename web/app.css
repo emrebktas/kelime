@@ -1408,3 +1408,16 @@ body.reading-on #main { overflow: hidden; }
   .essays-tabs { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .essays-tabs button { flex: none; padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); }
 }
+
+/* ---- Listening: klasör bilgisi ve test sayfasındaki ses çubuğu */
+.ls-folder { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+.ls-folder > span { flex: 1; min-width: 200px; }
+.ls-folder svg, .ls-warn svg { width: 18px; height: 18px; flex: none; }
+.ls-bar { padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--border); }
+.ls-ctrl, .ls-warn { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+.ls-warn > span { flex: 1; color: var(--muted); }
+.ls-play { min-width: 104px; }
+.ls-play svg { width: 14px; height: 14px; }
+.ls-part { margin-left: var(--sp-2); white-space: nowrap; }
+.ls-seek { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.ls-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
