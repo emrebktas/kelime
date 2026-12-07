@@ -1,0 +1,3468 @@
+{
+ "title": "Teil 1 – Lernskripte (Zahnmedizin)",
+ "intro": "FSP München Teil 1 için Almanca çalışma metinleri: hasta görüşmesi yapısı, aydınlatma kalıpları ve sık vakalar. Cümlelerin yanındaki hoparlörle dinleyebilirsin.",
+ "docs": [
+  {
+   "id": "lernskript",
+   "title": "Patientengespräch – Lernskript",
+   "sub": "Genel yapı, 6 tipik vaka, evrensel hasta soruları, altın cümleler",
+   "sections": [
+    {
+     "h": "Lernstrategie für Teil 1",
+     "blocks": [
+      {
+       "t": "table",
+       "h": [
+        "Baustein",
+        "Was du sagen musst"
+       ],
+       "rows": [
+        [
+         "Ziel",
+         "Im Teil 1 musst du nicht perfekt wissenschaftlich sprechen. Du musst ruhig, strukturiert und patientenverständlich erklären."
+        ],
+        [
+         "Prinzip",
+         "Immer gleich vorgehen: Beschwerden klären – Befund erklären – Diagnose nennen – Therapieplan erklären – Risiken, Alternativen und Kosten erwähnen – Verständnis prüfen."
+        ],
+        [
+         "Merksatz",
+         "Kurz, klar, sicher. Nicht zu viele Details auf einmal. Der Patient muss merken: Ich bin gut aufgehoben."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "1. Universelle Struktur für jedes Patientengespräch",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "1.1 Begrüßung"
+      },
+      {
+       "t": "say",
+       "x": "Guten Tag, mein Name ist Dr. ... Ich bin Zahnarzt in dieser Praxis. Wie heißen Sie bitte und wann sind Sie geboren?"
+      },
+      {
+       "t": "say",
+       "x": "Was führt Sie heute zu uns?"
+      },
+      {
+       "t": "say",
+       "x": "Ich stelle Ihnen zuerst ein paar Fragen, danach untersuche ich Sie und erkläre Ihnen in Ruhe die Diagnose und die Behandlungsmöglichkeiten."
+      },
+      {
+       "t": "h",
+       "x": "1.2 Schmerzanamnese"
+      },
+      {
+       "t": "ul",
+       "say": true,
+       "x": [
+        "Seit wann haben Sie die Beschwerden?",
+        "Wo genau haben Sie Schmerzen? Können Sie den Zahn lokalisieren?",
+        "Wie würden Sie den Schmerz beschreiben: ziehend, pochend, stechend oder dumpf?",
+        "Wie stark sind die Schmerzen auf einer Skala von 0 bis 10?",
+        "Treten die Schmerzen spontan auf oder nur bei Kälte, Wärme, Süßem oder beim Kauen?",
+        "Strahlen die Schmerzen irgendwohin aus?",
+        "Haben Sie Schmerzmittel eingenommen? Wie viel und hat es geholfen?",
+        "Haben Sie Schwellung, Fieber, schlechten Geschmack, Eiter oder Mundgeruch bemerkt?"
+       ]
+      },
+      {
+       "t": "h",
+       "x": "1.3 Mundhygiene und Zahnfleisch"
+      },
+      {
+       "t": "ul",
+       "say": true,
+       "x": [
+        "Wie oft putzen Sie Ihre Zähne?",
+        "Benutzen Sie Zahnseide oder Interdentalbürstchen?",
+        "Haben Sie Zahnfleischbluten beim Zähneputzen bemerkt?",
+        "Wann war Ihre letzte professionelle Zahnreinigung?",
+        "Wurde bei Ihnen schon einmal Parodontitis festgestellt?"
+       ]
+      },
+      {
+       "t": "h",
+       "x": "1.4 Allgemeinanamnese kurz und gezielt"
+      },
+      {
+       "t": "ul",
+       "say": true,
+       "x": [
+        "Haben Sie Vorerkrankungen wie Diabetes, Bluthochdruck, Asthma oder Herzerkrankungen?",
+        "Nehmen Sie regelmäßig Medikamente ein?",
+        "Haben Sie Allergien, zum Beispiel gegen Latex, Medikamente oder Metalle?",
+        "Sind Sie schwanger oder könnte eine Schwangerschaft bestehen?",
+        "Rauchen Sie? Trinken Sie Alkohol? (Nur fragen, wenn es für den Fall sinnvoll ist.)"
+       ]
+      },
+      {
+       "t": "note",
+       "h": "Standardsatz nach der Untersuchung",
+       "x": "Ich habe Ihre Zähne und Ihr Zahnfleisch klinisch untersucht. Dabei habe ich festgestellt, dass ... Danach: Diagnose einfach erklären, Therapieplan in Reihenfolge nennen und nachfragen, ob alles verständlich war."
+      }
+     ]
+    },
+    {
+     "h": "2. Fall: Karies, Kompositfüllung und Schwangerschaft",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Typisch in München: schwangere Patientin, Karies an 15/16/17 oder 25/26/27, ziehende Schmerzen bei Süßem, Zahnfleischbluten, Fragen zu Betäubung, Kofferdam, Komposit, Onlay und PZR."
+      },
+      {
+       "t": "h",
+       "x": "2.1 Befund und Diagnose erklären"
+      },
+      {
+       "t": "say",
+       "x": "Ich habe festgestellt, dass an mehreren Zähnen kariöse Defekte vorhanden sind. Das bedeutet, dass Zahnhartsubstanz durch Bakterien und Säuren zerstört wurde."
+      },
+      {
+       "t": "say",
+       "x": "Wenn wir die Karies früh behandeln, können wir den Zahn meistens mit einer Füllung erhalten."
+      },
+      {
+       "t": "h",
+       "x": "2.2 Therapieplan"
+      },
+      {
+       "t": "say",
+       "x": "Mein Vorschlag ist, die Karies vorsichtig zu entfernen und die Zähne anschließend mit zahnfarbenen Kompositfüllungen zu versorgen."
+      },
+      {
+       "t": "say",
+       "x": "Falls die Karies sehr tief ist und der Zahnnerv fast erreicht wird, legen wir eine Unterfüllung, zum Beispiel mit Calciumhydroxid oder Glasionomerzement."
+      },
+      {
+       "t": "say",
+       "x": "Wenn der Nerv eröffnet wird, müssen wir die Therapie anpassen, zum Beispiel mit einer Wurzelkanalbehandlung."
+      },
+      {
+       "t": "h",
+       "x": "2.3 Komposit einfach erklären"
+      },
+      {
+       "t": "say",
+       "x": "Komposit ist ein zahnfarbenes Füllungsmaterial aus Kunststoff mit Keramikpartikeln. Es ist ästhetisch, substanzschonend und für kleine bis mittlere Defekte sehr gut geeignet."
+      },
+      {
+       "t": "h",
+       "x": "2.4 Ablauf der Kompositfüllung"
+      },
+      {
+       "t": "ol",
+       "x": [
+        "Falls nötig: lokale Betäubung.",
+        "Trockenlegung, am besten mit Kofferdam.",
+        "Karies entfernen.",
+        "Ätzen und Bonding: Der Zahn wird vorbereitet, damit die Füllung gut haftet.",
+        "Komposit schichtweise einbringen und mit Licht aushärten.",
+        "Füllung formen, polieren und den Biss kontrollieren."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "2.5 Häufige Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Tut das weh?",
+       "a": "Während der Behandlung bekommen Sie bei Bedarf eine lokale Betäubung. Sie sollten keine Schmerzen haben."
+      },
+      {
+       "t": "qa",
+       "q": "Ist Betäubung in der Schwangerschaft sicher?",
+       "a": "Ja, eine lokale Betäubung ist grundsätzlich möglich. Wir wählen ein geeignetes Mittel und dosieren so niedrig wie möglich."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Kofferdam?",
+       "a": "Das ist ein dünnes Gummituch, mit dem wir den Zahn trocken und sauber isolieren. Dadurch hält die Füllung besser."
+      },
+      {
+       "t": "qa",
+       "q": "Ich habe eine Latexallergie.",
+       "a": "Dann verwenden wir selbstverständlich latexfreien Kofferdam."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Schichttechnik?",
+       "a": "Komposit wird in kleinen Schichten eingebracht, damit es besser aushärtet, weniger schrumpft und stabiler bleibt."
+      },
+      {
+       "t": "qa",
+       "q": "Muss ich zuerst eine PZR machen?",
+       "a": "Bei akuten Schmerzen behandeln wir zuerst den betroffenen Zahn. Eine PZR ist zusätzlich sinnvoll, besonders bei Zahnfleischbluten."
+      },
+      {
+       "t": "h",
+       "x": "2.6 Schwangerschaftsgingivitis"
+      },
+      {
+       "t": "say",
+       "x": "Das Zahnfleischbluten passt zu einer Schwangerschaftsgingivitis. Durch hormonelle Veränderungen ist das Zahnfleisch stärker durchblutet und reagiert empfindlicher auf Beläge."
+      },
+      {
+       "t": "say",
+       "x": "Wichtig sind gute Mundhygiene, Zahnseide oder Interdentalbürstchen, regelmäßige Kontrollen und gegebenenfalls eine professionelle Zahnreinigung."
+      }
+     ]
+    },
+    {
+     "h": "3. Fall: Wurzelkanalbehandlung / apikale Parodontitis",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Typisch: starke pochende Schmerzen, Schmerzen beim Kauen, Zahn fühlt sich länger an, Krone vorhanden, Ibuprofen hilft nur kurz."
+      },
+      {
+       "t": "h",
+       "x": "3.1 Diagnose erklären"
+      },
+      {
+       "t": "say",
+       "x": "Bei Ihnen besteht der Verdacht auf eine Entzündung des Zahnnervs beziehungsweise auf eine Entzündung an der Wurzelspitze."
+      },
+      {
+       "t": "say",
+       "x": "Bakterien sind wahrscheinlich in das Zahninnere gelangt. Dadurch entsteht Druck im Zahn oder im Knochen, und das verursacht die starken Schmerzen."
+      },
+      {
+       "t": "say",
+       "x": "Dass sich der Zahn länger anfühlt, kann durch die Entzündung und den Druck an der Wurzelspitze kommen."
+      },
+      {
+       "t": "h",
+       "x": "3.2 WKB einfach erklären"
+      },
+      {
+       "t": "say",
+       "x": "Eine Wurzelkanalbehandlung bedeutet, dass wir den entzündeten oder abgestorbenen Nerv entfernen, die Kanäle reinigen, desinfizieren und anschließend dicht füllen."
+      },
+      {
+       "t": "h",
+       "x": "3.3 Ablauf WKB"
+      },
+      {
+       "t": "ol",
+       "x": [
+        "Röntgenaufnahme und Diagnose sichern.",
+        "Lokale Betäubung.",
+        "Kofferdam anlegen.",
+        "Zahn eröffnen und Zugang zu den Wurzelkanälen schaffen.",
+        "Arbeitslänge bestimmen.",
+        "Kanäle mit Feilen aufbereiten und mit Spüllösungen desinfizieren.",
+        "Bei starker Entzündung: Medikamenteneinlage und provisorische Füllung.",
+        "In der nächsten Sitzung: Wurzelfüllung mit Guttapercha und dichter Verschluss.",
+        "Später definitive Versorgung mit Füllung, Stiftaufbau oder Krone."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "3.4 Wichtige Fragen und Antworten"
+      },
+      {
+       "t": "qa",
+       "q": "Warum Medikamenteneinlage?",
+       "a": "Sie reduziert Bakterien und beruhigt die Entzündung. Häufig wird Calciumhydroxid verwendet."
+      },
+      {
+       "t": "qa",
+       "q": "Warum provisorische Füllung?",
+       "a": "Sie schützt den Zahn zwischen den Sitzungen vor Speichel und Bakterien."
+      },
+      {
+       "t": "qa",
+       "q": "Wie viele Sitzungen?",
+       "a": "Meistens zwei bis drei Sitzungen, je nach Entzündung und Anatomie der Wurzelkanäle."
+      },
+      {
+       "t": "qa",
+       "q": "Tut es weh?",
+       "a": "Während der Behandlung betäuben wir den Zahn. Danach kann er ein paar Tage empfindlich sein, besonders beim Kauen."
+      },
+      {
+       "t": "qa",
+       "q": "Brauche ich Antibiotikum?",
+       "a": "Nicht immer. Antibiotika sind nur bei bestimmten Situationen nötig, zum Beispiel bei Fieber, starker Schwellung oder Ausbreitung der Infektion."
+      },
+      {
+       "t": "qa",
+       "q": "Warum später eine Krone?",
+       "a": "Nach einer WKB ist der Zahn oft geschwächt und kann leichter brechen. Eine Krone schützt ihn langfristig."
+      },
+      {
+       "t": "qa",
+       "q": "Was passiert, wenn die WKB nicht reicht?",
+       "a": "Dann gibt es weitere Optionen: Revision, Wurzelspitzenresektion oder, wenn der Zahn nicht erhaltungswürdig ist, Extraktion."
+      }
+     ]
+    },
+    {
+     "h": "4. Fall: Diastema zwischen 11 und 21",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Typisch: ästhetisches Problem, Lücke seit der Kindheit, Fragen zu Komposit, Veneers, Kosten, Sitzungen, Mock-up, Bleaching und KFO-Retention."
+      },
+      {
+       "t": "h",
+       "x": "4.1 Diagnose erklären"
+      },
+      {
+       "t": "say",
+       "x": "Sie haben eine Zahnlücke zwischen den oberen Schneidezähnen. Das nennt man Diastema."
+      },
+      {
+       "t": "say",
+       "x": "Mögliche Ursachen sind ein tief ansetzendes Lippenbändchen, kleine Zähne, genetische Faktoren, Zahnwanderungen oder frühere kieferorthopädische Faktoren."
+      },
+      {
+       "t": "h",
+       "x": "4.2 Therapieoptionen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Direkter Kompositaufbau: schnell, günstig, substanzschonend, oft in einer Sitzung möglich. Nachteil: kann sich mit der Zeit verfärben oder abnutzen.",
+        "Keramikveneers: sehr ästhetisch, farbstabil, langlebiger. Nachteil: teurer, mehr Planung, manchmal leichte Präparation nötig.",
+        "Kieferorthopädie mit Alignern oder fester Zahnspange: bewegt die Zähne wirklich. Nachteil: dauert länger und braucht Retention, sonst Rezidiv."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "4.3 Perfekte Erklärung"
+      },
+      {
+       "t": "say",
+       "x": "Welche Lösung am besten ist, hängt von der Größe der Lücke, der Zahnform, dem Biss, der Mundhygiene und Ihren ästhetischen Wünschen ab."
+      },
+      {
+       "t": "say",
+       "x": "Damit Sie sich das Ergebnis besser vorstellen können, können wir ein Mock-up machen. Das ist eine provisorische Vorschau der neuen Zahnform."
+      },
+      {
+       "t": "h",
+       "x": "4.4 Wichtige Fragen und Antworten"
+      },
+      {
+       "t": "qa",
+       "q": "Was ist ein Veneer?",
+       "a": "Ein Veneer ist eine dünne Keramikschale, die auf die Vorderfläche des Zahnes geklebt wird."
+      },
+      {
+       "t": "qa",
+       "q": "Wie viele Sitzungen braucht man?",
+       "a": "Komposit oft eine Sitzung. Veneers meist mehrere Termine: Planung, Präparation/Scan oder Abdruck, Herstellung und Eingliederung."
+      },
+      {
+       "t": "qa",
+       "q": "Kann ich in einen Apfel beißen?",
+       "a": "Nach guter Anpassung ist normales Essen möglich. Sehr harte Belastungen sollten trotzdem vermieden werden, besonders bei Veneers."
+      },
+      {
+       "t": "qa",
+       "q": "Wann keine Veneers?",
+       "a": "Bei aktivem Bruxismus, schlechter Mundhygiene, aktiver Karies, unbehandelter Parodontitis oder ungünstigem Biss."
+      },
+      {
+       "t": "qa",
+       "q": "Was kostet das?",
+       "a": "Die Kosten hängen von Material, Aufwand und Versicherung ab. Ich erstelle Ihnen gerne einen Kostenvoranschlag."
+      }
+     ]
+    },
+    {
+     "h": "5. Fall: Trauma / komplizierte Kronenfraktur Zahn 11",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Aktueller München-Fall 2026: Fahrradunfall, Zahn 11 abgebrochen, Pulpa eröffnet, Fragment vorhanden, Latexallergie, schnelle ästhetische Lösung gewünscht."
+      },
+      {
+       "t": "h",
+       "x": "5.1 Spezielle Trauma-Anamnese"
+      },
+      {
+       "t": "ul",
+       "say": true,
+       "x": [
+        "Wann und wie ist der Unfall passiert?",
+        "Hatten Sie Bewusstlosigkeit, Schwindel, Übelkeit oder Erbrechen?",
+        "Haben Sie das Zahnfragment dabei?",
+        "Ist der Zahn locker?",
+        "Haben Sie Schmerzen beim Zubeißen?",
+        "Sind Lippen, Wangen oder Zunge verletzt?",
+        "Haben Sie eine Latexallergie oder andere Allergien?"
+       ]
+      },
+      {
+       "t": "h",
+       "x": "5.2 Diagnose erklären"
+      },
+      {
+       "t": "say",
+       "x": "Der Zahn 11 ist abgebrochen und der Zahnnerv ist eröffnet. Das nennt man eine komplizierte Kronenfraktur."
+      },
+      {
+       "t": "say",
+       "x": "Aktuell sehe ich keinen Hinweis auf einen Wurzelbruch. Das ist prognostisch günstig."
+      },
+      {
+       "t": "h",
+       "x": "5.3 Therapie erklären"
+      },
+      {
+       "t": "say",
+       "x": "Da der Nerv eröffnet ist, müssen wir den Zahn endodontisch behandeln. Wir entfernen das Pulpagewebe, reinigen und desinfizieren den Wurzelkanal und füllen ihn dicht ab."
+      },
+      {
+       "t": "say",
+       "x": "Danach bauen wir den Zahn wieder auf, zum Beispiel mit einem Stiftaufbau und später mit einer Keramikkrone."
+      },
+      {
+       "t": "say",
+       "x": "Wenn Ihr Zahnfragment gut erhalten ist, können wir prüfen, ob eine Wiederbefestigung möglich ist. Das nennt man Reattachment."
+      },
+      {
+       "t": "h",
+       "x": "5.4 Fragen und Antworten"
+      },
+      {
+       "t": "qa",
+       "q": "Kann die Behandlung heute abgeschlossen werden?",
+       "a": "Heute können wir die Schmerzbehandlung und eine ästhetische provisorische Versorgung machen. Die definitive Versorgung erfolgt später."
+      },
+      {
+       "t": "qa",
+       "q": "Warum Keramik?",
+       "a": "Im Frontzahnbereich ist Keramik sehr ästhetisch, metallfrei und ähnelt der natürlichen Zahnfarbe."
+      },
+      {
+       "t": "qa",
+       "q": "Warum latexfreier Kofferdam?",
+       "a": "Wegen Ihrer Latexallergie verwenden wir latexfreies Material, damit keine allergische Reaktion ausgelöst wird."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist ein Stiftaufbau?",
+       "a": "Ein Stift wird im Wurzelkanal befestigt, wenn viel Zahnsubstanz fehlt. Er dient als Halt für den späteren Aufbau und die Krone."
+      }
+     ]
+    },
+    {
+     "h": "6. Fall: Bruxismus / CMD / Abrasion",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Typisch: starke Zahnabnutzung, empfindliche Frontzähne, Schmerzen in Kaumuskulatur oder Kiefergelenk, ästhetischer Wunsch."
+      },
+      {
+       "t": "h",
+       "x": "6.1 Diagnose erklären"
+      },
+      {
+       "t": "say",
+       "x": "Ich sehe deutliche Abnutzungen an mehreren Zähnen. Das passt zu Bruxismus, also Zähneknirschen oder Pressen."
+      },
+      {
+       "t": "say",
+       "x": "Dadurch können Zähne empfindlich werden, Füllungen brechen, die Kaumuskulatur verspannen und Kiefergelenksbeschwerden entstehen."
+      },
+      {
+       "t": "h",
+       "x": "6.2 CMD erklären"
+      },
+      {
+       "t": "say",
+       "x": "CMD bedeutet craniomandibuläre Dysfunktion. Das ist eine Funktionsstörung zwischen Zähnen, Kaumuskulatur und Kiefergelenken."
+      },
+      {
+       "t": "say",
+       "x": "Typische Beschwerden sind Kiefergelenkschmerzen, Muskelverspannungen, Kopfschmerzen, Knacken oder eingeschränkte Mundöffnung."
+      },
+      {
+       "t": "h",
+       "x": "6.3 Therapieplan"
+      },
+      {
+       "t": "ol",
+       "x": [
+        "Funktionsanalyse: Kaumuskulatur, Kiefergelenke, Mundöffnung, Okklusion und Artikulation untersuchen.",
+        "Aufbissschiene anfertigen.",
+        "Stressreduktion und gegebenenfalls Physiotherapie empfehlen.",
+        "Regelmäßige Kontrollen und Schienenanpassung.",
+        "Erst nach Stabilisierung: definitive ästhetische Versorgung planen."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "6.4 Fragen und Antworten"
+      },
+      {
+       "t": "qa",
+       "q": "Was ist eine Aufbissschiene?",
+       "a": "Eine individuell angefertigte Kunststoffschiene, die die Zähne schützt und die Muskulatur entlastet."
+      },
+      {
+       "t": "qa",
+       "q": "Wie lange muss ich sie tragen?",
+       "a": "Meistens nachts. Die Dauer hängt von Ihren Beschwerden ab."
+      },
+      {
+       "t": "qa",
+       "q": "Warum nicht sofort Veneers oder Kronen?",
+       "a": "Bei aktivem Knirschen ist das Risiko für Brüche erhöht. Zuerst müssen wir die Funktion stabilisieren."
+      },
+      {
+       "t": "qa",
+       "q": "Was tun, wenn die Schiene Schmerzen macht?",
+       "a": "Dann kontrollieren wir Okklusion, Dimension und Sitz der Schiene und passen sie schrittweise an."
+      }
+     ]
+    },
+    {
+     "h": "7. Fall: Gingivitis und Parodontitis",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "7.1 Gingivitis erklären"
+      },
+      {
+       "t": "say",
+       "x": "Gingivitis ist eine Zahnfleischentzündung. Sie entsteht meistens durch bakterielle Beläge. Typische Zeichen sind Rötung, Schwellung und Blutung beim Zähneputzen."
+      },
+      {
+       "t": "say",
+       "x": "Das Gute ist: Gingivitis ist reversibel, wenn die Beläge entfernt werden und die Mundhygiene verbessert wird."
+      },
+      {
+       "t": "h",
+       "x": "7.2 Parodontitis erklären"
+      },
+      {
+       "t": "say",
+       "x": "Parodontitis ist eine Entzündung des Zahnhalteapparates. Dabei können Zahnfleischtaschen, Knochenabbau und Zahnlockerung entstehen."
+      },
+      {
+       "t": "say",
+       "x": "Im Gegensatz zur Gingivitis betrifft die Parodontitis nicht nur das Zahnfleisch, sondern auch den Knochen."
+      },
+      {
+       "t": "h",
+       "x": "7.3 Therapieplan"
+      },
+      {
+       "t": "ol",
+       "x": [
+        "Mundhygieneunterweisung.",
+        "Professionelle Zahnreinigung.",
+        "Parodontalstatus mit Sondierungstiefen, Blutung und Röntgenbefund.",
+        "Bei Bedarf systematische Parodontitistherapie.",
+        "Regelmäßige Nachsorge und unterstützende Parodontitistherapie."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "8. Universelle Patientenfragen – auswendig lernen",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "Was kostet das?",
+       "a": "Die Kosten hängen von der gewählten Versorgung, dem Material und Ihrer Versicherung ab. Nach der genauen Planung erstelle ich Ihnen gerne einen Kostenvoranschlag."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist besser: Komposit oder Keramik?",
+       "a": "Komposit ist schneller, günstiger und substanzschonend. Keramik ist langlebiger, farbstabiler und ästhetisch hochwertiger, aber teurer und aufwendiger."
+      },
+      {
+       "t": "qa",
+       "q": "Warum brauchen wir ein Röntgenbild?",
+       "a": "Damit wir die Tiefe der Karies, den Knochen, die Wurzeln und mögliche Entzündungen beurteilen können."
+      },
+      {
+       "t": "qa",
+       "q": "Kann ich nach der Behandlung essen?",
+       "a": "Nach einer Füllung grundsätzlich ja, sobald die Betäubung nachlässt. Solange die Lippe oder Zunge taub ist, sollten Sie vorsichtig sein."
+      },
+      {
+       "t": "qa",
+       "q": "Was passiert, wenn ich nichts mache?",
+       "a": "Die Beschwerden können schlimmer werden. Karies oder Entzündung können sich ausbreiten, und im schlimmsten Fall kann der Zahn verloren gehen."
+      },
+      {
+       "t": "qa",
+       "q": "Ist die Behandlung sicher?",
+       "a": "Ja, wir planen die Behandlung sorgfältig und wählen die Materialien und Medikamente passend zu Ihrer Situation aus."
+      }
+     ]
+    },
+    {
+     "h": "9. Goldene Sätze für die Prüfung",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Ich verstehe Ihre Sorge gut. Ich erkläre Ihnen alles Schritt für Schritt."
+      },
+      {
+       "t": "say",
+       "x": "Unser Ziel ist, den Zahn möglichst lange zu erhalten."
+      },
+      {
+       "t": "say",
+       "x": "Wir behandeln zuerst die akuten Beschwerden und planen danach die langfristige Versorgung."
+      },
+      {
+       "t": "say",
+       "x": "Wenn während der Behandlung etwas Unerwartetes auftritt, passen wir den Therapieplan entsprechend an."
+      },
+      {
+       "t": "say",
+       "x": "Die endgültige Entscheidung treffen wir gemeinsam, nachdem ich Ihnen die Vor- und Nachteile erklärt habe."
+      },
+      {
+       "t": "say",
+       "x": "Haben Sie bis hierhin alles verstanden, oder soll ich etwas noch einmal einfacher erklären?"
+      }
+     ]
+    },
+    {
+     "h": "10. 10-Minuten-Wiederholung vor der Prüfung",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Ablauf im Kopf"
+      },
+      {
+       "t": "ol",
+       "x": [
+        "Beschwerden klären: seit wann, wo, Schmerzart, Intensität, Auslöser, Medikamente, Schwellung.",
+        "Befund sagen: Ich habe festgestellt, dass ...",
+        "Diagnose einfach erklären.",
+        "Therapieplan in Reihenfolge nennen.",
+        "Vor- und Nachteile, Alternativen und Kosten erwähnen.",
+        "Verständnis prüfen und nächsten Termin/KVA anbieten."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Diagnosen in einem Satz"
+      },
+      {
+       "t": "table",
+       "h": [
+        "Diagnose",
+        "In einem Satz"
+       ],
+       "rows": [
+        [
+         "Karies",
+         "Zahnhartsubstanz wurde durch Bakterien und Säuren zerstört."
+        ],
+        [
+         "WKB",
+         "Der Zahnnerv ist entzündet oder abgestorben und muss entfernt werden."
+        ],
+        [
+         "Diastema",
+         "Zahnlücke zwischen den Schneidezähnen."
+        ],
+        [
+         "Trauma",
+         "Zahnfraktur, eventuell mit Pulpaeröffnung."
+        ],
+        [
+         "Bruxismus",
+         "Zähneknirschen oder Pressen mit Zahnabnutzung."
+        ],
+        [
+         "Gingivitis",
+         "reversible Zahnfleischentzündung."
+        ],
+        [
+         "Parodontitis",
+         "Entzündung des Zahnhalteapparates mit möglichem Knochenabbau."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "11. Mini-Simulation – perfekte Schlussformel",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Zusammenfassend haben wir heute festgestellt, dass ... Mein Vorschlag ist, zuerst ... Danach planen wir ... Ich erkläre Ihnen die Kosten gerne mit einem Kostenvoranschlag. Haben Sie noch Fragen oder soll ich etwas noch einmal erklären?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "begleit",
+   "title": "Gingivitis, Parodontitis und CMD durch Bruxismus",
+   "sub": "Eşlik eden bulgular: ana sorunun yanında diş eti ve fonksiyon",
+   "sections": [
+    {
+     "h": "Ziel dieses Dokuments",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Dieses Skript ist für das Patientengespräch in Teil 1 gedacht. Gingivitis, Parodontitis und CMD/Bruxismus treten in der FSP oft als Begleitbefunde auf, während das Hauptproblem zum Beispiel Pulpitis, apikale Parodontitis, Endo-Paro-Läsion, Trauma, Diastema, Abrasion oder Zahnhalsdefekte ist."
+      },
+      {
+       "t": "note",
+       "x": "Merksatz: Zuerst das akute Hauptproblem behandeln, danach Zahnfleisch und Funktion stabilisieren."
+      }
+     ]
+    },
+    {
+     "h": "1. Satz nach der klinischen Untersuchung",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Frau/Herr ..., ich habe Ihre Zähne, Ihr Zahnfleisch und Ihren Biss klinisch untersucht. Das Hauptproblem ist wahrscheinlich der Zahn ... / die empfindlichen Zahnhälse / die Abrasionen. Zusätzlich habe ich gesehen, dass Ihr Zahnfleisch an mehreren Stellen gereizt ist und blutet. Das spricht für eine Zahnfleischentzündung. Außerdem sehe ich Hinweise auf Knirschen oder Pressen, zum Beispiel Abnutzungen an den Zähnen und verspannte Kaumuskeln. Deshalb behandeln wir zuerst das akute Problem und danach kümmern wir uns um das Zahnfleisch und die Kieferfunktion."
+      },
+      {
+       "t": "note",
+       "h": "Kurzversion, wenn du blockierst",
+       "say": true,
+       "x": "Ich sehe drei Punkte: erstens das akute Zahnproblem, zweitens eine Zahnfleischentzündung, drittens Hinweise auf Knirschen oder Pressen. Wir behandeln zuerst die Schmerzen, dann stabilisieren wir Zahnfleisch und Funktion."
+      }
+     ]
+    },
+    {
+     "h": "2. Gingivitis – Begleitbefund",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Definition"
+      },
+      {
+       "t": "p",
+       "x": "Gingivitis bedeutet Zahnfleischentzündung. Dabei ist nur das Zahnfleisch entzündet, nicht der Knochen. Das Zahnfleisch ist gerötet, geschwollen und blutet leicht."
+      },
+      {
+       "t": "note",
+       "say": true,
+       "x": "Die gute Nachricht ist: Eine Gingivitis ist reversibel. Das bedeutet, sie kann vollständig ausheilen, wenn wir die Beläge entfernen und die Mundhygiene verbessern."
+      },
+      {
+       "t": "h",
+       "x": "Ursache"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Die häufigste Ursache sind bakterielle Beläge am Zahnfleischrand.",
+        "Zahnstein, unzureichende Mundhygiene, Rauchen, Stress, hormonelle Veränderungen und manche Medikamente können die Entzündung begünstigen.",
+        "Bei Schwangerschaft kann das Zahnfleisch durch Hormone empfindlicher reagieren und leichter bluten."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Therapieplan"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Professionelle Zahnreinigung zur Entfernung von Plaque, Zahnstein und Verfärbungen.",
+        "Mundhygieneinstruktion mit richtiger Putztechnik.",
+        "Reinigung der Zahnzwischenräume mit Zahnseide oder Interdentalbürsten.",
+        "Kurzfristig eventuell Chlorhexidin, aber nicht dauerhaft.",
+        "Regelmäßige Kontrollen."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Aufklärung"
+      },
+      {
+       "t": "say",
+       "x": "Nach der Reinigung kann das Zahnfleisch kurz etwas bluten und die Zahnhälse können empfindlich sein. Das ist meistens vorübergehend. Wichtig ist, trotz Blutung vorsichtig weiterzuputzen, weil nur so die Beläge entfernt werden und das Zahnfleisch wieder gesund werden kann."
+      }
+     ]
+    },
+    {
+     "h": "3. Patientenfragen – Gingivitis",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "Warum blutet mein Zahnfleisch?",
+       "a": "Ihr Zahnfleisch blutet, weil es entzündet ist. Meistens liegt das an bakteriellen Belägen am Zahnfleischrand. Diese Beläge reizen das Zahnfleisch. Wenn wir sie entfernen und Sie die Zwischenräume regelmäßig reinigen, kann sich das Zahnfleisch wieder beruhigen."
+      },
+      {
+       "t": "qa",
+       "q": "Ist das gefährlich?",
+       "a": "Am Anfang ist eine Gingivitis meistens gut behandelbar. Aber Zahnfleischbluten ist ein Warnsignal. Wenn die Entzündung lange unbehandelt bleibt, kann sie tiefer gehen und sich zu einer Parodontitis entwickeln."
+      },
+      {
+       "t": "qa",
+       "q": "Muss ich eine professionelle Zahnreinigung machen?",
+       "a": "Ich empfehle es. Bei der professionellen Zahnreinigung entfernen wir Beläge und Zahnstein gründlich. Dadurch wird die Bakterienzahl reduziert und das Zahnfleisch kann besser heilen."
+      },
+      {
+       "t": "qa",
+       "q": "Reicht eine Mundspülung?",
+       "a": "Nein. Eine Mundspülung kann unterstützen, aber sie ersetzt nicht das Putzen und die Zahnzwischenraumreinigung. Chlorhexidin kann kurzfristig sinnvoll sein, aber nicht dauerhaft wegen Verfärbungen und Geschmacksstörungen."
+      },
+      {
+       "t": "qa",
+       "q": "Welche Zahnbürste und welche Technik soll ich benutzen?",
+       "a": "Benutzen Sie eine weiche Zahnbürste und fluoridhaltige Zahnpasta. Putzen Sie zweimal täglich ohne starken Druck. Am Zahnfleischrand sind kleine rüttelnde Bewegungen sinnvoll."
+      },
+      {
+       "t": "qa",
+       "q": "Zahnseide oder Interdentalbürste?",
+       "a": "Bei engen Zwischenräumen ist Zahnseide geeignet. Bei größeren Zwischenräumen oder Zahnfleischproblemen sind Interdentalbürsten oft besser. Wir wählen die passende Größe gemeinsam aus."
+      }
+     ]
+    },
+    {
+     "h": "4. Parodontitis – Verdacht als Begleitbefund",
+     "blocks": [
+      {
+       "t": "warn",
+       "x": "Wichtig: Im Teil 1 nicht zu schnell sagen: „Sie haben sicher Parodontitis.“ Besser: „Es gibt Hinweise auf eine Parodontitis, das müssen wir genauer untersuchen.“"
+      },
+      {
+       "t": "h",
+       "x": "Definition"
+      },
+      {
+       "t": "p",
+       "x": "Parodontitis ist eine Entzündung des Zahnhalteapparates. Dabei ist nicht nur das Zahnfleisch betroffen, sondern auch die Strukturen, die den Zahn im Knochen halten. Mit der Zeit kann es zu Knochenabbau und Zahnlockerung kommen."
+      },
+      {
+       "t": "h",
+       "x": "Unterschied Gingivitis und Parodontitis"
+      },
+      {
+       "t": "note",
+       "say": true,
+       "x": "Bei einer Gingivitis ist nur das Zahnfleisch entzündet. Bei einer Parodontitis geht die Entzündung tiefer. Dann entstehen Zahnfleischtaschen und der Knochen kann sich zurückbilden. Gingivitis ist reversibel. Parodontitis kann man nicht immer vollständig rückgängig machen, aber man kann sie stoppen und stabilisieren."
+      },
+      {
+       "t": "h",
+       "x": "Hinweise auf Parodontitis"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Erhöhte Sondierungstiefen.",
+        "Blutung beim Sondieren.",
+        "Zahnfleischrückgang oder längere Zähne.",
+        "Zahnlockerung oder Zahnwanderung.",
+        "Mundgeruch, Eiter oder Schmerzen beim Kauen.",
+        "Röntgenologisch sichtbarer Knochenabbau."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Diagnostik"
+      },
+      {
+       "t": "say",
+       "x": "Um das sicher zu beurteilen, messen wir die Zahnfleischtaschen mit einer speziellen Sonde. Außerdem prüfen wir Blutung, Zahnlockerung und gegebenenfalls den Knochenabbau im Röntgenbild."
+      },
+      {
+       "t": "h",
+       "x": "Therapieplan"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Zuerst akute Beschwerden behandeln, zum Beispiel Pulpitis oder apikale Entzündung.",
+        "Dann Parodontalstatus erheben und Risiko einschätzen.",
+        "Professionelle Reinigung und Mundhygieneinstruktion.",
+        "Reinigung der Zahnfleischtaschen unter lokaler Betäubung.",
+        "Reevaluation nach einigen Wochen.",
+        "Regelmäßige unterstützende Parodontitistherapie / Nachsorge."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Aufklärung"
+      },
+      {
+       "t": "say",
+       "x": "Nach der Parodontitisbehandlung können die Zahnhälse empfindlich sein und es kann kurz zu leichtem Zahnfleischbluten kommen. Manchmal wirken die Zähne länger, weil die Entzündung und Schwellung zurückgehen. Ohne regelmäßige Nachsorge kann die Erkrankung wieder aktiv werden."
+      }
+     ]
+    },
+    {
+     "h": "5. Patientenfragen – Parodontitis",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "Ist das Parodontitis?",
+       "a": "Im Moment sehe ich Hinweise auf eine Zahnfleischentzündung. Ob es schon eine Parodontitis ist, müssen wir genauer prüfen. Dafür messen wir die Zahnfleischtaschen und beurteilen gegebenenfalls ein Röntgenbild."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist der Unterschied zwischen Gingivitis und Parodontitis?",
+       "a": "Bei Gingivitis ist nur das Zahnfleisch entzündet. Bei Parodontitis ist die Entzündung tiefer und kann den Knochen um die Zähne abbauen. Gingivitis ist reversibel, Parodontitis müssen wir stoppen und stabilisieren."
+      },
+      {
+       "t": "qa",
+       "q": "Kann ich meine Zähne verlieren?",
+       "a": "Bei einer einfachen Gingivitis normalerweise nicht. Bei unbehandelter Parodontitis kann es langfristig zu Knochenabbau, Zahnlockerung und Zahnverlust kommen. Deshalb sind Behandlung und Nachsorge sehr wichtig."
+      },
+      {
+       "t": "qa",
+       "q": "Was sind Zahnfleischtaschen?",
+       "a": "Eine Zahnfleischtasche ist ein vertiefter Spalt zwischen Zahn und Zahnfleisch. Dort sammeln sich Bakterien. Je tiefer die Tasche ist, desto schwieriger können Sie sie zu Hause reinigen."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist eine PA-Behandlung?",
+       "a": "Das ist eine systematische Behandlung der Parodontitis. Dabei reinigen wir die Zahnfleischtaschen gründlich, auch unter dem Zahnfleisch, damit die Bakterien reduziert werden und die Entzündung stoppt."
+      },
+      {
+       "t": "qa",
+       "q": "Tut die PA-Behandlung weh?",
+       "a": "Normalerweise nicht, weil wir bei Bedarf lokal betäuben. Danach können die Zahnhälse vorübergehend empfindlich sein."
+      },
+      {
+       "t": "qa",
+       "q": "Brauche ich Antibiotika?",
+       "a": "Nicht immer. Die wichtigste Behandlung ist die mechanische Reinigung der Taschen. Antibiotika sind nur in bestimmten schweren Fällen notwendig und ersetzen die Reinigung nicht."
+      },
+      {
+       "t": "qa",
+       "q": "Warum behandeln Sie erst das Zahnfleisch und dann die Krone oder Veneers?",
+       "a": "Wenn das Zahnfleisch entzündet ist und blutet, können wir nicht optimal trocken und sauber arbeiten. Außerdem müssen die Zähne stabil sein, bevor wir eine definitive oder ästhetische Versorgung planen."
+      }
+     ]
+    },
+    {
+     "h": "6. CMD durch Bruxismus – Begleitbefund",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Definition Bruxismus"
+      },
+      {
+       "t": "p",
+       "x": "Bruxismus bedeutet Zähneknirschen oder Zähnepressen. Viele Patienten machen das nachts unbewusst, manche auch tagsüber bei Stress oder Konzentration."
+      },
+      {
+       "t": "h",
+       "x": "Definition CMD"
+      },
+      {
+       "t": "p",
+       "x": "CMD bedeutet craniomandibuläre Dysfunktion. Das ist eine Funktionsstörung im Kausystem, also zwischen Zähnen, Kaumuskulatur und Kiefergelenken. Sie kann Kieferknacken, Schmerzen, Kopfschmerzen, Verspannungen und Zähneknirschen verursachen."
+      },
+      {
+       "t": "h",
+       "x": "Zusammenhang"
+      },
+      {
+       "t": "note",
+       "say": true,
+       "x": "Durch Pressen oder Knirschen werden Zähne, Kaumuskeln und Kiefergelenke überlastet. Dadurch können Abrasionen, empfindliche Zahnhälse, Muskelverspannungen, Kopfschmerzen und Kiefergelenksbeschwerden entstehen."
+      },
+      {
+       "t": "h",
+       "x": "Typische Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Abrasionen oder Attritionen an den Zähnen.",
+        "Empfindliche Zahnhälse oder keilförmige Defekte.",
+        "Morgendliche Kiefer- oder Kopfschmerzen.",
+        "Druckschmerz der Kaumuskulatur.",
+        "Kieferknacken oder eingeschränkte Mundöffnung.",
+        "Stress, Pressen oder nächtliches Knirschen in der Anamnese."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "CMD-Screening"
+      },
+      {
+       "t": "say",
+       "x": "Ein CMD-Screening ist eine kurze Untersuchung der Kieferfunktion. Wir fragen nach Schmerzen, Knacken und Knirschen. Dann tasten wir die Kaumuskulatur und Kiefergelenke ab, prüfen die Mundöffnung, die Bewegungen des Unterkiefers und den Biss."
+      },
+      {
+       "t": "h",
+       "x": "Therapieplan"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Akutes Hauptproblem zuerst behandeln, zum Beispiel WKB oder Füllung.",
+        "CMD-Kurzscreening oder Funktionsanalyse durchführen.",
+        "Individuelle Aufbissschiene anfertigen, meistens für die Nacht.",
+        "Physiotherapie, Wärme, Entspannungsübungen und Stressreduktion empfehlen.",
+        "Definitive Keramik, Veneers oder große Kronen erst planen, wenn die Funktion stabil ist."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Aufklärung"
+      },
+      {
+       "t": "say",
+       "x": "Die Schiene schützt die Zähne und entlastet Muskeln und Gelenke, heilt Bruxismus aber nicht immer vollständig. Am Anfang kann die Schiene ungewohnt sein oder Druckstellen verursachen. Wenn die Schmerzen zunehmen, muss die Schiene kontrolliert und angepasst werden."
+      }
+     ]
+    },
+    {
+     "h": "7. Patientenfragen – CMD / Bruxismus",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "Was ist Bruxismus?",
+       "a": "Bruxismus bedeutet Zähneknirschen oder Zähnepressen. Das passiert oft nachts unbewusst oder tagsüber bei Stress und Konzentration."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist CMD?",
+       "a": "CMD ist eine Funktionsstörung des Kausystems. Dabei arbeiten Zähne, Kaumuskeln und Kiefergelenke nicht harmonisch zusammen. Das kann Schmerzen, Knacken, Verspannungen und Kopfschmerzen verursachen."
+      },
+      {
+       "t": "qa",
+       "q": "Warum sind meine Zähne empfindlich?",
+       "a": "Durch Knirschen oder Pressen kann Zahnhartsubstanz verloren gehen. Dadurch liegen empfindlichere Bereiche frei, und die Zähne reagieren stärker auf Kälte, Wärme oder Druck."
+      },
+      {
+       "t": "qa",
+       "q": "Hilft die Schiene gegen Knirschen?",
+       "a": "Die Schiene schützt vor allem die Zähne und entlastet Muskeln und Gelenke. Sie verhindert nicht immer die Ursache des Knirschens, aber sie reduziert Schäden und kann Beschwerden lindern."
+      },
+      {
+       "t": "qa",
+       "q": "Wie lange muss ich die Schiene tragen?",
+       "a": "Bei Bruxismus meistens nachts. Wenn Sie auch tagsüber pressen, besprechen wir individuell, ob Sie die Schiene zeitweise auch tagsüber tragen sollten."
+      },
+      {
+       "t": "qa",
+       "q": "Kann ich mit der Schiene essen?",
+       "a": "Nein, bitte nicht. Beim Essen kann die Schiene beschädigt oder verformt werden und sie stört beim Kauen."
+      },
+      {
+       "t": "qa",
+       "q": "Stört die Schiene beim Sprechen?",
+       "a": "Am Anfang kann es eine kurze Eingewöhnungsphase geben. Manche Patienten lispeln leicht. Das wird meistens nach einigen Tagen besser."
+      },
+      {
+       "t": "qa",
+       "q": "Wie wird die Schiene hergestellt?",
+       "a": "Zuerst machen wir einen Abdruck oder digitalen Scan. Dann wird die Schiene individuell hergestellt. Danach probieren wir sie ein und kontrollieren, ob sie gut sitzt und der Biss gleichmäßig ist."
+      },
+      {
+       "t": "qa",
+       "q": "Warum machen Sie nicht direkt Veneers oder Kronen?",
+       "a": "Bei aktivem Knirschen können Veneers, Keramikkronen oder große Füllungen schneller brechen oder absplittern. Zuerst müssen wir die Funktion stabilisieren. Danach können wir definitive ästhetische Versorgungen sicherer planen."
+      },
+      {
+       "t": "qa",
+       "q": "Was soll ich machen, wenn die Schiene mehr Schmerzen macht?",
+       "a": "Dann kommen Sie bitte zur Kontrolle. Wir prüfen den Sitz, die Okklusion und die Kiefergelenke. Manchmal muss die Schiene angepasst werden."
+      }
+     ]
+    },
+    {
+     "h": "8. Kombinierte Antwort für die FSP",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Bei Pulpitis / apikaler Parodontitis plus Gingivitis und CMD"
+      },
+      {
+       "t": "say",
+       "x": "Frau/Herr ..., das Hauptproblem ist wahrscheinlich der Zahn ..., weil er Ihre akuten Schmerzen verursacht. Zusätzlich sehe ich eine Zahnfleischentzündung mit Blutung. Das spricht für eine Gingivitis; bei tieferen Taschen müssen wir auch eine Parodontitis ausschließen. Außerdem sehe ich Hinweise auf Knirschen oder Pressen, zum Beispiel Abnutzungen und verspannte Kaumuskeln. Deshalb behandeln wir zuerst den schmerzhaften Zahn. Danach planen wir eine professionelle Zahnreinigung, Mundhygieneinstruktion und gegebenenfalls eine Parodontitisdiagnostik. Zusätzlich empfehle ich eine CMD-Untersuchung und bei Bedarf eine Aufbissschiene, damit die Zähne und spätere Füllungen oder Kronen langfristig geschützt werden."
+      },
+      {
+       "t": "h",
+       "x": "Bei Diastema / Veneers plus Gingivitis und Bruxismus"
+      },
+      {
+       "t": "say",
+       "x": "Ästhetisch können wir die Lücke mit Komposit, Veneers oder Alignern behandeln. Aber vorher müssen wir das Zahnfleisch stabilisieren, weil entzündetes Zahnfleisch bluten kann und die Behandlung erschwert. Außerdem müssen wir das Knirschen berücksichtigen, weil Veneers oder Komposit bei starker Belastung schneller beschädigt werden können. Deshalb empfehle ich zuerst PZR und Mundhygiene, dann CMD-Abklärung und erst danach die definitive ästhetische Versorgung."
+      },
+      {
+       "t": "h",
+       "x": "Bei Abrasion / Zahnhalsdefekten plus Gingivitis und CMD"
+      },
+      {
+       "t": "say",
+       "x": "Die empfindlichen Zähne hängen wahrscheinlich mit Zahnhalsdefekten und Abnutzungen zusammen. Zusätzlich sehe ich Zahnfleischbluten, also eine begleitende Gingivitis. Außerdem passen die Abnutzungen und Muskelbeschwerden zu Bruxismus oder CMD. Deshalb empfehle ich PZR und Mundhygieneinstruktion, Kompositfüllungen für die empfindlichen Zahnhälse und eine Aufbissschiene zur Entlastung."
+      }
+     ]
+    },
+    {
+     "h": "9. Finaler Lernblock",
+     "blocks": [
+      {
+       "t": "note",
+       "say": true,
+       "x": "Zusätzlich zum Hauptproblem sehe ich bei Ihnen eine Zahnfleischentzündung und Hinweise auf Knirschen oder Pressen. Das Zahnfleischbluten spricht zunächst für eine Gingivitis. Wenn die Taschen tiefer sind oder Knochenabbau vorliegt, müssen wir eine Parodontitis ausschließen. Dafür messen wir die Zahnfleischtaschen und beurteilen gegebenenfalls ein Röntgenbild. Die Behandlung besteht aus professioneller Zahnreinigung, Mundhygieneinstruktion und bei bestätigter Parodontitis aus einer systematischen Reinigung der Zahnfleischtaschen. Außerdem passen die Abnutzungen und Muskelverspannungen zu Bruxismus oder CMD. Deshalb empfehle ich eine CMD-Untersuchung und eventuell eine Aufbissschiene. Wir behandeln zuerst das akute Zahnproblem, danach stabilisieren wir Zahnfleisch und Funktion, bevor wir definitive Füllungen, Kronen oder Veneers planen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "endo-paro",
+   "title": "Endo-Paro-Läsion – Aufklärung",
+   "sub": "İki kaynaklı iltihap: kombine tedavi, dürüst prognoz",
+   "sections": [
+    {
+     "h": "Merksatz für die Prüfung",
+     "blocks": [
+      {
+       "t": "note",
+       "x": "Bei einer Endo-Paro-Läsion reicht eine Behandlung allein nicht aus. Man muss sowohl die Ursache im Zahninneren als auch die Entzündung am Zahnhalteapparat behandeln."
+      }
+     ]
+    },
+    {
+     "h": "1. Struktur im Patientengespräch",
+     "blocks": [
+      {
+       "t": "ol",
+       "x": [
+        "Diagnose / Verdacht einfach erklären.",
+        "Ursache erklären: Zahninneres + Zahnhalteapparat.",
+        "Notwendige Untersuchungen erklären.",
+        "Akutbehandlung und Schmerzbehandlung erklären.",
+        "Wurzelkanalbehandlung erklären, wenn Zahn erhaltungswürdig ist.",
+        "Parodontitisbehandlung erklären.",
+        "Prognose ehrlich besprechen: Knochenabbau, Taschentiefe, Lockerung.",
+        "Risiken, Alternativen und Nachsorge erklären."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "2. Einstieg – Verdachtsdiagnose erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Frau/Herr ..., aufgrund Ihrer Beschwerden, der klinischen Untersuchung und der Röntgenaufnahme besteht bei Ihnen der Verdacht auf eine sogenannte Endo-Paro-Läsion."
+      },
+      {
+       "t": "say",
+       "x": "Das bedeutet, dass wahrscheinlich zwei Probleme gleichzeitig vorliegen: Zum einen ist der Zahnnerv im Inneren des Zahnes entzündet oder abgestorben, und zum anderen ist auch der Zahnhalteapparat, also Zahnfleisch, Knochen und Haltefasern, entzündet."
+      },
+      {
+       "t": "say",
+       "x": "Dadurch können Schmerzen beim Kauen, Zahnlockerung, Zahnfleischbluten, Eiter, ein unangenehmer Geschmack oder eine tiefe Zahnfleischtasche entstehen."
+      }
+     ]
+    },
+    {
+     "h": "3. Noch einfacher für die Patientin / den Patienten",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Einfach gesagt: Die Entzündung kommt nicht nur aus dem Zahninneren, sondern auch aus dem Zahnfleischbereich. Deshalb müssen wir beide Ursachen behandeln, sonst heilt der Zahn nicht richtig aus."
+      },
+      {
+       "t": "say",
+       "x": "Das Ziel ist, die Entzündung zu stoppen, Ihre Beschwerden zu lindern und zu prüfen, ob wir den Zahn langfristig erhalten können."
+      }
+     ]
+    },
+    {
+     "h": "4. Untersuchungen erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Zuerst müssen wir den Zahn genauer untersuchen."
+      },
+      {
+       "t": "say",
+       "x": "Dafür mache ich einen Kältetest, um zu prüfen, ob der Zahnnerv noch lebt. Außerdem kontrolliere ich, ob der Zahn klopfempfindlich oder gelockert ist."
+      },
+      {
+       "t": "say",
+       "x": "Danach messe ich die Zahnfleischtaschen und beurteile den Knochen auf dem Röntgenbild."
+      },
+      {
+       "t": "say",
+       "x": "Je nach Befund kann auch ein OPG oder in komplizierten Fällen ein DVT notwendig sein."
+      }
+     ]
+    },
+    {
+     "h": "5. Behandlung, wenn der Zahn erhaltungswürdig ist",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Wenn der Zahn noch erhaltungswürdig ist, beginnen wir meistens zuerst mit der Wurzelkanalbehandlung."
+      },
+      {
+       "t": "say",
+       "x": "Dabei wird der Zahn betäubt, mit einem Gummituch isoliert und eröffnet. Dann entfernen wir das entzündete oder abgestorbene Nervengewebe, reinigen und desinfizieren die Wurzelkanäle und legen häufig ein Medikament ein, meistens Calciumhydroxid."
+      },
+      {
+       "t": "say",
+       "x": "Das Ziel ist, die Entzündung aus dem Zahninneren zu beseitigen und die Schmerzen zu reduzieren."
+      },
+      {
+       "t": "say",
+       "x": "Nach einigen Tagen oder Wochen kontrollieren wir den Zahn. Wenn die Beschwerden zurückgehen, füllen wir die Wurzelkanäle definitiv und verschließen den Zahn dicht."
+      }
+     ]
+    },
+    {
+     "h": "6. Parodontale Behandlung erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Zusätzlich müssen wir auch das Zahnfleisch und den Zahnhalteapparat behandeln."
+      },
+      {
+       "t": "say",
+       "x": "Dafür machen wir zunächst eine professionelle Reinigung und eine Mundhygieneunterweisung."
+      },
+      {
+       "t": "say",
+       "x": "Danach folgt, falls notwendig, eine systematische Parodontitisbehandlung. Dabei werden die Zahnfleischtaschen unter lokaler Betäubung gründlich gereinigt, auch unterhalb des Zahnfleischrandes."
+      },
+      {
+       "t": "say",
+       "x": "Wichtig ist, dass Sie danach regelmäßig zur Nachsorge kommen, weil Parodontitis eine chronische Erkrankung ist."
+      }
+     ]
+    },
+    {
+     "h": "7. Prognose ehrlich erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Bei Ihnen scheint der Knochen um den Zahn bereits teilweise abgebaut zu sein. Deshalb müssen wir ehrlich über die Prognose sprechen."
+      },
+      {
+       "t": "say",
+       "x": "Wenn die Tasche sehr tief ist, der Knochenverlust stark ist oder der Zahn stark gelockert ist, kann die Prognose ungünstig sein."
+      },
+      {
+       "t": "say",
+       "x": "Dann kann es sein, dass der Zahn trotz Behandlung langfristig nicht erhalten werden kann."
+      },
+      {
+       "t": "say",
+       "x": "Wir versuchen natürlich, den Zahn zu erhalten, wenn das medizinisch sinnvoll ist. Aber wenn der Zahn eine schlechte Prognose hat, wäre eine Extraktion manchmal die bessere Lösung, um die Entzündung zu stoppen und den Knochen nicht weiter zu verlieren."
+      }
+     ]
+    },
+    {
+     "h": "8. Falls Extraktion notwendig ist",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Falls der Zahn nicht erhaltungswürdig ist, müssten wir ihn entfernen."
+      },
+      {
+       "t": "say",
+       "x": "Danach gibt es verschiedene Möglichkeiten, die Lücke zu versorgen, zum Beispiel eine provisorische Versorgung, später eine Brücke, eine Prothese oder ein Implantat."
+      },
+      {
+       "t": "say",
+       "x": "Vor einem Implantat muss aber zuerst die Entzündung vollständig ausgeheilt sein und die Parodontitis stabil behandelt werden."
+      }
+     ]
+    },
+    {
+     "h": "9. Risiken der Behandlung",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Wie bei jeder Behandlung gibt es auch Risiken."
+      },
+      {
+       "t": "say",
+       "x": "Bei der Wurzelkanalbehandlung kann es trotz sorgfältiger Reinigung zu anhaltenden Beschwerden kommen."
+      },
+      {
+       "t": "say",
+       "x": "Manchmal heilt die Entzündung nicht vollständig aus, dann kann eine Revision, eine Wurzelspitzenresektion oder eine Extraktion notwendig werden."
+      },
+      {
+       "t": "say",
+       "x": "Bei der Parodontitisbehandlung kann es vorübergehend zu empfindlichen Zahnhälsen, leichtem Zahnfleischbluten oder Schmerzen kommen."
+      },
+      {
+       "t": "say",
+       "x": "Außerdem kann das Zahnfleisch nach der Entzündungsheilung etwas zurückgehen."
+      }
+     ]
+    },
+    {
+     "h": "10. Wenn die Patientin / der Patient nach Antibiotika fragt",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Ein Antibiotikum ist nicht immer notwendig."
+      },
+      {
+       "t": "say",
+       "x": "Wir geben Antibiotika nur, wenn die Entzündung sich ausbreitet, wenn eine deutliche Schwellung, Fieber, Lymphknotenschwellung oder ein reduzierter Allgemeinzustand vorliegt."
+      },
+      {
+       "t": "say",
+       "x": "Die wichtigste Behandlung ist die Beseitigung der Ursache, also die Reinigung des Wurzelkanals und der Zahnfleischtaschen."
+      }
+     ]
+    },
+    {
+     "h": "11. Nachsorge erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Nach der Behandlung sind regelmäßige Kontrollen sehr wichtig."
+      },
+      {
+       "t": "say",
+       "x": "Wir kontrollieren die Beschwerden, die Zahnlockerung, die Taschentiefen und machen später eine Röntgenkontrolle, um zu sehen, ob der Knochen heilt."
+      },
+      {
+       "t": "say",
+       "x": "Außerdem ist Ihre Mitarbeit sehr wichtig: gute Mundhygiene, Interdentalbürstchen und regelmäßige professionelle Nachsorge verbessern die Prognose deutlich."
+      }
+     ]
+    },
+    {
+     "h": "12. Komplette Antwort zum Auswendiglernen",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Frau/Herr ..., bei Ihnen besteht der Verdacht auf eine Endo-Paro-Läsion. Das bedeutet, dass die Entzündung wahrscheinlich sowohl vom Zahninneren als auch vom Zahnhalteapparat ausgeht. Deshalb reicht eine einfache Füllung oder Reinigung allein nicht aus."
+      },
+      {
+       "t": "say",
+       "x": "Wir müssen zuerst genau untersuchen, ob der Zahnnerv noch vital ist, ob der Zahn klopfempfindlich oder gelockert ist, wie tief die Zahnfleischtaschen sind und wie viel Knochen im Röntgenbild noch vorhanden ist."
+      },
+      {
+       "t": "say",
+       "x": "Wenn der Zahn noch erhaltungswürdig ist, beginnen wir in der Regel mit einer Wurzelkanalbehandlung. Dabei entfernen wir das entzündete oder abgestorbene Nervengewebe, reinigen und desinfizieren die Wurzelkanäle und legen gegebenenfalls ein Medikament ein. Danach wird der Zahn dicht verschlossen."
+      },
+      {
+       "t": "say",
+       "x": "Zusätzlich ist eine Parodontitisbehandlung notwendig, bei der die Zahnfleischtaschen gründlich gereinigt werden."
+      },
+      {
+       "t": "say",
+       "x": "Wichtig ist aber: Die Prognose hängt stark vom Knochenabbau, der Taschentiefe und der Zahnlockerung ab. Wenn der Zahn zu stark gelockert ist oder zu wenig Knochen vorhanden ist, kann es sein, dass eine Zahnentfernung sinnvoller ist."
+      },
+      {
+       "t": "say",
+       "x": "Danach können wir die Lücke später mit einer Brücke, Prothese oder einem Implantat versorgen, aber erst wenn die Entzündung ausgeheilt und die Parodontitis stabil ist."
+      }
+     ]
+    },
+    {
+     "h": "13. Mini-Version, wenn du blockierst",
+     "blocks": [
+      {
+       "t": "note",
+       "say": true,
+       "x": "Es handelt sich wahrscheinlich um eine kombinierte Entzündung aus dem Zahninneren und dem Zahnhalteapparat. Deshalb brauchen wir eine kombinierte Therapie: zuerst genaue Diagnostik, dann meistens Wurzelkanalbehandlung zur Schmerz- und Infektionskontrolle und zusätzlich eine Parodontitisbehandlung. Die Prognose hängt vom Knochenabbau, der Taschentiefe und der Zahnlockerung ab. Wenn der Zahn nicht erhaltungswürdig ist, müssen wir über eine Extraktion und spätere prothetische Versorgung sprechen."
+      }
+     ]
+    },
+    {
+     "h": "14. Typische Patientenfragen – kurze Antworten",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "Kann man den Zahn retten?",
+       "a": "Das hängt vom Knochenabbau, der Zahnlockerung und der Taschentiefe ab. Wenn die Prognose akzeptabel ist, versuchen wir den Zahn zu erhalten."
+      },
+      {
+       "t": "qa",
+       "q": "Warum reicht eine Reinigung nicht?",
+       "a": "Weil die Entzündung wahrscheinlich auch aus dem Zahninneren kommt. Deshalb müssen wir den Wurzelkanal und die Zahnfleischtaschen behandeln."
+      },
+      {
+       "t": "qa",
+       "q": "Warum reicht eine Wurzelkanalbehandlung nicht?",
+       "a": "Weil zusätzlich der Zahnhalteapparat betroffen ist. Ohne Parodontitisbehandlung kann die Entzündung weiter bestehen bleiben."
+      },
+      {
+       "t": "qa",
+       "q": "Tut die Behandlung weh?",
+       "a": "Nein, die Behandlung erfolgt unter lokaler Betäubung. Danach können leichte Beschwerden auftreten, die normalerweise mit Schmerzmitteln kontrollierbar sind."
+      },
+      {
+       "t": "qa",
+       "q": "Brauche ich ein Antibiotikum?",
+       "a": "Nicht immer. Antibiotika geben wir nur bei Ausbreitung, Fieber, starker Schwellung oder reduziertem Allgemeinzustand."
+      },
+      {
+       "t": "qa",
+       "q": "Wann kann ich ein Implantat bekommen?",
+       "a": "Erst wenn die Entzündung vollständig ausgeheilt ist und die Parodontitis stabil behandelt wurde."
+      }
+     ]
+    },
+    {
+     "h": "15. Prüfungs-Tipp",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Sprich nicht zu kompliziert. Der Patient muss verstehen: zwei Ursachen – kombinierte Therapie – Prognose abhängig vom Knochen.",
+        "Sag immer: Wir versuchen den Zahn zu erhalten, wenn es medizinisch sinnvoll ist.",
+        "Bei schlechter Prognose offen über Extraktion sprechen, aber ruhig und empathisch.",
+        "Implantat erst nach Entzündungsfreiheit und stabiler PA-Situation erwähnen."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keil",
+   "title": "Keilförmige Defekte – Patient-Arzt-Gespräch",
+   "sub": "Münih 2026 vakası: tam diyalog, açıklama, hasta soruları",
+   "sections": [
+    {
+     "h": "1. Fallidee aus München 2026",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Patientin: Frau Wagner, privat versichert. Sie stellt sich wegen seit einer Woche bestehender Empfindlichkeit im rechten Oberkiefer vor. Die Beschwerden treten vor allem bei Kälte auf und werden mit 2/10 angegeben. Zusätzlich berichtet sie über Zahnfleischbluten und Nackenschmerzen. Sie weiß nicht, ob sie knirscht. Allgemeinanamnese unauffällig. Sie putzt zweimal täglich mit elektrischer Zahnbürste und verwendet Zahnseide. Klinisch: keilförmige Defekte an 12, 13, 14 und 15."
+      }
+     ]
+    },
+    {
+     "h": "2. Einstieg",
+     "blocks": [
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Guten Tag Frau Wagner, mein Name ist ..., ich bin Zahnarzt. Was führt Sie heute zu uns?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Ich habe seit etwa einer Woche empfindliche Zähne im rechten Oberkiefer, vor allem bei Kälte."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Verstehe. Dann stelle ich Ihnen zuerst ein paar Fragen zu Ihren Beschwerden, zum Zahnfleisch und zu Ihrer Mundhygiene. Danach untersuche ich die Zähne genau und erkläre Ihnen die Behandlungsmöglichkeiten."
+      }
+     ]
+    },
+    {
+     "h": "3. Spezielle Anamnese – Schmerzen",
+     "blocks": [
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Seit wann bestehen die Beschwerden genau?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Seit ungefähr einer Woche."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Wo genau spüren Sie die Beschwerden?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Im rechten Oberkiefer."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Treten die Beschwerden eher bei Kälte, Wärme, Süßem oder beim Zähneputzen auf?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Vor allem bei Kälte."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Wie stark sind die Schmerzen auf einer Skala von 0 bis 10?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Ungefähr 2 von 10. Es ist eher eine Empfindlichkeit."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Sind die Schmerzen dauerhaft oder verschwinden sie schnell wieder?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Sie verschwinden schnell wieder."
+      },
+      {
+       "t": "note",
+       "say": true,
+       "x": "Das spricht eher für empfindliche Zahnhälse als für eine starke Entzündung des Zahnnervs. Trotzdem prüfen wir das gleich klinisch."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Haben Sie Schmerzen beim Kauen oder Zubeißen?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Nein."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Haben Sie spontane Schmerzen, also Schmerzen ohne Reiz?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Nein."
+      }
+     ]
+    },
+    {
+     "h": "4. Zahnfleischbluten / Gingivitis / Parodontitis",
+     "blocks": [
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Sie haben auch Zahnfleischbluten bemerkt. Seit wann besteht das?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Seit einiger Zeit, vor allem beim Zähneputzen."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Blutet das Zahnfleisch nur beim Putzen oder auch spontan?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Nur beim Putzen."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Haben Sie Mundgeruch bemerkt?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Nein."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Haben Sie das Gefühl, dass Zähne locker sind oder sich verschoben haben?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Nein."
+      },
+      {
+       "t": "note",
+       "say": true,
+       "x": "Wegen des Zahnfleischblutens werden wir später die Zahnfleischtaschen messen, um zwischen einer oberflächlichen Zahnfleischentzündung und einer Parodontitis zu unterscheiden."
+      }
+     ]
+    },
+    {
+     "h": "5. CMD / Bruxismus / Nackenschmerzen",
+     "blocks": [
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Sie haben Nackenschmerzen angegeben. Haben Sie auch Kiefergelenkschmerzen, Kopfschmerzen oder Muskelverspannungen?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Ja, manchmal Nackenverspannungen."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Knirschen oder pressen Sie mit den Zähnen, tagsüber oder nachts?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Ich weiß es nicht."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Wachen Sie morgens mit Schmerzen in der Kaumuskulatur oder im Kiefergelenk auf?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Manchmal bin ich verspannt."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Haben Sie Stress?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Ja, etwas."
+      },
+      {
+       "t": "note",
+       "say": true,
+       "x": "Das ist wichtig, weil Knirschen oder Pressen zu Überlastungen führen kann. Diese Kräfte können Zahnhalsdefekte und Beschwerden begünstigen. Deshalb würde ich zusätzlich ein CMD-Screening durchführen."
+      }
+     ]
+    },
+    {
+     "h": "6. Mundhygiene und Säureanamnese",
+     "blocks": [
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Wie oft putzen Sie Ihre Zähne?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Zweimal täglich."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Benutzen Sie eine elektrische oder eine manuelle Zahnbürste?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Eine elektrische Zahnbürste."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Hat Ihre Zahnbürste eine Druckkontrolle?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Ja, ich glaube schon."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Drücken Sie beim Putzen stark auf?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Vielleicht manchmal."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Benutzen Sie Zahnseide oder Interdentalbürstchen?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Ich benutze Zahnseide."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Welche Zahnpasta benutzen Sie? Ist es eine Whitening-Zahnpasta?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Manchmal benutze ich Whitening-Zahnpasta."
+      },
+      {
+       "t": "note",
+       "say": true,
+       "x": "Whitening-Zahnpasten können manchmal abrasiver sein. Bei empfindlichen Zahnhälsen empfehle ich eher eine fluoridhaltige, wenig abrasive Zahnpasta oder eine Sensitiv-Zahnpasta."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Trinken Sie häufig säurehaltige Getränke, zum Beispiel Cola, Energy-Drinks, Orangensaft, Zitronenwasser oder Wein?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Nicht besonders viel."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Haben Sie häufig Sodbrennen oder Reflux?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Nein."
+      },
+      {
+       "t": "note",
+       "say": true,
+       "x": "Wichtig: Nach sauren Speisen oder Getränken sollten Sie nicht sofort putzen. Der Zahnschmelz ist dann kurzzeitig weicher. Besser ist es, mit Wasser auszuspülen und ungefähr 30 Minuten zu warten."
+      }
+     ]
+    },
+    {
+     "h": "7. Untersuchung erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Ich schaue mir zuerst die betroffenen Zähne an und prüfe, wie tief die Defekte am Zahnhals sind. Danach mache ich einen Kältetest, um zu sehen, ob der Zahnnerv normal reagiert."
+      },
+      {
+       "t": "say",
+       "x": "Wegen des Zahnfleischblutens messe ich die Zahnfleischtaschen mit einer speziellen Sonde. Das nennt man PSI. Dadurch können wir feststellen, ob nur eine Gingivitis oder schon eine Parodontitis vorliegt."
+      },
+      {
+       "t": "say",
+       "x": "Wegen Ihrer Nackenschmerzen und der möglichen Parafunktion untersuche ich zusätzlich die Kaumuskulatur, die Kiefergelenke, die Mundöffnung und die Bewegungen des Unterkiefers. Das nennt man CMD-Screening."
+      },
+      {
+       "t": "say",
+       "x": "Falls ein Zahn ungewöhnlich stark oder länger schmerzt, machen wir zusätzlich eine Röntgenaufnahme, um Karies oder eine Entzündung an der Wurzel auszuschließen."
+      }
+     ]
+    },
+    {
+     "h": "8. Diagnose einfach erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Frau Wagner, bei Ihnen sehe ich an den Zähnen 12, 13, 14 und 15 sogenannte keilförmige Defekte."
+      },
+      {
+       "t": "say",
+       "x": "Das sind Zahnhalsdefekte. Dabei ist im Bereich des Zahnhalses Zahnsubstanz verloren gegangen. Dadurch liegt Dentin frei, und deshalb reagieren die Zähne empfindlich auf Kälte."
+      },
+      {
+       "t": "say",
+       "x": "Das ist nicht automatisch Karies. Es handelt sich meistens um einen nicht-kariösen Zahnhartsubstanzverlust."
+      },
+      {
+       "t": "say",
+       "x": "Die Ursache ist häufig multifaktoriell: zu viel Druck beim Zähneputzen, eine abrasive Zahnpasta, Säuren aus Getränken oder Reflux und auch Knirschen oder Pressen können eine Rolle spielen. Bei Ihnen müssen wir wegen der Nackenschmerzen auch an Bruxismus beziehungsweise CMD denken."
+      },
+      {
+       "t": "say",
+       "x": "Deshalb behandeln wir nicht nur die Defekte, sondern auch die Ursachen."
+      }
+     ]
+    },
+    {
+     "h": "9. Therapieplan patientenverständlich",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Ich empfehle folgendes Vorgehen:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Zuerst genaue Untersuchung der Zähne, des Zahnfleisches und der Kieferfunktion.",
+        "Wegen des Zahnfleischblutens: professionelle Zahnreinigung und Mundhygieneunterweisung.",
+        "Kontrolle der Putztechnik und des Putzdrucks. Eine elektrische Zahnbürste ist grundsätzlich gut, besonders mit Druckkontrolle.",
+        "Fluoridhaltige, wenig abrasive Zahnpasta oder Sensitiv-Zahnpasta; bei Bedarf Fluoridlack oder Desensibilisierung.",
+        "Bei tieferen Defekten oder bleibender Empfindlichkeit: zahnfarbene Kompositfüllungen.",
+        "Bei Verdacht auf Bruxismus/CMD: Aufbissschiene, ggf. Physiotherapie und Stressreduktion.",
+        "Veneers sind eher eine spätere ästhetische Option. Bei Verdacht auf Bruxismus würde ich zuerst konservativ mit Komposit und Schiene beginnen."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "10. Patientenfragen und perfekte Antworten",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "Was ist eine Kunststofffüllung?",
+       "a": "Eine Kunststofffüllung ist eine zahnfarbene Füllung aus Komposit. Komposit besteht aus Kunststoff mit kleinen Keramikpartikeln. Sie wird direkt am Zahn befestigt und kann den Defekt am Zahnhals abdecken. Dadurch wird der Zahn geschützt und die Empfindlichkeit kann deutlich besser werden."
+      },
+      {
+       "t": "qa",
+       "q": "Ist die Füllung zahnfarbig?",
+       "a": "Ja. Wir wählen die Farbe so aus, dass sie möglichst gut zu Ihren natürlichen Zähnen passt."
+      },
+      {
+       "t": "qa",
+       "q": "Wie lange hält eine Kompositfüllung?",
+       "a": "Das hängt von Mundhygiene, Belastung, Ernährung und möglichem Knirschen ab. Bei guter Pflege kann sie mehrere Jahre halten. Wenn Sie knirschen, kann die Haltbarkeit kürzer sein, deshalb ist die Schiene wichtig."
+      },
+      {
+       "t": "qa",
+       "q": "Was passiert, wenn sich die Füllung verfärbt?",
+       "a": "Oberflächliche Verfärbungen kann man oft polieren. Wenn die Füllung tiefer verfärbt oder undicht ist, kann man sie reparieren oder austauschen."
+      },
+      {
+       "t": "qa",
+       "q": "Werden die Schmerzen nach den Füllungen weg?",
+       "a": "In vielen Fällen ja, weil das freiliegende Dentin abgedeckt wird. Am Anfang kann noch eine kurze Empfindlichkeit bestehen. Wichtig ist aber, dass wir auch die Ursache behandeln, sonst können neue Beschwerden entstehen."
+      },
+      {
+       "t": "qa",
+       "q": "Wie läuft die Kompositfüllung ab?",
+       "a": "Zuerst reinigen wir den Zahn und wählen die passende Farbe aus. Falls nötig, betäuben wir den Bereich. Danach legen wir den Zahn trocken, meistens mit Kofferdam oder relativer Trockenlegung. Dann bereiten wir die Oberfläche vor, tragen einen Haftvermittler auf und bauen den Defekt schichtweise mit Komposit auf. Am Ende wird die Füllung ausgehärtet, ausgearbeitet, poliert und der Biss kontrolliert."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Kofferdam?",
+       "a": "Kofferdam ist ein kleines Gummituch, mit dem wir den Zahn während der Behandlung trockenlegen. Das ist wichtig, weil Komposit nur auf einem trockenen Zahn gut haftet. Außerdem schützt es Sie vor kleinen Instrumenten und Materialien."
+      },
+      {
+       "t": "qa",
+       "q": "Brauche ich eine Betäubung?",
+       "a": "Bei kleinen Zahnhalsdefekten nicht immer. Wenn die Zahnhälse sehr empfindlich sind oder die Defekte tiefer sind, können wir natürlich lokal betäuben."
+      },
+      {
+       "t": "qa",
+       "q": "Was sind Veneers?",
+       "a": "Veneers sind dünne Keramikschalen, die auf die Vorderfläche der Zähne geklebt werden. Sie sind sehr ästhetisch, aber aufwendiger und teurer als Komposit."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist besser, Komposit oder Keramikveneers?",
+       "a": "Das hängt vom Befund ab. Komposit ist schonender, schneller, günstiger und gut reparierbar. Keramikveneers sind ästhetisch sehr stabil und verfärben sich weniger, aber sie sind teurer und aufwendiger. Bei Verdacht auf Knirschen empfehle ich zuerst Komposit und eine Schiene, weil Komposit leichter angepasst und repariert werden kann."
+      },
+      {
+       "t": "qa",
+       "q": "Warum nicht sofort Veneers?",
+       "a": "Weil wir zuerst die Ursache klären müssen. Wenn Knirschen oder Pressen vorliegt, können Veneers stärker belastet werden und eher brechen oder sich lösen. Deshalb stabilisieren wir zuerst die Situation mit Schiene und behandeln die Empfindlichkeit konservativ."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Gingivitis?",
+       "a": "Gingivitis ist eine oberflächliche Zahnfleischentzündung. Typisch sind Zahnfleischbluten, Rötung und Schwellung. Sie ist meistens reversibel, wenn man die Beläge entfernt und die Mundhygiene verbessert."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Parodontitis?",
+       "a": "Parodontitis ist eine tiefere Entzündung des Zahnhalteapparates. Dabei können Zahnfleischtaschen und Knochenabbau entstehen. Deshalb messen wir die Taschen. Wenn eine Parodontitis vorliegt, braucht man eine systematische Parodontitisbehandlung."
+      },
+      {
+       "t": "qa",
+       "q": "Was führt zu Parodontitis?",
+       "a": "Hauptursache sind bakterielle Beläge am Zahnfleischrand und in den Zahnfleischtaschen. Risikofaktoren sind zum Beispiel Rauchen, Diabetes, genetische Veranlagung, Stress und unzureichende Mundhygiene."
+      },
+      {
+       "t": "qa",
+       "q": "Ist eine elektrische Zahnbürste gut oder soll ich manuell putzen?",
+       "a": "Eine elektrische Zahnbürste ist grundsätzlich sehr gut, besonders wenn sie eine Druckkontrolle hat. Entscheidend ist nicht nur die Bürste, sondern die richtige Technik: nicht schrubben, nicht zu stark drücken und systematisch putzen. Ich würde Ihre Technik kontrollieren und gegebenenfalls anpassen."
+      },
+      {
+       "t": "qa",
+       "q": "Wie soll ich meine Zähne putzen?",
+       "a": "Ich empfehle eine schonende Technik: die Zahnbürste etwa im 45-Grad-Winkel zum Zahnfleisch halten, kleine rüttelnde Bewegungen machen, nicht schrubben und nicht zu stark drücken. Zwei Minuten, zweimal täglich, mit fluoridhaltiger Zahnpasta."
+      },
+      {
+       "t": "qa",
+       "q": "Reicht eine PZR einmal pro Jahr?",
+       "a": "Das hängt vom Risiko ab. Bei guter Mundhygiene kann einmal pro Jahr reichen. Wenn Zahnfleischbluten, Parodontitisrisiko oder viele Beläge vorliegen, empfehlen wir oft kürzere Intervalle, zum Beispiel alle 3 bis 6 Monate. Das entscheiden wir nach dem PSI- und PA-Befund."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist eine Aufbissschiene?",
+       "a": "Eine Aufbissschiene ist eine individuell angefertigte Kunststoffschiene, meistens für die Nacht. Sie schützt die Zähne vor Überlastung durch Knirschen oder Pressen und kann die Muskulatur und Kiefergelenke entlasten."
+      },
+      {
+       "t": "qa",
+       "q": "Wie wird eine Aufbissschiene hergestellt?",
+       "a": "Wir machen zuerst einen Abdruck oder digitalen Scan. Danach wird die Schiene individuell im Labor oder digital hergestellt. Bei der Anprobe kontrollieren wir den Sitz und den Biss und passen die Schiene fein an."
+      },
+      {
+       "t": "qa",
+       "q": "Muss ich die Schiene auch tagsüber tragen?",
+       "a": "Meistens trägt man sie nachts. Wenn Sie tagsüber stark pressen, kann sie in Ruhephasen auch tagsüber helfen, aber nicht beim Essen. Zusätzlich sind bewusste Entspannungsübungen wichtig."
+      },
+      {
+       "t": "qa",
+       "q": "Können Säuren die Defekte verschlimmern?",
+       "a": "Ja. Säuren aus Cola, Energydrinks, Fruchtsäften, Zitrusfrüchten oder Reflux können Mineralien aus dem Zahnschmelz lösen. Nach sauren Lebensmitteln sollten Sie mit Wasser ausspülen und erst nach etwa 30 Minuten putzen."
+      }
+     ]
+    },
+    {
+     "h": "11. Komplette Aufklärung zum Auswendiglernen",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Frau Wagner, bei Ihnen sehe ich keilförmige Defekte an den Zähnen 12 bis 15. Das bedeutet, dass im Bereich der Zahnhälse Zahnsubstanz verloren gegangen ist. Dadurch liegt Dentin frei, und das erklärt Ihre Empfindlichkeit auf Kälte. Es handelt sich dabei nicht automatisch um Karies, sondern meistens um einen nicht-kariösen Zahnhartsubstanzverlust."
+      },
+      {
+       "t": "say",
+       "x": "Die Ursache ist häufig multifaktoriell: zu viel Druck beim Zähneputzen, eine abrasive Zahnpasta, Säuren aus Getränken oder Reflux und auch Knirschen oder Pressen können eine Rolle spielen. Wegen Ihrer Nackenschmerzen und der möglichen Verspannung würde ich zusätzlich ein CMD-Screening durchführen. Wegen des Zahnfleischblutens messe ich auch die Zahnfleischtaschen mit dem PSI, um eine Gingivitis oder Parodontitis auszuschließen."
+      },
+      {
+       "t": "say",
+       "x": "Therapeutisch würde ich zuerst eine professionelle Zahnreinigung und eine Mundhygieneunterweisung empfehlen. Wir kontrollieren Ihre Putztechnik und den Putzdruck. Eine elektrische Zahnbürste ist grundsätzlich gut, besonders mit Druckkontrolle. Zusätzlich empfehle ich eine fluoridhaltige, wenig abrasive Zahnpasta oder eine Sensitiv-Zahnpasta."
+      },
+      {
+       "t": "say",
+       "x": "Bei leichten Beschwerden können wir die Zahnhälse fluoridieren oder mit einem desensibilisierenden Lack behandeln. Wenn die Defekte tiefer sind oder die Empfindlichkeit bleibt, können wir sie mit zahnfarbenem Komposit versorgen. Falls Knirschen oder CMD vorliegt, empfehle ich zusätzlich eine Aufbissschiene und gegebenenfalls Physiotherapie oder Stressreduktion. Veneers sind eine ästhetische Möglichkeit, aber bei Verdacht auf Bruxismus würde ich zuerst die Ursache behandeln und eher mit Komposit und Schiene beginnen."
+      }
+     ]
+    },
+    {
+     "h": "12. Mini-Version, falls du blockierst",
+     "blocks": [
+      {
+       "t": "note",
+       "say": true,
+       "x": "Bei Ihnen liegen keilförmige Defekte an den Zahnhälsen vor. Dadurch liegt Dentin frei, deshalb reagieren die Zähne auf Kälte empfindlich. Die Ursache ist meistens eine Kombination aus Putzdruck, Säuren und eventuell Knirschen oder Pressen. Ich würde die Zähne, das Zahnfleisch mit PSI und wegen Ihrer Nackenschmerzen auch die Kiefergelenke und Kaumuskulatur untersuchen. Behandeln würde ich zuerst mit PZR, Mundhygieneunterweisung, Sensitiv-Zahnpasta und Fluoridierung. Bei tieferen Defekten kommen zahnfarbene Kompositfüllungen infrage. Bei Bruxismus empfehle ich zusätzlich eine Aufbissschiene."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fraktur",
+   "title": "Zahnfraktur / Frontzahntrauma – Simulationsscript",
+   "sub": "Diş 11, bisiklet kazası, dil altında fragman, lateks alerjisi, pulpa açık",
+   "sections": [
+    {
+     "h": "Ziel des Scripts",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Dieses Dokument ist ein kompletter Teil-1-Script für den Fall Zahnfraktur. Es ist so formuliert, dass du ihn in der FSP fast direkt sagen kannst: ruhig, patientenverständlich und strukturiert."
+      },
+      {
+       "t": "note",
+       "x": "Der typische Münchner Fall: Zahn 11, Fahrradunfall am selben Morgen, Patientin hat das Fragment unter der Zunge aufbewahrt, Latexallergie, Fraktur mit eröffneter und blutender Pulpa, Perkussion positiv, Vitalität stark positiv, keine Lockerung, keine Schwellung. Therapie: latexfreier Kofferdam, Wurzelkanalbehandlung, eventuell Fragment-Reattachment oder Komposit-Provisorium, später Glasfaserstift und Keramikkrone."
+      }
+     ]
+    },
+    {
+     "h": "1. Gesprächsbeginn",
+     "blocks": [
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Guten Tag, Frau Wagner, mein Name ist ..., ich bin Zahnarzt. Was führt Sie heute zu uns?"
+      },
+      {
+       "t": "dlg",
+       "w": "P",
+       "x": "Ich hatte heute Morgen einen Fahrradunfall und mein Schneidezahn ist abgebrochen. Ich habe morgen ein wichtiges Interview und brauche eine schnelle Lösung."
+      },
+      {
+       "t": "dlg",
+       "w": "Z",
+       "x": "Das tut mir leid. Ich verstehe, dass Sie wegen des morgigen Termins schnell eine ästhetische Lösung möchten. Wir schauen uns den Zahn jetzt genau an. Unser Ziel ist, den Zahn möglichst zu erhalten und gleichzeitig eine ästhetisch akzeptable Übergangslösung zu finden."
+      }
+     ]
+    },
+    {
+     "h": "2. Spezielle Trauma-Anamnese",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Diese Fragen musst du sicher stellen. Nicht zu viel Allgemeinanamnese wiederholen, wenn sie schon im Bogen steht."
+      },
+      {
+       "t": "ul",
+       "say": true,
+       "x": [
+        "Wann genau ist der Unfall passiert?",
+        "Wie ist der Unfall passiert? Sind Sie gestürzt oder gab es einen direkten Schlag auf den Zahn?",
+        "Haben Sie das abgebrochene Stück dabei?",
+        "Haben Sie Schmerzen?",
+        "Sind die Schmerzen dauerhaft oder nur bei Berührung, Kälte oder beim Zubeißen?",
+        "Wie stark sind die Schmerzen auf einer Skala von 0 bis 10?",
+        "Hat es geblutet?",
+        "Haben Sie bemerkt, ob der Zahn locker ist oder sich verschoben hat?",
+        "Haben Sie das Gefühl, dass Ihr Biss anders ist als vorher?",
+        "Haben Sie Kopfschmerzen, Schwindel, Übelkeit, Erbrechen oder waren Sie kurz bewusstlos?",
+        "Haben Sie Verletzungen an Lippe, Wange oder Zunge bemerkt?",
+        "Ist Ihre Tetanusimpfung aktuell?"
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Wenn die Patientin sagt: „Ich habe das Stück unter der Zunge aufbewahrt“"
+      },
+      {
+       "t": "say",
+       "x": "Sehr gut, dass Sie das Fragment mitgebracht und feucht aufbewahrt haben. Dadurch trocknet es nicht aus. Wir können prüfen, ob es noch passt und eventuell wieder befestigt werden kann."
+      },
+      {
+       "t": "say",
+       "x": "Wenn Bewusstlosigkeit, Erbrechen oder starke Kopfschmerzen aufgetreten wären, müssten wir zusätzlich eine ärztliche Abklärung empfehlen."
+      }
+     ]
+    },
+    {
+     "h": "3. Latexallergie aktiv ansprechen",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Im Anamnesebogen steht, dass Sie eine Latexallergie haben. Stimmt das?"
+      },
+      {
+       "t": "say",
+       "x": "Danke für die Information. Dann verwenden wir selbstverständlich keinen normalen Latex-Kofferdam, sondern einen latexfreien Kofferdam. Das ist wichtig, um allergische Reaktionen zu vermeiden."
+      }
+     ]
+    },
+    {
+     "h": "4. Untersuchung patientenverständlich erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Ich werde jetzt zuerst die Lippe, die Wange und das Zahnfleisch auf Verletzungen untersuchen. Danach schaue ich mir den Zahn und das Fragment genau an."
+      },
+      {
+       "t": "say",
+       "x": "Ich prüfe auch, ob der Zahn locker ist, ob er beim Klopfen schmerzt und ob der Biss verändert ist. Zusätzlich machen wir einen Kältetest, um zu prüfen, ob der Zahnnerv noch reagiert."
+      },
+      {
+       "t": "say",
+       "x": "Außerdem brauchen wir eine Röntgenaufnahme, damit wir sehen können, ob die Wurzel intakt ist oder ob ein Wurzelbruch vorliegt."
+      },
+      {
+       "t": "note",
+       "h": "Sehr guter Satz für München",
+       "say": true,
+       "x": "Ich würde außerdem nicht nur Zahn 11 untersuchen, sondern alle Frontzähne von Eckzahn zu Eckzahn, also 13 bis 23, weil bei einem Unfall auch Nachbarzähne betroffen sein können."
+      }
+     ]
+    },
+    {
+     "h": "5. Diagnose erklären",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Frau Wagner, nach der Untersuchung handelt es sich bei Ihnen sehr wahrscheinlich um eine komplizierte Kronenfraktur an Zahn 11."
+      },
+      {
+       "t": "say",
+       "x": "Das bedeutet: Ein Teil der Zahnkrone ist abgebrochen, und der Zahnnerv, also die Pulpa, wurde eröffnet. Deshalb sehen wir diese kleine blutende Stelle im Zahn und deshalb reagiert der Zahn empfindlich."
+      },
+      {
+       "t": "say",
+       "x": "Die gute Nachricht ist: Im Röntgenbild sehe ich keinen Hinweis auf einen Wurzelbruch. Das ist prognostisch günstig, weil wir den Zahn wahrscheinlich erhalten können."
+      }
+     ]
+    },
+    {
+     "h": "6. Therapieplan für den typischen München-Fall",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Da die Pulpa eröffnet ist und der Zahn stark beschädigt ist, empfehle ich eine Wurzelkanalbehandlung."
+      },
+      {
+       "t": "say",
+       "x": "Zuerst betäuben wir den Zahn. Danach isolieren wir ihn mit einem latexfreien Kofferdam, damit kein Speichel und keine Bakterien in den Zahn gelangen. Dann öffnen wir den Zahn, entfernen das entzündete Nervengewebe, reinigen und desinfizieren den Wurzelkanal und füllen ihn später dicht ab."
+      },
+      {
+       "t": "say",
+       "x": "Danach bauen wir den Zahn wieder auf. Wenn das Fragment gut passt, können wir prüfen, ob wir es wieder befestigen können. Wenn es nicht stabil genug ist oder nicht gut passt, machen wir einen Kompositaufbau. Bei großem Substanzverlust ist später ein Glasfaserstiftaufbau und eine Keramikkrone sinnvoll, damit der Zahn stabil und ästhetisch versorgt ist."
+      }
+     ]
+    },
+    {
+     "h": "7–20. Patientenfragen",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "Kann man das Stück nicht einfach ankleben?",
+       "a": "Das prüfen wir auf jeden Fall. Wenn das Fragment gut passt, sauber ist und genug Stabilität bietet, kann man es adhäsiv wieder befestigen. In Ihrem Fall ist aber der Zahnnerv eröffnet. Deshalb müssen wir zuerst die Pulpa versorgen. Nur das Fragment anzukleben würde nicht reichen, weil sonst Bakterien in den Nerv eindringen und eine stärkere Entzündung entstehen kann."
+      },
+      {
+       "t": "qa",
+       "q": "Warum WKB, obwohl der Unfall erst heute war?",
+       "a": "Durch die Fraktur wurde der Zahnnerv direkt eröffnet. Dadurch ist er nicht mehr geschützt. Auch wenn der Unfall erst heute passiert ist, können Bakterien, Speichel und Reize direkt an den Nerv gelangen. Deshalb kann die Pulpa bluten, stark gereizt sein und sich entzünden. Kurz gesagt: Der Nerv liegt jetzt offen. Deshalb müssen wir ihn behandeln und den Zahn wieder dicht verschließen."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist eine Wurzelkanalbehandlung?",
+       "a": "Eine Wurzelkanalbehandlung ist eine Behandlung, mit der wir den Zahn erhalten können, obwohl der Nerv stark geschädigt ist. Dabei entfernen wir das entzündete Nervengewebe aus dem Zahninneren, reinigen und desinfizieren den Kanal und füllen ihn anschließend dicht. Danach wird der Zahn wieder aufgebaut."
+      },
+      {
+       "t": "qa",
+       "q": "Warum wird die Wurzel gefüllt und nicht leer gelassen?",
+       "a": "Wenn der Kanal leer bleiben würde, könnten wieder Bakterien eindringen und sich vermehren. Das könnte zu einer Entzündung an der Wurzelspitze führen. Deshalb wird der Kanal nach der Reinigung dicht gefüllt, damit keine Reinfektion entsteht."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist ein Stiftaufbau?",
+       "a": "Ein Stiftaufbau bedeutet, dass wir nach der Wurzelkanalbehandlung einen kleinen Stift in den Wurzelkanal einsetzen. Der Stift ersetzt nicht die Wurzel, sondern dient als Verankerung für den Zahnaufbau. Das brauchen wir, wenn viel Zahnsubstanz fehlt und eine normale Füllung nicht genug Halt hätte. Häufig verwenden wir einen Glasfaserstift, weil er zahnfarben und elastisch ist."
+      },
+      {
+       "t": "qa",
+       "q": "Warum Keramikkrone?",
+       "a": "Im Frontzahnbereich ist Keramik sehr geeignet, weil sie zahnfarben, ästhetisch sehr natürlich und gut verträglich ist. Außerdem schützt die Krone den geschwächten Zahn vor weiteren Frakturen. Eine Krone ist besonders sinnvoll, wenn nach der Fraktur und der Wurzelkanalbehandlung viel Zahnsubstanz fehlt."
+      },
+      {
+       "t": "qa",
+       "q": "Kann die Behandlung heute abgeschlossen werden?",
+       "a": "Die Schmerzbehandlung und eine provisorische ästhetische Versorgung können wir heute in der Regel machen. Die definitive Versorgung, also zum Beispiel Stiftaufbau und Keramikkrone, braucht aber meistens weitere Termine. Heute geht es vor allem darum, den Zahn zu versorgen, die Pulpa zu behandeln, den Zahn dicht zu verschließen und eine akzeptable Übergangslösung für morgen zu schaffen."
+      },
+      {
+       "t": "qa",
+       "q": "Ich habe morgen ein Interview.",
+       "a": "Ja, wir versuchen heute eine provisorische ästhetische Versorgung zu machen, damit Sie morgen möglichst zufrieden aussehen. Je nach Situation können wir das Fragment wieder befestigen oder den Zahn provisorisch mit Komposit aufbauen. Die definitive Krone planen wir später in Ruhe, wenn der Zahn stabil und beschwerdefrei ist."
+      },
+      {
+       "t": "qa",
+       "q": "Ich bin mit dem Ergebnis nicht zufrieden.",
+       "a": "Dann können wir die Form und Farbe noch korrigieren. Bei einer provisorischen Versorgung ist das Ziel zuerst Stabilität und Ästhetik für den Übergang. Die endgültige Versorgung planen wir später genauer, zum Beispiel mit Farbbestimmung, Fotos und gegebenenfalls einer Keramikkrone, damit das Ergebnis möglichst natürlich aussieht."
+      },
+      {
+       "t": "qa",
+       "q": "Wie wird die Farbe der Krone bestimmt?",
+       "a": "Die Farbe bestimmen wir zusammen mit Ihnen anhand eines Farbrings und unter guten Lichtverhältnissen. Zusätzlich können wir Fotos machen und diese an das Dentallabor schicken. Ziel ist, dass die Krone möglichst gut zu Ihren Nachbarzähnen passt."
+      },
+      {
+       "t": "qa",
+       "q": "Verfärbungen: Was kann man machen?",
+       "a": "Das hängt von der Ursache ab. Oberflächliche Verfärbungen können oft durch eine professionelle Zahnreinigung entfernt werden. Tiefere Verfärbungen kann man eventuell durch Bleaching behandeln. Wichtig ist: Wenn wir eine Krone planen, sollte eine mögliche Zahnaufhellung vor der endgültigen Farbbestimmung gemacht werden, weil Keramik ihre Farbe danach nicht mehr verändert."
+      },
+      {
+       "t": "qa",
+       "q": "Ich habe Schmerzen nach der Kroneneingliederung.",
+       "a": "Leichte Beschwerden direkt nach der Behandlung können vorübergehend auftreten. Wenn Sie beim Zubeißen Schmerzen haben, kann die Krone eventuell minimal zu hoch sein. Dann kontrollieren und korrigieren wir die Okklusion. Wenn die Schmerzen länger bestehen, prüfen wir den Zahn klinisch und röntgenologisch, um eine Entzündung, einen Randspalt oder andere Ursachen auszuschließen."
+      },
+      {
+       "t": "qa",
+       "q": "Welche Kronen gibt es?",
+       "a": "Es gibt verschiedene Kronenarten: Metallkronen, Verblendkronen, Vollkeramikkronen und Zirkonkronen. Im Frontzahnbereich empfehle ich meistens eine Vollkeramikkrone, weil sie ästhetisch am natürlichsten aussieht."
+      },
+      {
+       "t": "qa",
+       "q": "Wenn die Krone nach zwei Jahren bricht: Wer zahlt?",
+       "a": "Das hängt von der Ursache, der Versicherung und der Gewährleistungsregelung ab. Wenn ein Material- oder Herstellungsproblem vorliegt, kann eine Gewährleistung eine Rolle spielen. Wenn die Krone durch einen neuen Unfall, starkes Knirschen oder falsche Belastung bricht, ist es anders zu bewerten. Wir würden den Fall dokumentieren und mit der Krankenkasse beziehungsweise Versicherung klären."
+      }
+     ]
+    },
+    {
+     "h": "Kompletter Script zum Auswendiglernen",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Frau Wagner, ich verstehe, dass die Situation wegen Ihres morgigen Interviews sehr belastend ist. Wir schauen uns den Zahn jetzt genau an und versuchen, heute eine schnelle und ästhetische Übergangslösung zu finden. Gut ist, dass Sie das abgebrochene Stück mitgebracht und unter der Zunge feucht aufbewahrt haben. Dadurch können wir prüfen, ob es wieder befestigt werden kann."
+      },
+      {
+       "t": "say",
+       "x": "Zuerst möchte ich wissen, wann und wie der Unfall passiert ist, ob Sie Schmerzen haben, ob der Zahn locker oder verschoben ist, ob der Biss anders ist und ob Sie nach dem Unfall Schwindel, Übelkeit, Erbrechen oder Bewusstlosigkeit hatten. Danach untersuche ich nicht nur Zahn 11, sondern alle Frontzähne von Eckzahn zu Eckzahn, außerdem Lippe, Wange und Zahnfleisch. Ich prüfe die Lockerung, die Klopfempfindlichkeit, die Vitalität und mache eine Röntgenaufnahme, um einen Wurzelbruch auszuschließen."
+      },
+      {
+       "t": "say",
+       "x": "Nach der Untersuchung handelt es sich wahrscheinlich um eine komplizierte Kronenfraktur mit Pulpaeröffnung an Zahn 11. Das bedeutet, dass ein Teil der Zahnkrone abgebrochen ist und der Zahnnerv eröffnet wurde. Da die Pulpa offenliegt und blutet, müssen wir den Nerv behandeln und den Zahn wieder dicht verschließen."
+      },
+      {
+       "t": "say",
+       "x": "Wichtig ist auch Ihre Latexallergie. Deshalb verwende ich bei Ihnen einen latexfreien Kofferdam. Damit isolieren wir den Zahn, schützen ihn vor Speichel und Bakterien und können sauber arbeiten."
+      },
+      {
+       "t": "say",
+       "x": "Als Behandlung empfehle ich eine Wurzelkanalbehandlung. Dabei wird der Zahn zuerst betäubt. Danach entfernen wir das entzündete Nervengewebe, reinigen und desinfizieren den Wurzelkanal und füllen ihn dicht ab, damit keine Bakterien mehr eindringen. Wenn das Fragment gut passt, können wir prüfen, ob wir es wieder adhäsiv befestigen können. Falls das nicht stabil genug ist, bauen wir den Zahn mit Komposit provisorisch auf."
+      },
+      {
+       "t": "say",
+       "x": "Langfristig ist bei großem Substanzverlust meistens ein Glasfaserstiftaufbau und eine Keramikkrone sinnvoll. Der Stift gibt dem Aufbau Halt, und die Keramikkrone schützt den Zahn und sieht im Frontzahnbereich sehr natürlich aus. Heute können wir in der Regel die Schmerzbehandlung und eine ästhetische provisorische Versorgung machen. Die definitive Krone planen wir später in Ruhe."
+      },
+      {
+       "t": "say",
+       "x": "Nach einem Zahntrauma sind regelmäßige Kontrollen wichtig, weil der Zahn trotz Behandlung später Probleme machen kann. Wenn Schmerzen, Schwellung, Lockerung oder eine Veränderung des Bisses auftreten, melden Sie sich bitte sofort."
+      }
+     ]
+    },
+    {
+     "h": "Mini-Version, wenn du blockierst",
+     "blocks": [
+      {
+       "t": "note",
+       "say": true,
+       "x": "Bei Ihnen liegt eine komplizierte Kronenfraktur an Zahn 11 vor. Das heißt, der Zahn ist abgebrochen und der Zahnnerv wurde eröffnet. Gut ist, dass Sie das Fragment feucht unter der Zunge aufbewahrt haben. Wir untersuchen den Zahn, die Nachbarzähne und machen ein Röntgenbild, um einen Wurzelbruch auszuschließen. Wegen Ihrer Latexallergie verwenden wir einen latexfreien Kofferdam. Da die Pulpa eröffnet ist, empfehle ich eine Wurzelkanalbehandlung. Danach können wir das Fragment eventuell wieder befestigen oder den Zahn mit Komposit provisorisch aufbauen. Langfristig sind bei großem Substanzverlust ein Glasfaserstiftaufbau und eine Keramikkrone sinnvoll."
+      }
+     ]
+    },
+    {
+     "h": "Sätze, die den Prüfer beeindrucken",
+     "blocks": [
+      {
+       "t": "ul",
+       "say": true,
+       "x": [
+        "Ich untersuche nicht nur den betroffenen Zahn, sondern alle Frontzähne von Eckzahn zu Eckzahn.",
+        "Da eine Latexallergie vorliegt, verwende ich einen latexfreien Kofferdam.",
+        "Die feuchte Lagerung des Fragments war richtig, weil dadurch eine Austrocknung vermieden wurde.",
+        "Die Pulpa ist eröffnet, deshalb reicht eine reine Fragmentbefestigung nicht aus.",
+        "Da röntgenologisch kein Wurzelbruch vorliegt, ist die Prognose günstiger.",
+        "Heute ist eine Schmerzbehandlung und provisorische ästhetische Versorgung möglich; die definitive Versorgung erfolgt später."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "master",
+   "title": "Master-Skript – patientenfreundlich",
+   "sub": "Tüm konular „Es handelt sich um …“ kalıbıyla: tanı, röntgen, plan, riskler, sorular",
+   "sections": [
+    {
+     "h": "Ziel dieses Dokuments",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Dieses Skript ist bewusst patientenfreundlich geschrieben: einfache Wörter, ruhige Aufklärung, klare Therapiepläne. In Teil 1 sollst du nicht wie im Teil 3 sprechen. Du erklärst dem Patienten: Was ist los? Warum? Was machen wir zuerst? Was kommt später? Welche Risiken gibt es?"
+      },
+      {
+       "t": "note",
+       "x": "Merksatz: Erst beruhigen, dann Diagnose einfach nennen, dann Schritt-für-Schritt erklären."
+      }
+     ]
+    },
+    {
+     "h": "0. Grundstruktur für jedes Teil-1-Gespräch",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "A. Start und Zusammenfassung"
+      },
+      {
+       "t": "say",
+       "x": "Guten Tag Frau/Herr ..., mein Name ist ..., ich bin Zahnarzt. Was führt Sie heute zu uns?"
+      },
+      {
+       "t": "say",
+       "x": "Danke für die Informationen. Ich fasse kurz zusammen: Sie haben ..., seit ..., besonders bei ..., und zusätzlich ... . Habe ich das richtig verstanden?"
+      },
+      {
+       "t": "say",
+       "x": "Ich untersuche Sie jetzt kurz, danach erkläre ich Ihnen in Ruhe, was wahrscheinlich vorliegt und welche Behandlung sinnvoll ist."
+      },
+      {
+       "t": "h",
+       "x": "B. Nach der Untersuchung – Übergang zur Aufklärung"
+      },
+      {
+       "t": "say",
+       "x": "Frau/Herr ..., ich habe mir Ihre Zähne und das Zahnfleisch angeschaut. Ich erkläre Ihnen jetzt ganz einfach, was ich sehe."
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich wahrscheinlich um ... . Das bedeutet ... ."
+      },
+      {
+       "t": "say",
+       "x": "Das klingt vielleicht viel, aber wir gehen Schritt für Schritt vor. Unser Ziel ist, Ihre Beschwerden zu behandeln und den Zahn möglichst zu erhalten."
+      },
+      {
+       "t": "h",
+       "x": "C. Röntgenbild einfach erklären"
+      },
+      {
+       "t": "say",
+       "x": "Hier auf dem Röntgenbild sehen Sie den Zahn, die Wurzel und den Knochen, der den Zahn hält."
+      },
+      {
+       "t": "say",
+       "x": "Dieser dunklere Bereich bedeutet meistens, dass dort weniger Knochen vorhanden ist oder eine Entzündung besteht."
+      },
+      {
+       "t": "say",
+       "x": "Hier sehen wir keine / eine Wurzelfraktur, keine / eine Entzündung an der Wurzelspitze, und deshalb planen wir die Behandlung entsprechend."
+      },
+      {
+       "t": "say",
+       "x": "Ich zeige Ihnen das Bild nicht, um Sie zu erschrecken, sondern damit Sie verstehen, warum wir diese Behandlung empfehlen."
+      },
+      {
+       "t": "h",
+       "x": "D. Patient beruhigen"
+      },
+      {
+       "t": "say",
+       "x": "Ich verstehe, dass Sie sich Sorgen machen. Wir machen nichts ohne Ihre Einwilligung."
+      },
+      {
+       "t": "say",
+       "x": "Wenn Sie während der Behandlung etwas spüren oder eine Pause brauchen, geben Sie mir einfach ein Zeichen."
+      },
+      {
+       "t": "say",
+       "x": "Wir arbeiten mit Betäubung. Ziel ist, dass die Behandlung für Sie gut erträglich ist."
+      }
+     ]
+    },
+    {
+     "h": "1. Zahnfraktur mit Pulpaeröffnung",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine komplizierte Kronenfraktur. Das heißt: Ein Stück der Zahnkrone ist abgebrochen und der Zahnnerv wurde eröffnet."
+      },
+      {
+       "t": "say",
+       "x": "Der rote/blutende Punkt ist sehr wahrscheinlich die Pulpa, also der Zahnnerv. Weil der Nerv jetzt offen liegt, muss der Zahn schnell und dicht versorgt werden."
+      },
+      {
+       "t": "h",
+       "x": "Röntgenbild erklären"
+      },
+      {
+       "t": "say",
+       "x": "Auf dem Röntgenbild kontrollieren wir, ob die Wurzel gebrochen ist und ob der Zahn verschoben wurde."
+      },
+      {
+       "t": "say",
+       "x": "Wenn keine Wurzelfraktur sichtbar ist, ist das prognostisch günstiger."
+      },
+      {
+       "t": "say",
+       "x": "Nach einem Trauma kontrollieren wir später erneut, weil der Nerv auch verzögert Probleme machen kann."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zunächst betäuben wir den Zahn und arbeiten wegen Speichel und Keimen unter Kofferdam. Bei Latexallergie nehmen wir einen latexfreien Kofferdam."
+      },
+      {
+       "t": "say",
+       "x": "Wenn der Nerv offen ist, brauchen wir meistens eine Wurzelkanalbehandlung. Dabei entfernen wir das entzündete Nervengewebe, reinigen den Kanal und verschließen ihn dicht."
+      },
+      {
+       "t": "say",
+       "x": "Wenn Sie das abgebrochene Stück feucht aufbewahrt haben, prüfen wir, ob wir es wieder befestigen können. Wenn nicht, bauen wir den Zahn mit Komposit provisorisch auf."
+      },
+      {
+       "t": "say",
+       "x": "Später, wenn der Zahn stabil ist, kann ein Glasfaserstiftaufbau und eine Vollkeramikkrone sinnvoll sein, besonders im Frontzahnbereich."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Der Zahn kann nach dem Unfall später noch dunkel werden oder der Nerv kann absterben.",
+        "Ein angeklebtes Fragment oder Komposit kann sich lösen oder erneut abbrechen, besonders bei harter Belastung.",
+        "Bei sehr tiefer Fraktur bis in die Wurzel kann der Zahn manchmal nicht erhalten werden."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Wenn der Patient Angst hat / reagiert"
+      },
+      {
+       "t": "say",
+       "x": "Ich verstehe, dass Ihnen der Termin morgen wichtig ist. Wir versuchen heute eine schnelle, ästhetische Übergangslösung zu machen. Die definitive Versorgung planen wir später in Ruhe."
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Warum fragen Sie nach dem Fragment?",
+       "a": "Wenn das Stück gut passt und feucht gelagert wurde, können wir es eventuell wieder ankleben. Das sieht oft sehr natürlich aus, weil es Ihr eigener Zahn ist."
+      },
+      {
+       "t": "qa",
+       "q": "Warum ist der Nerv entzündet, obwohl der Unfall erst heute war?",
+       "a": "Weil der Nerv durch die Fraktur offen liegt. Speichel, Bakterien und Reize können direkt an den Nerv kommen."
+      },
+      {
+       "t": "qa",
+       "q": "Kann die Behandlung heute fertig werden?",
+       "a": "Die Schmerzbehandlung und eine provisorische ästhetische Versorgung können wir meist heute machen. Die endgültige Krone braucht weitere Termine."
+      },
+      {
+       "t": "qa",
+       "q": "Warum Tetanusimpfung?",
+       "a": "Nach einem Unfall können kleine Wunden an Lippe, Zahnfleisch oder Schleimhaut entstehen. Wenn der Tetanusschutz unklar ist, sollte der Hausarzt den Impfpass prüfen."
+      }
+     ]
+    },
+    {
+     "h": "2. Keilförmige Defekte / empfindliche Zahnhälse",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine nicht-kariöse Abnutzung am Zahnhals. Am Zahnhals ist etwas Zahnsubstanz verloren gegangen, dadurch liegt Dentin frei und der Zahn reagiert empfindlich auf Kälte oder Putzen."
+      },
+      {
+       "t": "say",
+       "x": "Das ist nicht automatisch Karies. Häufig wirken mehrere Faktoren zusammen: zu viel Putzdruck, abrasive Zahnpasta, Säuren aus Getränken oder Reflux und manchmal Knirschen/Pressen."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zunächst versorgen wir die tieferen keilförmigen Defekte mit zahnfarbenen Kompositfüllungen, damit das freiliegende Dentin abgedeckt wird und die Empfindlichkeit besser wird."
+      },
+      {
+       "t": "say",
+       "x": "Danach folgen professionelle Zahnreinigung und Mundhygieneunterweisung. Wir verbessern die Putztechnik, reduzieren den Putzdruck und wählen eine fluoridhaltige, wenig abrasive Zahnpasta."
+      },
+      {
+       "t": "say",
+       "x": "Zusätzlich können wir empfindliche Zahnhälse fluoridieren oder mit einem desensibilisierenden Lack behandeln."
+      },
+      {
+       "t": "say",
+       "x": "Wenn Knirschen oder Pressen eine Rolle spielt, empfehle ich eine Aufbissschiene. Dazu können Physiotherapie und Stressreduktion helfen."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Komposit kann sich verfärben oder bei starker Belastung absplittern.",
+        "Wenn die Ursache weiterbesteht, können neue Defekte entstehen.",
+        "Bei starkem Knirschen ist eine Schiene wichtig."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Ist eine elektrische Zahnbürste schlecht?",
+       "a": "Nein. Eine elektrische Zahnbürste ist oft sehr gut, besonders mit Druckkontrolle. Wichtig ist: nicht schrubben und nicht zu stark drücken."
+      },
+      {
+       "t": "qa",
+       "q": "Warum soll ich nach saurem Essen warten?",
+       "a": "Nach sauren Speisen ist die Zahnoberfläche kurzzeitig weicher. Deshalb lieber mit Wasser spülen und erst nach etwa 30 Minuten putzen."
+      },
+      {
+       "t": "qa",
+       "q": "Werden die Schmerzen nach Komposit besser?",
+       "a": "Meistens ja, weil das freiliegende Dentin abgedeckt wird. Die Ursache muss aber auch behandelt werden, sonst entstehen neue Defekte."
+      },
+      {
+       "t": "qa",
+       "q": "Sind Veneers möglich?",
+       "a": "Veneers sind eher eine ästhetische Option. Bei aktiver Empfindlichkeit oder Knirschen beginnen wir besser konservativ mit Komposit und Schiene."
+      }
+     ]
+    },
+    {
+     "h": "3. Gingivitis und Parodontitis",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine Zahnfleischentzündung. Wir müssen unterscheiden, ob nur das Zahnfleisch betroffen ist oder ob auch der Zahnhalteapparat und Knochen betroffen sind."
+      },
+      {
+       "t": "say",
+       "x": "Bei Gingivitis ist die Entzündung oberflächlich und meist rückgängig zu machen. Bei Parodontitis sind tiefere Strukturen betroffen, es können Zahnfleischtaschen und Knochenabbau entstehen."
+      },
+      {
+       "t": "h",
+       "x": "Röntgenbild erklären"
+      },
+      {
+       "t": "say",
+       "x": "Im Röntgenbild schauen wir, ob Knochenabbau vorhanden ist."
+      },
+      {
+       "t": "say",
+       "x": "Ein OPG gibt uns einen Überblick über alle Zähne, Knochen, fehlende Zähne und mögliche Entzündungen."
+      },
+      {
+       "t": "say",
+       "x": "Bei einzelnen Stellen können Zahnfilme genauer sein."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Bei Gingivitis beginnen wir mit professioneller Zahnreinigung, Entfernung von Belägen und Zahnstein, Mundhygieneunterweisung und Kontrolle."
+      },
+      {
+       "t": "say",
+       "x": "Wenn eine Parodontitis vorliegt, brauchen wir eine systematische Parodontitisbehandlung. Dabei reinigen wir die Zahnfleischtaschen unter Betäubung gründlich."
+      },
+      {
+       "t": "say",
+       "x": "Danach kontrollieren wir die Heilung. Wenn tiefe Taschen bleiben, kann eine weiterführende Behandlung notwendig sein."
+      },
+      {
+       "t": "say",
+       "x": "Langfristig ist die UPT wichtig: regelmäßige Nachsorge alle 3 bis 6 Monate, damit die Erkrankung stabil bleibt."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Unbehandelt kann Parodontitis zu Zahnlockerung und Zahnverlust führen.",
+        "Rauchen und Diabetes verschlechtern die Prognose.",
+        "Ohne regelmäßige Nachsorge kann die Entzündung wieder aktiv werden."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Warum blutet mein Zahnfleisch, obwohl ich putze?",
+       "a": "Meistens sind noch bakterielle Beläge am Zahnfleischrand oder zwischen den Zähnen. Manchmal stimmt die Technik nicht oder die Zwischenräume werden nicht gut erreicht."
+      },
+      {
+       "t": "qa",
+       "q": "Ist Parodontitis heilbar?",
+       "a": "Wir können sie sehr gut kontrollieren und stoppen. Verlorener Knochen kommt aber nicht immer vollständig zurück."
+      },
+      {
+       "t": "qa",
+       "q": "Tut die PA-Behandlung weh?",
+       "a": "Wir können lokal betäuben. Während der Behandlung sollte es gut erträglich sein. Danach können die Zähne kurz empfindlich sein."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist UPT?",
+       "a": "Das ist die regelmäßige Nachsorge nach der Parodontitisbehandlung: Kontrolle, Reinigung und Motivation, damit die Entzündung nicht zurückkommt."
+      }
+     ]
+    },
+    {
+     "h": "4. Irreversible Pulpitis / starke Zahnnerventzündung",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine irreversible Pulpitis. Das bedeutet: Der Zahnnerv ist so stark entzündet, dass er sich nicht mehr von allein beruhigt."
+      },
+      {
+       "t": "say",
+       "x": "Typisch sind starke, länger anhaltende Schmerzen, oft auch nachts, manchmal bei Wärme, Kälte oder spontan. Eine normale Füllung reicht dann meistens nicht aus."
+      },
+      {
+       "t": "h",
+       "x": "Röntgenbild erklären"
+      },
+      {
+       "t": "say",
+       "x": "Im Röntgenbild kontrollieren wir die Tiefe der Karies, die Wurzeln und ob schon eine Entzündung an der Wurzelspitze sichtbar ist."
+      },
+      {
+       "t": "say",
+       "x": "Manchmal sieht man trotz starker Schmerzen noch keine große Veränderung im Röntgenbild."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zunächst betäuben wir den Zahn und isolieren ihn mit Kofferdam."
+      },
+      {
+       "t": "say",
+       "x": "Dann entfernen wir die Karies und öffnen den Zahn vorsichtig."
+      },
+      {
+       "t": "say",
+       "x": "Wenn der Nerv stark entzündet ist, führen wir eine Wurzelkanalbehandlung durch: Nervgewebe entfernen, Kanäle reinigen, desinfizieren und dicht verschließen."
+      },
+      {
+       "t": "say",
+       "x": "Danach bekommt der Zahn eine dichte Füllung. Bei großem Substanzverlust planen wir später eine Krone."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Nach der Behandlung kann der Zahn einige Tage empfindlich sein.",
+        "Selten bleiben Beschwerden, dann brauchen wir eine erneute Reinigung, Revision oder weitere Maßnahmen."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Kann der Nerv nicht einfach drin bleiben?",
+       "a": "Wenn die Entzündung irreversibel ist, würde der Nerv nicht mehr heilen und die Schmerzen würden wahrscheinlich schlimmer werden."
+      },
+      {
+       "t": "qa",
+       "q": "Tut die Behandlung weh?",
+       "a": "Wir behandeln unter lokaler Betäubung. Wenn Sie etwas spüren, stoppen wir und betäuben nach."
+      },
+      {
+       "t": "qa",
+       "q": "Wie viele Sitzungen?",
+       "a": "Das hängt vom Befund ab. Oft sind ein bis zwei Termine nötig, bei starker Infektion auch mehr."
+      },
+      {
+       "t": "qa",
+       "q": "Warum nicht nur Antibiotikum?",
+       "a": "Antibiotika beseitigen die Ursache im Zahn nicht. Die wichtigste Behandlung ist die Reinigung des Wurzelkanals."
+      }
+     ]
+    },
+    {
+     "h": "5. Apikale Parodontitis",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine Entzündung an der Wurzelspitze, meistens durch Bakterien im Wurzelkanal."
+      },
+      {
+       "t": "say",
+       "x": "Der Zahn kann beim Beißen weh tun und sich manchmal „zu hoch“ anfühlen, weil das Gewebe um die Wurzelspitze entzündet und gereizt ist."
+      },
+      {
+       "t": "h",
+       "x": "Röntgenbild erklären"
+      },
+      {
+       "t": "say",
+       "x": "Der dunkle Bereich an der Wurzelspitze kann auf eine Entzündung hinweisen."
+      },
+      {
+       "t": "say",
+       "x": "Wir vergleichen später Kontrollaufnahmen, um zu sehen, ob der Knochen heilt."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zunächst behandeln wir die Ursache im Zahn mit einer Wurzelkanalbehandlung oder, falls schon eine alte Wurzelfüllung vorhanden ist, mit einer Revision."
+      },
+      {
+       "t": "say",
+       "x": "Wir reinigen und desinfizieren die Kanäle gründlich und legen bei Bedarf ein Medikament ein."
+      },
+      {
+       "t": "say",
+       "x": "Wenn der Zahn beschwerdefrei ist, füllen wir die Kanäle dicht und verschließen den Zahn."
+      },
+      {
+       "t": "say",
+       "x": "Nach einigen Monaten kontrollieren wir klinisch und röntgenologisch, ob die Entzündung zurückgeht."
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Warum fühlt sich der Zahn hoch an?",
+       "a": "Durch die Entzündung entsteht Druck im Bereich der Wurzelspitze. Dadurch reagiert der Zahn beim Beißen empfindlich."
+      },
+      {
+       "t": "qa",
+       "q": "Kann man den Zahn retten?",
+       "a": "In vielen Fällen ja, wenn die Wurzelkanalbehandlung erfolgreich ist und der Zahn noch stabil aufgebaut werden kann."
+      },
+      {
+       "t": "qa",
+       "q": "Was passiert, wenn es nicht heilt?",
+       "a": "Dann prüfen wir eine Revision, eine Wurzelspitzenresektion oder im letzten Schritt eine Entfernung des Zahnes."
+      },
+      {
+       "t": "qa",
+       "q": "Brauche ich Antibiotika?",
+       "a": "Nur bei Ausbreitung, Schwellung, Fieber oder allgemeinem Krankheitsgefühl. Die Ursache im Zahn muss trotzdem behandelt werden."
+      }
+     ]
+    },
+    {
+     "h": "6. Endo-Paro-Läsion",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine Endo-Paro-Läsion. Das bedeutet: Es gibt wahrscheinlich eine Entzündung im Zahninneren und gleichzeitig eine Entzündung im Zahnhalteapparat."
+      },
+      {
+       "t": "say",
+       "x": "Deshalb reicht eine einfache Füllung oder nur eine Zahnreinigung nicht aus. Wir müssen beide Ursachen behandeln."
+      },
+      {
+       "t": "h",
+       "x": "Röntgenbild erklären"
+      },
+      {
+       "t": "say",
+       "x": "Im Röntgenbild schauen wir auf die Wurzelspitze, den Knochenabbau, die Zahnlockerung, Furkation und mögliche Wurzelfraktur."
+      },
+      {
+       "t": "say",
+       "x": "Wenn nur wenig Knochen um die Wurzel vorhanden ist, ist die Prognose schlechter."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Wenn der Zahn erhaltungswürdig ist, beginnen wir meistens mit der Wurzelkanalbehandlung, um die Infektion im Zahninneren zu beseitigen."
+      },
+      {
+       "t": "say",
+       "x": "Zusätzlich brauchen wir eine Parodontitisbehandlung, um die Zahnfleischtaschen und Wurzeloberflächen zu reinigen."
+      },
+      {
+       "t": "say",
+       "x": "Die Prognose hängt davon ab, wie viel Knochen noch vorhanden ist, wie tief die Taschen sind und wie stark der Zahn gelockert ist."
+      },
+      {
+       "t": "say",
+       "x": "Wenn der Zahn nicht stabil erhalten werden kann, müssen wir über eine Entfernung und späteren Zahnersatz sprechen."
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Warum zwei Behandlungen?",
+       "a": "Weil die Entzündung aus zwei Bereichen kommt: aus dem Zahninneren und aus dem Zahnfleisch/Knochenbereich."
+      },
+      {
+       "t": "qa",
+       "q": "Muss der Zahn gezogen werden?",
+       "a": "Nicht automatisch. Wir entscheiden nach Knochen, Lockerung, Tasche und Stabilität. Wenn die Prognose schlecht ist, ist eine Entfernung manchmal besser."
+      },
+      {
+       "t": "qa",
+       "q": "Kann danach ein Implantat kommen?",
+       "a": "Ja, aber erst wenn die Entzündung ausgeheilt und die Parodontitis stabil ist."
+      },
+      {
+       "t": "qa",
+       "q": "Warum nicht sofort Implantat?",
+       "a": "Aktive Entzündung und Parodontitis verschlechtern die Implantatprognose. Zuerst muss die Situation stabil sein."
+      }
+     ]
+    },
+    {
+     "h": "7. Wurzelkanalbehandlung und WSR",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine notwendige Wurzelkanalbehandlung. Ziel ist, den Zahn zu erhalten und die Schmerzen zu beseitigen."
+      },
+      {
+       "t": "say",
+       "x": "Bei der WKB wird nicht der ganze Zahn entfernt, sondern nur das entzündete oder abgestorbene Gewebe im Inneren des Zahnes."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zuerst betäuben wir den Zahn und legen Kofferdam an."
+      },
+      {
+       "t": "say",
+       "x": "Dann öffnen wir den Zahn, entfernen das entzündete Nervengewebe und bestimmen die Länge der Wurzelkanäle."
+      },
+      {
+       "t": "say",
+       "x": "Danach reinigen und desinfizieren wir die Kanäle mit Spüllösungen. Bei Infektion legen wir eventuell ein Medikament ein."
+      },
+      {
+       "t": "say",
+       "x": "Wenn der Zahn ruhig ist, füllen wir die Kanäle dicht mit Guttapercha und verschließen den Zahn. Später braucht er oft eine Füllung, einen Stiftaufbau oder eine Krone."
+      },
+      {
+       "t": "say",
+       "x": "Wenn eine WKB oder Revision nicht ausreicht, kann in ausgewählten Fällen eine Wurzelspitzenresektion nötig sein."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Mögliche Risiken sind vorübergehende Schmerzen, Instrumentenbruch, Perforation, unvollständige Heilung oder spätere Revision.",
+        "Bei WSR kommen Schwellung, Wundschmerzen und Heilungsstörungen dazu."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Kofferdam?",
+       "a": "Ein kleines Gummituch, das den Zahn trocken und sauber isoliert. Es schützt vor Speichel, Keimen und kleinen Instrumenten."
+      },
+      {
+       "t": "qa",
+       "q": "Warum wird der Kanal gefüllt?",
+       "a": "Damit keine Bakterien wieder eindringen und sich vermehren können."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist ein Apex-Lokator?",
+       "a": "Ein elektronisches Gerät, das uns zeigt, wie lang der Wurzelkanal ist, damit wir nicht zu kurz oder zu weit behandeln."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist WSR?",
+       "a": "Eine kleine Operation an der Wurzelspitze. Dabei wird die entzündete Wurzelspitze entfernt, wenn die Entzündung trotz WKB bestehen bleibt."
+      }
+     ]
+    },
+    {
+     "h": "8. Kompositfüllung / Karies / tiefe Kavität",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine Karies beziehungsweise einen Zahndefekt, den wir mit einer zahnfarbenen Kompositfüllung versorgen können."
+      },
+      {
+       "t": "say",
+       "x": "Komposit ist ein zahnfarbener Kunststoff mit Keramikpartikeln. Es wird direkt am Zahn befestigt und ist besonders für kleine bis mittlere Defekte geeignet."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zunächst wählen wir die passende Farbe aus, bevor der Zahn trocken wird."
+      },
+      {
+       "t": "say",
+       "x": "Dann betäuben wir bei Bedarf, legen den Zahn trocken und entfernen die Karies."
+      },
+      {
+       "t": "say",
+       "x": "Danach bereiten wir die Oberfläche mit Säure-Gel und Bonding vor."
+      },
+      {
+       "t": "say",
+       "x": "Das Komposit wird in kleinen Schichten aufgetragen und mit Licht gehärtet. Am Ende formen, polieren und kontrollieren wir den Biss."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Komposit kann empfindlich auf Feuchtigkeit reagieren, sich verfärben, Randspalten bekommen oder bei Belastung brechen.",
+        "Nach tiefen Füllungen kann der Zahn vorübergehend empfindlich sein."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Warum Schichttechnik?",
+       "a": "So wird die Füllung stabiler, härtet besser aus und schrumpft weniger."
+      },
+      {
+       "t": "qa",
+       "q": "Ist die Füllung zahnfarbig?",
+       "a": "Ja, wir wählen die Farbe passend zu Ihren Nachbarzähnen."
+      },
+      {
+       "t": "qa",
+       "q": "Wie wählen Sie die Farbe?",
+       "a": "Vor der Trockenlegung mit einer Farbskala und Vergleich zu den Nachbarzähnen, weil trockene Zähne heller wirken."
+      },
+      {
+       "t": "qa",
+       "q": "Wie lange hält Komposit?",
+       "a": "Bei guter Pflege mehrere Jahre. Es hängt von Größe, Mundhygiene, Belastung und Knirschen ab."
+      },
+      {
+       "t": "qa",
+       "q": "Was, wenn die Karies sehr tief ist?",
+       "a": "Dann schützen wir den Nerv mit einem geeigneten Material. Wenn der Nerv eröffnet oder stark entzündet ist, kann eine WKB nötig werden."
+      }
+     ]
+    },
+    {
+     "h": "9. Krone, Stiftaufbau und Veneers",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um einen stark geschwächten Zahn, der langfristig stabil geschützt werden muss."
+      },
+      {
+       "t": "say",
+       "x": "Wenn viel Zahnsubstanz fehlt, reicht eine normale Füllung manchmal nicht. Dann brauchen wir Stiftaufbau und/oder Krone. Veneers sind dagegen dünne Keramikschalen für ästhetische Korrekturen."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Bei einem Stiftaufbau setzen wir nach einer Wurzelkanalbehandlung einen Glasfaserstift in den Kanal, damit der Aufbau mehr Halt bekommt."
+      },
+      {
+       "t": "say",
+       "x": "Danach kann eine Krone den Zahn wie eine Schutzkappe bedecken und vor Fraktur schützen."
+      },
+      {
+       "t": "say",
+       "x": "Im Frontzahnbereich ist Vollkeramik sehr ästhetisch. Im Seitenzahnbereich wählen wir nach Stabilität, Platz und Belastung."
+      },
+      {
+       "t": "say",
+       "x": "Veneers sind sinnvoll bei Form-, Farb- oder kleinen Stellungskorrekturen, aber nicht bei aktiver Parodontitis oder starkem Bruxismus."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Krone: Sensibilität, Pulpitis, Randundichtigkeit, Sekundärkaries, Dezementierung, Chipping, Fraktur oder ästhetische Abweichung.",
+        "Veneers: Absplittern, Ablösung, Empfindlichkeit und bei Knirschen höheres Frakturrisiko."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Was ist ein Stiftaufbau?",
+       "a": "Ein Stift dient als Verankerung für den Aufbau, wenn zu wenig Zahnsubstanz vorhanden ist. Er verstärkt nicht die Wurzel selbst."
+      },
+      {
+       "t": "qa",
+       "q": "Warum Glasfaserstift?",
+       "a": "Er ist zahnfarben und hat eine ähnliche Elastizität wie Dentin. Dadurch ist das Wurzelfrakturrisiko geringer als bei ungünstiger Belastung mit Metallstiften."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Ferrule-Effekt?",
+       "a": "Das bedeutet, dass oberhalb des Kronenrandes noch etwa 2 mm gesunde Zahnsubstanz rundherum vorhanden sein sollte. Das stabilisiert den Zahn."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Chipping?",
+       "a": "Ein kleines Stück Keramik oder Verblendmaterial platzt ab, oft durch Überlastung oder Knirschen."
+      },
+      {
+       "t": "qa",
+       "q": "Was kontrollieren Sie nach Krone?",
+       "a": "Biss, Kontakte, Ränder, Zahnfleisch, Farbe, Form und ob die Krone beim Kauen stört."
+      }
+     ]
+    },
+    {
+     "h": "10. Diastema",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um ein Diastema. Das ist eine Lücke zwischen den Frontzähnen, meistens zwischen den oberen mittleren Schneidezähnen."
+      },
+      {
+       "t": "say",
+       "x": "Die Lücke kann angeboren sein, durch kleine Zähne entstehen, durch ein tief ansetzendes Lippenbändchen, selten durch einen zusätzlichen Zahn oder durch Zahnwanderung bei Parodontitis."
+      },
+      {
+       "t": "h",
+       "x": "Röntgenbild erklären"
+      },
+      {
+       "t": "say",
+       "x": "Ein Röntgenbild kann sinnvoll sein, um einen überzähligen Zahn, Knochenabbau oder andere Ursachen auszuschließen."
+      },
+      {
+       "t": "say",
+       "x": "Bei Zahnfleischbluten schauen wir zusätzlich, ob der Knochen stabil ist."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zunächst behandeln wir, falls vorhanden, Zahnfleischbluten mit PZR und Mundhygieneunterweisung, damit das Zahnfleisch gesund ist."
+      },
+      {
+       "t": "say",
+       "x": "Danach gibt es drei Hauptmöglichkeiten: Komposit, Veneers oder KFO/Aligner."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Komposit ist schnell, minimalinvasiv, günstiger und oft in einer Sitzung möglich.",
+        "Veneers sind ästhetisch hochwertig und farbstabiler, aber teurer und aufwendiger.",
+        "KFO/Aligner bewegt die Zähne und ist sehr zahnschonend, dauert aber länger und braucht danach Retention."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Was ist ein Wax-up?",
+       "a": "Eine Planung der neuen Zahnform auf einem Modell oder digital."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist ein Mock-up?",
+       "a": "Eine provisorische Simulation direkt im Mund, damit Sie sehen, wie das Ergebnis aussehen könnte."
+      },
+      {
+       "t": "qa",
+       "q": "Komposit oder Veneer?",
+       "a": "Komposit ist schneller und günstiger, Veneer ist farbstabiler und ästhetisch sehr hochwertig. Die beste Wahl hängt von Lückengröße, Zahnform, Biss und Wunsch ab."
+      },
+      {
+       "t": "qa",
+       "q": "Warum Retainer nach KFO?",
+       "a": "Damit die Zähne nicht wieder zurückwandern und die Lücke nicht wieder aufgeht."
+      },
+      {
+       "t": "qa",
+       "q": "Kann ich später in einen Apfel beißen?",
+       "a": "Grundsätzlich ja, aber extreme Belastungen wie Nägelkauen oder harte Gegenstände sollten vermieden werden."
+      }
+     ]
+    },
+    {
+     "h": "11. CMD / Bruxismus / Aufbissschiene",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um den Verdacht auf Bruxismus beziehungsweise CMD. Das bedeutet: Die Zähne, Kaumuskeln und Kiefergelenke können durch Pressen, Knirschen oder Fehlbelastung überlastet sein."
+      },
+      {
+       "t": "say",
+       "x": "Typisch sind morgens verspannte Kaumuskeln, Kiefergelenkschmerzen, Kopfschmerzen, Nackenschmerzen, Abrasionen und empfindliche Zähne."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zunächst empfehle ich eine individuell angefertigte Aufbissschiene, meistens für die Nacht."
+      },
+      {
+       "t": "say",
+       "x": "Die Schiene schützt die Zähne vor weiterer Abnutzung und entlastet Muskulatur und Kiefergelenk."
+      },
+      {
+       "t": "say",
+       "x": "Zusätzlich können Physiotherapie, Dehnübungen, Wärmeanwendung und Stressreduktion helfen."
+      },
+      {
+       "t": "say",
+       "x": "Definitive Keramikversorgungen sollten wir erst planen, wenn die Funktion stabil ist."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Ohne Behandlung können Füllungen, Veneers oder Kronen schneller absplittern oder brechen.",
+        "Eine Schiene muss kontrolliert und angepasst werden, sonst kann sie stören."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Wie lange muss ich die Schiene tragen?",
+       "a": "Meistens nachts. Wir kontrollieren regelmäßig den Sitz und passen sie bei Bedarf an."
+      },
+      {
+       "t": "qa",
+       "q": "Stört die Schiene beim Sprechen?",
+       "a": "Am Anfang kann es ungewohnt sein, aber die meisten gewöhnen sich schnell daran."
+      },
+      {
+       "t": "qa",
+       "q": "Kann ich mit der Schiene essen?",
+       "a": "Nein, zum Essen wird die Schiene herausgenommen."
+      },
+      {
+       "t": "qa",
+       "q": "Was, wenn ich keine Schiene möchte?",
+       "a": "Dann können Physiotherapie und Stressreduktion helfen, aber die Schiene ist meistens der beste Zahnschutz."
+      }
+     ]
+    },
+    {
+     "h": "12. Schwangerschaft in der Zahnarztpraxis",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine zahnmedizinische Behandlung während der Schwangerschaft. Viele Behandlungen sind möglich, aber wir planen besonders schonend."
+      },
+      {
+       "t": "say",
+       "x": "Durch hormonelle Veränderungen kann das Zahnfleisch empfindlicher sein und leichter bluten. Die Ursache ist nicht nur die Schwangerschaft, sondern die stärkere Reaktion auf Plaque."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Wir behandeln notwendige Schmerzen und Entzündungen auch in der Schwangerschaft."
+      },
+      {
+       "t": "say",
+       "x": "Am angenehmsten ist meist das zweite Trimenon. Termine sollten kurz und stressarm sein."
+      },
+      {
+       "t": "say",
+       "x": "PZR und Mundhygieneunterweisung sind möglich und sinnvoll."
+      },
+      {
+       "t": "say",
+       "x": "Lokalanästhesie ist möglich, wenn sie notwendig ist. Wir wählen geeignete Mittel und dosieren sorgfältig."
+      },
+      {
+       "t": "say",
+       "x": "Röntgen machen wir nur bei klarer Notwendigkeit und mit Schutzmaßnahmen."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "p",
+       "x": "Unbehandelte Entzündungen können problematisch sein. Deshalb behandeln wir notwendige Beschwerden, aber vermeiden unnötige Eingriffe."
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Ist Betäubung gefährlich?",
+       "a": "Eine lokale Betäubung ist bei richtiger Anwendung in der Regel sicher. Wir verwenden nur die notwendige Menge."
+      },
+      {
+       "t": "qa",
+       "q": "Darf man röntgen?",
+       "a": "Nur wenn es wirklich notwendig ist. Dann mit Schutzmaßnahmen und so wenig Strahlung wie möglich."
+      },
+      {
+       "t": "qa",
+       "q": "Warum blutet mein Zahnfleisch mehr?",
+       "a": "Die Hormone machen das Zahnfleisch empfindlicher. Beläge lösen dann schneller eine Entzündung aus."
+      },
+      {
+       "t": "qa",
+       "q": "Welche Mundspülung?",
+       "a": "Wenn nötig alkoholfrei. CHX nur zeitlich begrenzt und nach Empfehlung."
+      }
+     ]
+    },
+    {
+     "h": "13. Implantat, Brücke, Prothese und Knochenaufbau",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine Zahnlücke, die wir mit Zahnersatz versorgen können."
+      },
+      {
+       "t": "say",
+       "x": "Eine Lücke sollte langfristig versorgt werden, weil Nachbarzähne kippen, Gegenzähne herauswachsen und Knochen abgebaut werden kann."
+      },
+      {
+       "t": "h",
+       "x": "Röntgenbild erklären"
+      },
+      {
+       "t": "say",
+       "x": "Auf dem Röntgenbild oder DVT prüfen wir Knochenhöhe, Knochenbreite, Nachbarstrukturen, Kieferhöhle und Nervenverlauf."
+      },
+      {
+       "t": "say",
+       "x": "Ein DVT ist eine dreidimensionale Aufnahme und hilft besonders bei Implantatplanung oder Knochenaufbau."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Eine Möglichkeit ist ein Implantat. Das ist eine künstliche Zahnwurzel aus Titan oder Keramik, auf die später eine Krone kommt."
+      },
+      {
+       "t": "say",
+       "x": "Vor einem Implantat müssen Zahnfleisch und Knochen stabil sein. Aktive Parodontitis, starkes Rauchen oder unbehandelter Bruxismus müssen zuerst kontrolliert werden."
+      },
+      {
+       "t": "say",
+       "x": "Wenn zu wenig Knochen vorhanden ist, brauchen wir Knochenaufbau. Im Oberkieferseitenzahnbereich kann ein Sinuslift nötig sein."
+      },
+      {
+       "t": "say",
+       "x": "Alternativen sind Brücke oder herausnehmbare Prothese. Eine Brücke ist schneller, aber Nachbarzähne müssen beschliffen werden. Eine Prothese ist günstiger, aber weniger komfortabel."
+      },
+      {
+       "t": "h",
+       "x": "Risiken / wichtige Hinweise"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Risiken sind Schwellung, Schmerzen, Infektion, verzögerte Heilung, Implantatverlust oder Periimplantitis.",
+        "Rauchen, Parodontitis und Bruxismus verschlechtern die Prognose."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Was ist ein Implantat?",
+       "a": "Eine künstliche Zahnwurzel, die in den Knochen eingesetzt wird. Nach der Einheilung wird darauf eine Krone befestigt."
+      },
+      {
+       "t": "qa",
+       "q": "Wie lange dauert das?",
+       "a": "Je nach Knochen und Heilung mehrere Monate. Im Unterkiefer oft etwa 2 bis 3 Monate, im Oberkiefer eher 3 bis 6 Monate."
+      },
+      {
+       "t": "qa",
+       "q": "Warum zuerst PA-Behandlung?",
+       "a": "Eine aktive Parodontitis verschlechtert die Prognose von Implantaten. Deshalb muss die Entzündung vorher stabil sein."
+      },
+      {
+       "t": "qa",
+       "q": "Was ist Sinuslift?",
+       "a": "Wenn im Oberkiefer zu wenig Knochen unter der Kieferhöhle vorhanden ist, wird der Boden der Kieferhöhle vorsichtig angehoben und Knochenmaterial eingebracht."
+      },
+      {
+       "t": "qa",
+       "q": "Verschraubt oder zementiert?",
+       "a": "Verschraubt ist leichter zu kontrollieren und zu reparieren. Zementiert kann ästhetisch gut sein, aber Zementreste können Entzündungen verursachen."
+      }
+     ]
+    },
+    {
+     "h": "14. CAD/CAM und digitaler Scan",
+     "blocks": [
+      {
+       "t": "h",
+       "x": "Diagnose patientenfreundlich"
+      },
+      {
+       "t": "say",
+       "x": "Es handelt sich um eine digitale Planung und Herstellung von Zahnersatz."
+      },
+      {
+       "t": "say",
+       "x": "CAD/CAM bedeutet: Der Zahn wird digital gescannt, die Krone, das Inlay oder Veneer wird am Computer geplant und anschließend gefräst oder hergestellt."
+      },
+      {
+       "t": "h",
+       "x": "Behandlungsplan einfach und ruhig"
+      },
+      {
+       "t": "say",
+       "x": "Zuerst scannen wir den Zahn digital. Das ersetzt oft den klassischen Abdruck."
+      },
+      {
+       "t": "say",
+       "x": "Dann wird die Restauration am Computer geplant."
+      },
+      {
+       "t": "say",
+       "x": "Anschließend wird sie aus Keramik oder einem anderen Material hergestellt und im Mund eingesetzt."
+      },
+      {
+       "t": "say",
+       "x": "Das Verfahren ist oft angenehm, präzise und manchmal schneller."
+      },
+      {
+       "t": "h",
+       "x": "Typische Patientenfragen"
+      },
+      {
+       "t": "qa",
+       "q": "Ist digitaler Scan besser als Abdruck?",
+       "a": "Er ist für viele Patienten angenehmer, besonders bei Würgereiz. In manchen Situationen ist ein klassischer Abdruck trotzdem sinnvoll."
+      },
+      {
+       "t": "qa",
+       "q": "Kann man das Ergebnis vorher sehen?",
+       "a": "Ja, bei ästhetischen Behandlungen können wir oft digital planen und mit Mock-up zeigen, wie es ungefähr aussehen wird."
+      },
+      {
+       "t": "qa",
+       "q": "Ist CAD/CAM immer möglich?",
+       "a": "Nicht immer. Bei sehr komplexen Fällen kann eine Laborarbeit mit klassischer Planung sinnvoller sein."
+      }
+     ]
+    },
+    {
+     "h": "15. Sätze, die du fast immer benutzen kannst",
+     "blocks": [
+      {
+       "t": "ul",
+       "say": true,
+       "x": [
+        "Es handelt sich um eine Erkrankung, die wir gut behandeln können, wenn wir die Ursache Schritt für Schritt angehen.",
+        "Mir ist wichtig, nicht nur das sichtbare Problem zu reparieren, sondern auch die Ursache zu behandeln.",
+        "Zunächst behandeln wir die akuten Beschwerden. Danach planen wir die definitive Versorgung in Ruhe.",
+        "Ich verstehe Ihre Sorge. Wir erklären jeden Schritt und machen nichts ohne Ihre Einwilligung.",
+        "Wenn Sie während der Behandlung eine Pause brauchen, geben Sie mir bitte ein Zeichen.",
+        "Die endgültige Entscheidung treffen wir gemeinsam nach Befund, Röntgenbild, Ihren Wünschen und den Kosten.",
+        "Für ein stabiles Ergebnis sind Mundhygiene, regelmäßige Kontrollen und Ihre Mitarbeit sehr wichtig."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "16. Mini-Plan für 20 Minuten Teil 1",
+     "blocks": [
+      {
+       "t": "table",
+       "h": [
+        "Zeit",
+        "Was"
+       ],
+       "rows": [
+        [
+         "0–3 min",
+         "Begrüßung, Hauptbeschwerde, Schmerzfragen."
+        ],
+        [
+         "3–7 min",
+         "Gezielte Zusatzfragen passend zum Fall: Trauma, Zahnfleisch, Bruxismus, Schwangerschaft, Medikamente, Allergien."
+        ],
+        [
+         "7–9 min",
+         "Kurze Zusammenfassung und Untersuchung ankündigen."
+        ],
+        [
+         "9–15 min",
+         "Diagnose patientenfreundlich + Röntgenbild erklären."
+        ],
+        [
+         "15–19 min",
+         "Behandlungsplan mit 2–3 Optionen, Vorteile/Nachteile, Risiken."
+        ],
+        [
+         "19–20 min",
+         "Fragen, Einverständnis, Abschluss."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

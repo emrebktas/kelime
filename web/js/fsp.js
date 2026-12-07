@@ -101,9 +101,9 @@ export function initFsp(ctx) {
 async function load() {
   if (content) return content;
   const get = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error(); return r.json(); });
-  const [cases, guide, bayern] = await Promise.all([get('content/fsp-cases.json'), get('content/fsp-guide.json'),
-    get('content/fsp-bayern.json').catch(() => null)]);
-  content = { cases: [...(bayern?.cases || []), ...(cases.cases || [])], guide, bayern };
+  const [cases, guide, bayern, skript] = await Promise.all([get('content/fsp-cases.json'), get('content/fsp-guide.json'),
+    get('content/fsp-bayern.json').catch(() => null), get('content/fsp-skript.json').catch(() => null)]);
+  content = { cases: [...(bayern?.cases || []), ...(cases.cases || [])], guide, bayern, skript };
   return content;
 }
 
@@ -827,7 +827,7 @@ export function fspRemote() {
 
 /* ------------------------------------------------------------------ Bayern: raporlardan soru bankası, hasta soruları, vakalar, ipuçları */
 
-const BY_SECS = [['fragen', 'Teil 3 soruları'], ['patient', 'Hasta soruları (Teil 1)'], ['faelle', 'Sık çıkan vakalar'], ['tipps', 'İpuçları']];
+const BY_SECS = [['fragen', 'Teil 3 soruları'], ['patient', 'Hasta soruları (Teil 1)'], ['skript', 'Teil 1 materyali'], ['faelle', 'Sık çıkan vakalar'], ['tipps', 'İpuçları']];
 const known = () => new Set(C.prefs.fspKnown || []);
 const byPool = () => (ui.bySec === 'patient' ? content.bayern.patient : content.bayern.questions);
 const byItem = (id) => [...content.bayern.questions, ...content.bayern.patient].find((q) => q.id === id);
@@ -847,7 +847,7 @@ function bayernHtml() {
       <p>${esc(b.intro)}</p>
       <p class="muted by-period">${esc(b.title)} · ${esc(b.period)}</p>
     </section>
-    <div class="chips by-secs">${BY_SECS.map(([k, l]) => `<button type="button" class="chip ${ui.bySec === k ? 'on' : ''}" aria-pressed="${!!(ui.bySec === k)}" data-f="by-sec" data-sec="${k}">${l}</button>`).join('')}</div>`;
+    <div class="chips by-secs">${BY_SECS.filter(([k]) => k !== 'skript' || content.skript).map(([k, l]) => `<button type="button" class="chip ${ui.bySec === k ? 'on' : ''}" aria-pressed="${!!(ui.bySec === k)}" data-f="by-sec" data-sec="${k}">${l}</button>`).join('')}</div>`;
   if (ui.practice) return head + practiceHtml();
   if (ui.bySec === 'faelle') {
     const cs = [...b.cases].sort((x, y) => y.freq - x.freq);
@@ -855,6 +855,7 @@ function bayernHtml() {
       ${levelBarHtml()}
       <div class="fsp-grid">${cs.map(caseCardHtml).join('')}</div>`;
   }
+  if (ui.bySec === 'skript' && content.skript) return head + skriptHtml();
   if (ui.bySec === 'tipps') {
     return `${head}<div class="by-tips">${b.tips.map((t, i) => `<section class="panel by-tip"><span class="by-num">${i + 1}</span><div><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div></section>`).join('')}</div>`;
   }
@@ -877,6 +878,37 @@ function bayernHtml() {
     <p class="muted by-prog-l">${done} / ${pool.length} soruyu “bildim” olarak işaretledin.</p>
     ${topics}
     <div id="by-list">${byRows()}</div>`;
+}
+
+/* Teil 1 çalışma metinleri (fsp-skript.json): belge → bölüm → blok. Bloklar: h, p, say, ul/ol, qa, dlg, note, warn, table */
+function skriptHtml() {
+  const s = content.skript;
+  const say = (t) => `<button class="icon-btn ft-say" data-f="say" data-text="${esc(t)}" title="Seslendir" aria-label="Seslendir">${C.ICON.speaker}</button>`;
+  const line = (t) => `<div class="sk-say">${say(t)}<p>${esc(t)}</p></div>`;
+  const block = (b) => {
+    switch (b.t) {
+      case 'h': return `<h4 class="sk-h">${esc(b.x)}</h4>`;
+      case 'p': return `<p>${esc(b.x)}</p>`;
+      case 'say': return line(b.x);
+      case 'ul': case 'ol': return b.say ? `<div class="sk-says">${b.x.map(line).join('')}</div>`
+        : `<${b.t} class="sk-list">${b.x.map((x) => `<li>${esc(x)}</li>`).join('')}</${b.t}>`;
+      case 'qa': return `<div class="sk-qa"><p class="sk-q">${esc(b.q)}</p>${line(b.a)}</div>`;
+      case 'dlg': return `<div class="sk-dlg sk-${b.w === 'P' ? 'p' : 'z'}"><span class="sk-who">${b.w === 'P' ? 'Patient' : 'Zahnarzt'}</span>${b.w === 'P' ? `<p>${esc(b.x)}</p>` : line(b.x)}</div>`;
+      case 'note': return `<div class="sk-note">${b.h ? `<b>${esc(b.h)}</b>` : ''}${b.say ? line(b.x) : `<p>${esc(b.x)}</p>`}</div>`;
+      case 'warn': return `<div class="sk-note sk-warn"><p>${esc(b.x)}</p></div>`;
+      case 'table': return `<div class="sk-table"><table><thead><tr>${b.h.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      default: return '';
+    }
+  };
+  return `<p class="muted fsp-lead">${esc(s.intro)}</p>
+    <div class="by-list">${s.docs.map((d) => {
+      const qid = `sk-${d.id}`;
+      return `<details class="panel by-q sk-doc" data-qid="${esc(qid)}" ${ui.byOpen.has(qid) ? 'open' : ''}>
+        <summary><span class="by-q-main"><span class="by-q-de" lang="de">${esc(d.title)}</span><span class="by-q-tr">${esc(d.sub)}</span></span>
+          <span class="by-q-meta"><span class="by-freq" title="Bölüm sayısı">${d.sections.length}</span></span></summary>
+        <div class="sk-body" lang="de">${d.sections.map((sec) => `<section class="sk-sec"><h3>${esc(sec.h)}</h3>${sec.blocks.map(block).join('')}</section>`).join('')}</div>
+      </details>`;
+    }).join('')}</div>`;
 }
 
 function byRows() {
