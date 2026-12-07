@@ -1,7 +1,7 @@
 /* IELTS deneme sınavı (mock.js) */
 
 /* Deneme sürerken kenar çubuğu, mobil menü ve alt sekme çubuğu yok */
-body.mock-on #sidebar, body.mock-on #rail-hot, body.mock-on #scrim, body.mock-on #topbar [data-act="menu"] { display: none !important; }
+body.mock-on #sidebar, body.mock-on #rail-hot, body.mock-on #scrim, body.mock-on #topbar button { display: none !important; }
 body.mock-on #app { grid-template-columns: 1fr; }
 body.mock-on #main { padding-bottom: 0; }
 

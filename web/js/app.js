@@ -4374,6 +4374,7 @@ function addReading(text) {
     toast(e instanceof SyntaxError ? 'JSON okunamadı; biçim hatalı.' : e.message, 'error', 6000);
     return;
   }
+  if (content.kind === 'writing') { toast(`“${content.title}” bir Writing testi; Deneme sınavı sayfasından ekle.`, 'error', 6000); return; }
   const r = store.createReading(content);
   const noKey = allQuestions(content).filter((q) => !hasKey(q)).reduce((a, q) => a + qCount(q), 0);
   toast(`“${r.title}” eklendi: ${content.parts.length} part, ${totalQuestions(content)} soru${noKey ? ` (${noKey} sorunun cevap anahtarı yok)` : ''}.`, 'success', 5000);
