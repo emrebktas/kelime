@@ -37,3 +37,6 @@ fsp-kurs/
 
 # IELTS Speaking soruları (telifli kitap içeriği) — depoya girmez
 speaking-tests/
+
+# IELTS Listening testleri (Cambridge kitaplarından; telifli) — depoya girmez
+listening-tests/
