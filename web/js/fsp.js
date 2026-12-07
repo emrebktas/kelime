@@ -101,9 +101,10 @@ export function initFsp(ctx) {
 async function load() {
   if (content) return content;
   const get = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error(); return r.json(); });
-  const [cases, guide, bayern, skript] = await Promise.all([get('content/fsp-cases.json'), get('content/fsp-guide.json'),
-    get('content/fsp-bayern.json').catch(() => null), get('content/fsp-skript.json').catch(() => null)]);
-  content = { cases: [...(bayern?.cases || []), ...(cases.cases || [])], guide, bayern, skript };
+  const [cases, guide, bayern, skript, brief] = await Promise.all([get('content/fsp-cases.json'), get('content/fsp-guide.json'),
+    get('content/fsp-bayern.json').catch(() => null), get('content/fsp-skript.json').catch(() => null),
+    get('content/fsp-brief.json').catch(() => null)]);
+  content = { cases: [...(bayern?.cases || []), ...(cases.cases || [])], guide, bayern, skript, brief };
   return content;
 }
 
@@ -827,7 +828,7 @@ export function fspRemote() {
 
 /* ------------------------------------------------------------------ Bayern: raporlardan soru bankası, hasta soruları, vakalar, ipuçları */
 
-const BY_SECS = [['fragen', 'Teil 3 soruları'], ['patient', 'Hasta soruları (Teil 1)'], ['skript', 'Teil 1 materyali'], ['faelle', 'Sık çıkan vakalar'], ['tipps', 'İpuçları']];
+const BY_SECS = [['fragen', 'Teil 3 soruları'], ['patient', 'Hasta soruları (Teil 1)'], ['skript', 'Teil 1 materyali'], ['brief', 'Teil 2 materyali'], ['faelle', 'Sık çıkan vakalar'], ['tipps', 'İpuçları']];
 const known = () => new Set(C.prefs.fspKnown || []);
 const byPool = () => (ui.bySec === 'patient' ? content.bayern.patient : content.bayern.questions);
 const byItem = (id) => [...content.bayern.questions, ...content.bayern.patient].find((q) => q.id === id);
@@ -847,7 +848,7 @@ function bayernHtml() {
       <p>${esc(b.intro)}</p>
       <p class="muted by-period">${esc(b.title)} · ${esc(b.period)}</p>
     </section>
-    <div class="chips by-secs">${BY_SECS.filter(([k]) => k !== 'skript' || content.skript).map(([k, l]) => `<button type="button" class="chip ${ui.bySec === k ? 'on' : ''}" aria-pressed="${!!(ui.bySec === k)}" data-f="by-sec" data-sec="${k}">${l}</button>`).join('')}</div>`;
+    <div class="chips by-secs">${BY_SECS.filter(([k]) => (k !== 'skript' && k !== 'brief') || content[k]).map(([k, l]) => `<button type="button" class="chip ${ui.bySec === k ? 'on' : ''}" aria-pressed="${!!(ui.bySec === k)}" data-f="by-sec" data-sec="${k}">${l}</button>`).join('')}</div>`;
   if (ui.practice) return head + practiceHtml();
   if (ui.bySec === 'faelle') {
     const cs = [...b.cases].sort((x, y) => y.freq - x.freq);
@@ -855,7 +856,7 @@ function bayernHtml() {
       ${levelBarHtml()}
       <div class="fsp-grid">${cs.map(caseCardHtml).join('')}</div>`;
   }
-  if (ui.bySec === 'skript' && content.skript) return head + skriptHtml();
+  if ((ui.bySec === 'skript' || ui.bySec === 'brief') && content[ui.bySec]) return head + skriptHtml(content[ui.bySec], ui.bySec);
   if (ui.bySec === 'tipps') {
     return `${head}<div class="by-tips">${b.tips.map((t, i) => `<section class="panel by-tip"><span class="by-num">${i + 1}</span><div><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div></section>`).join('')}</div>`;
   }
@@ -880,9 +881,8 @@ function bayernHtml() {
     <div id="by-list">${byRows()}</div>`;
 }
 
-/* Teil 1 çalışma metinleri (fsp-skript.json): belge → bölüm → blok. Bloklar: h, p, say, ul/ol, qa, dlg, note, warn, table */
-function skriptHtml() {
-  const s = content.skript;
+/* Teil 1 (fsp-skript.json) ve Teil 2 (fsp-brief.json) çalışma metinleri: belge → bölüm → blok. Bloklar: h, p, say, ul/ol, qa, dlg, note, warn, table */
+function skriptHtml(s, pre) {
   const say = (t) => `<button class="icon-btn ft-say" data-f="say" data-text="${esc(t)}" title="Seslendir" aria-label="Seslendir">${C.ICON.speaker}</button>`;
   const line = (t) => `<div class="sk-say">${say(t)}<p>${esc(t)}</p></div>`;
   const block = (b) => {
@@ -902,7 +902,7 @@ function skriptHtml() {
   };
   return `<p class="muted fsp-lead">${esc(s.intro)}</p>
     <div class="by-list">${s.docs.map((d) => {
-      const qid = `sk-${d.id}`;
+      const qid = `${pre === 'skript' ? 'sk' : pre}-${d.id}`;
       return `<details class="panel by-q sk-doc" data-qid="${esc(qid)}" ${ui.byOpen.has(qid) ? 'open' : ''}>
         <summary><span class="by-q-main"><span class="by-q-de" lang="de">${esc(d.title)}</span><span class="by-q-tr">${esc(d.sub)}</span></span>
           <span class="by-q-meta"><span class="by-freq" title="Bölüm sayısı">${d.sections.length}</span></span></summary>

@@ -1,0 +1,901 @@
+{
+ "title": "FSP München – Teil 2 Arztbrief",
+ "intro": "FSP München Teil 2 için kısa Arztbrief şablonları: 15–18 dakikada yazılabilecek 13 vaka, her birinin altında hızlı şema. Cümlelerin yanındaki hoparlörle dinleyebilirsin.",
+ "docs": [
+  {
+   "id": "schema",
+   "title": "Allgemeines Schema für jeden Brief",
+   "sub": "Her mektup aynı sırayla: hitap → giriş → anamnez → bulgu → tanı → plan → kapanış",
+   "sections": [
+    {
+     "h": "Aufbau",
+     "blocks": [
+      {
+       "t": "table",
+       "h": [
+        "Teil",
+        "Was schreiben?"
+       ],
+       "rows": [
+        [
+         "Anrede",
+         "Sehr geehrte Kolleginnen und Kollegen,"
+        ],
+        [
+         "Einleitung",
+         "heute berichte ich über Frau/Herrn X, Alter, Versicherungsstatus, die/der sich wegen ... in unserer Praxis vorstellte."
+        ],
+        [
+         "Spezielle Anamnese",
+         "Seit wann? Wo? Schmerzcharakter? Auslöser? Intensität? Begleitsymptome? Wunsch der Patientin/des Patienten."
+        ],
+        [
+         "Allgemeinanamnese",
+         "Vorerkrankungen, Medikamente, Allergien, Noxen, Schwangerschaft, relevante Besonderheiten."
+        ],
+        [
+         "Befund",
+         "Klinischer Befund + Tests + Röntgenbefund, aber nur das Wichtigste."
+        ],
+        [
+         "Diagnose",
+         "Die Verdachtsdiagnose lautet: ..."
+        ],
+        [
+         "Therapieplan",
+         "Geplante Behandlung kurz, Schritt für Schritt ohne zu viel Erklärung."
+        ],
+        [
+         "Abschluss",
+         "Die Patientin/Der Patient wurde über Diagnose, Therapie, Alternativen und Risiken aufgeklärt und zeigte sich einverstanden."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fraktur",
+   "title": "1. Zahnfraktur / komplizierte Kronenfraktur Zahn 11",
+   "sub": "Diş 11, bisiklet kazası, pulpa açık, lateks alerjisi",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Lori Wagner, 22 Jahre alt, gesetzlich versichert, die sich wegen einer Zahnfraktur im oberen Frontzahnbereich nach einem Fahrradunfall vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin gab an, dass sie heute Morgen gegen 7 Uhr mit dem Fahrrad gestürzt sei. Dabei sei ein Stück des Zahnes 11 abgebrochen. Das Fragment habe sie unter der Zunge feucht aufbewahrt. Sie klagte über starke stechende Schmerzen am Zahn 11, besonders bei Kälte, Berührung und beim Zubeißen. Die Schmerzintensität wurde mit 7/10 angegeben. Eine Zahnlockerung, Zahnverschiebung sowie eine Bissveränderung wurden verneint. Schwindel, Übelkeit, Erbrechen und Bewusstlosigkeit nach dem Unfall wurden ebenfalls verneint."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war unauffällig. Vorerkrankungen und Medikamenteneinnahme wurden verneint. Nikotin-, Alkohol- und Drogenkonsum wurden ebenfalls verneint. Es besteht eine Latexallergie."
+      },
+      {
+       "t": "say",
+       "x": "Die klinische Untersuchung ergab eine Koronalfraktur mit Pulpaeröffnung und sichtbarer blutender Pulpa an Zahn 11. Das Zahnfragment war vorhanden und feucht gelagert. Der Kältetest sowie der Perkussionstest an Zahn 11 waren positiv. Ein erhöhter Lockerungsgrad, eine Dislokation und eine Bissveränderung lagen nicht vor. Röntgenologisch zeigte sich kein Hinweis auf eine Wurzelfraktur oder apikale Aufhellung."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: komplizierte Kronenfraktur mit Pulpaeröffnung an Zahn 11 nach Fahrradunfall."
+      },
+      {
+       "t": "say",
+       "x": "Als Therapie wurde eine Wurzelkanalbehandlung an Zahn 11 unter latexfreiem Kofferdam geplant. Anschließend ist eine provisorische ästhetische Versorgung, gegebenenfalls durch Wiederbefestigung des Fragments oder Kompositaufbau, vorgesehen. Langfristig ist bei großem Substanzverlust eine definitive Versorgung mit Glasfaserstiftaufbau und Vollkeramikkrone geplant."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Patient + Trauma + Fragment feucht.",
+        "Befund: Pulpaeröffnung, Vitalität +, Perkussion +, keine Lockerung.",
+        "Therapie: WKB/ggf. Pulpotomie je nach Fall, Komposit/Fragment, später Stift/Krone."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "apikal",
+   "title": "2. Apikale Parodontitis / WKB Zahn 36 oder 16",
+   "sub": "Diş 36: perküsyon +, vitalite −, apikal radyolüsens",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Anna Hügel, 33 Jahre alt, gesetzlich versichert, die sich wegen starker Zahnschmerzen im linken Unterkiefer vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete über seit zwei Wochen bestehende Schmerzen am Zahn 36. Die Beschwerden hätten langsam begonnen und seien seit drei Tagen stärker, pochend und nahezu dauerhaft geworden. Sie gab Schmerzen beim Kauen und Zubeißen an. Die Einnahme von Ibuprofen habe nur kurzzeitig geholfen. Fieber und Gesichtsschwellung wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war bis auf eine vor kurzem erfolgte Rückenoperation unauffällig. Allergien wurden verneint. Die Patientin nehme bei Bedarf Ibuprofen ein. Nikotin-, Alkohol- und Drogenkonsum wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Die klinische Untersuchung ergab eine kariöse Läsion beziehungsweise insuffiziente Restauration am Zahn 36. Der Zahn reagierte auf den Kältetest negativ und auf Perkussion deutlich positiv. Röntgenologisch zeigte sich eine apikale Aufhellung im Bereich 36."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: akute apikale Parodontitis an Zahn 36, wahrscheinlich infolge einer nekrotischen und infizierten Pulpa."
+      },
+      {
+       "t": "say",
+       "x": "Geplant ist eine orthograde Wurzelkanalbehandlung. In der heutigen Sitzung erfolgen Lokalanästhesie, Kofferdam, Trepanation, Reinigung und Desinfektion der Wurzelkanäle, medikamentöse Einlage und provisorischer Verschluss. Nach Beschwerdefreiheit soll die definitive Wurzelfüllung erfolgen. Anschließend ist je nach Substanzverlust eine definitive Füllung oder Krone geplant."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Schmerzen + Perkussion + Vitalität negativ + apikale Aufhellung.",
+        "Therapie: WKB, CaOH2, provisorisch, später WF und Krone."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pulpitis",
+   "title": "3. Irreversible Pulpitis / Caries profunda",
+   "sub": "Diş 16: soğuğa uzun süren ağrı, derin çürük",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Katrin Müller, 30 Jahre alt, gesetzlich versichert, die sich wegen ziehender Schmerzen im rechten Oberkiefer vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete über seit mehreren Wochen bestehende ziehende Schmerzen, die besonders bei Süßem, Kälte und Wärme auftreten würden. Seit einigen Tagen würden die Schmerzen länger anhalten. Eine genaue Lokalisation sei schwierig. Eine Schwellung oder Fieber wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war unauffällig. Vorerkrankungen, Dauermedikation und Allergien wurden verneint. Die Patientin ist nicht schwanger. Nikotin-, Alkohol- und Drogenkonsum wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigte sich an Zahn 16 eine tiefe kariöse Läsion. Der Kältetest fiel stark positiv aus, der Schmerz hielt nach Entfernen des Reizes länger an. Die Perkussion war unauffällig bis leicht positiv. Röntgenologisch zeigte sich eine Caries profunda in Pulpanähe ohne eindeutige apikale Aufhellung."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: irreversible Pulpitis an Zahn 16 bei Caries profunda."
+      },
+      {
+       "t": "say",
+       "x": "Als Therapie wurde eine Wurzelkanalbehandlung am Zahn 16 geplant. Nach Lokalanästhesie und Kofferdam soll die Karies entfernt, der Zahn trepaniert, das entzündete Pulpagewebe entfernt und das Wurzelkanalsystem gereinigt und desinfiziert werden. Anschließend erfolgen medikamentöse Einlage, provisorischer Verschluss und in einer weiteren Sitzung die definitive Wurzelfüllung mit anschließender definitiver Versorgung."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Langanhaltender Schmerz auf Kälte/Wärme = irreversible Pulpitis.",
+        "Noch keine klare apikale Läsion nötig.",
+        "Therapie: WKB."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "endo-paro",
+   "title": "4. Paro-Endo-Läsion Zahn 24",
+   "sub": "Diş 24: endo + paro bulguları, temkinli prognoz",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Lori Wagner, 53 Jahre alt, privat versichert, die sich wegen starker Schmerzen im linken Oberkiefer vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin gab an, seit etwa einer Woche Schmerzen im Bereich des Zahnes 24 zu haben. Seit gestern seien die Schmerzen deutlich stärker geworden. Sie berichtete über Schmerzen beim Kauen sowie Zahnfleischbluten in diesem Bereich. Der Zahn fühle sich leicht beweglich an. Fieber wurde verneint."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war unauffällig. Allergien und Dauermedikation wurden verneint. Nikotin-, Alkohol- und Drogenkonsum wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigte sich Zahn 24 perkussionsempfindlich mit erhöhter Sondierungstiefe, Zahnlockerung Grad II und Blutung beim Sondieren. Der Vitalitätstest war negativ. Röntgenologisch zeigten sich eine apikale Aufhellung sowie ein lokalisierter Knochenabbau im Bereich des Zahnes 24."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: Endo-Paro-Läsion an Zahn 24 mit apikaler Entzündung und parodontaler Beteiligung."
+      },
+      {
+       "t": "say",
+       "x": "Geplant ist zunächst eine endodontische Schmerzbehandlung beziehungsweise Wurzelkanalbehandlung am Zahn 24. Zusätzlich ist nach Stabilisierung eine systematische Parodontitisdiagnostik und Parodontitistherapie vorgesehen. Die Prognose des Zahnes wurde aufgrund des Knochenabbaus und der Lockerung als vorsichtig eingeschätzt. Bei fehlender Erhaltungswürdigkeit muss eine Extraktion mit späterem Zahnersatz besprochen werden."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Endo-Zeichen: Vitalität negativ, Perkussion +, apikale Aufhellung.",
+        "Paro-Zeichen: tiefe Tasche, CAL/Knochenabbau, Lockerung.",
+        "Therapie: WKB + PA, Prognose kritisch."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paro",
+   "title": "5. Gingivitis / Parodontitis",
+   "sub": "Diş eti kanaması, diyabet, PSI / PA tedavisi",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Petra Müller, 56 Jahre alt, privat versichert, die sich wegen Zahnfleischblutens und Mundgeruchs vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete, seit einigen Wochen Zahnfleischbluten beim Zähneputzen bemerkt zu haben. Spontane Blutungen wurden verneint. Zusätzlich gab sie leichten Mundgeruch an. Zahnlockerung, Zahnwanderung und Schmerzen wurden verneint. Die letzte professionelle Zahnreinigung habe vor etwa einem Jahr stattgefunden."
+      },
+      {
+       "t": "say",
+       "x": "Bei der Patientin ist ein Diabetes mellitus Typ 2 bekannt, der nach eigenen Angaben mit Metformin gut eingestellt sei. Allergien wurden verneint. Die Patientin sei Nichtraucherin und trinke gelegentlich Alkohol."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigten sich Plaque und Zahnstein, gerötete und leicht geschwollene Gingiva sowie Blutung beim Sondieren. Der PSI war auffällig. Bei vollständigem PA-Status zeigten sich erhöhte Sondierungstiefen mit BOP und lokalisierter Attachmentverlust. Röntgenologisch zeigte sich horizontaler Knochenabbau."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: Parodontitis mit gingivaler Entzündung; differenzialdiagnostisch kommt bei geringerem Befund eine plaqueinduzierte Gingivitis infrage."
+      },
+      {
+       "t": "say",
+       "x": "Therapeutisch wurden professionelle Zahnreinigung, Mundhygieneunterweisung und Risikofaktorenkontrolle besprochen. Bei bestätigter Parodontitis ist eine systematische PA-Therapie mit antiinfektiöser subgingivaler Reinigung, Reevaluation und anschließender unterstützender Parodontitistherapie geplant."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Gingivitis: Blutung ohne Attachment-/Knochenverlust.",
+        "Parodontitis: Taschen + CAL + Knochenabbau.",
+        "Therapie: PZR/MHU oder systematische PA + UPT."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keil",
+   "title": "6. Keilförmige Defekte / Dentinhypersensibilität",
+   "sub": "Diş 12–15: boyun defektleri, hassasiyet, bruksizm şüphesi",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Wagner, 53 Jahre alt, privat versichert, die sich wegen empfindlicher Zähne im rechten Oberkiefer vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete über seit einer Woche bestehende ziehende Beschwerden beziehungsweise Empfindlichkeit im rechten Oberkiefer. Die Beschwerden träten vor allem bei Kälte auf und wurden mit 2/10 angegeben. Zusätzlich berichtete sie über Zahnfleischbluten und Nackenschmerzen. Ob sie mit den Zähnen knirsche, wisse sie nicht."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war unauffällig. Nikotin-, Alkohol- und Drogenkonsum wurden verneint. Der letzte Zahnarztbesuch sei vor acht Monaten mit PZR erfolgt. Die Patientin putze zweimal täglich mit einer elektrischen Zahnbürste und benutze Zahnseide."
+      },
+      {
+       "t": "say",
+       "x": "Die klinische Untersuchung ergab keilförmige Defekte an den Zähnen 12, 13, 14 und 15 mit freiliegenden empfindlichen Zahnhälsen. Der Kältetest war kurz positiv. Zusätzlich zeigte sich Zahnfleischbluten. Wegen der Nackenschmerzen bestand der Verdacht auf Bruxismus beziehungsweise CMD."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: keilförmige Defekte an den Zähnen 12 bis 15 mit Dentinhypersensibilität, begleitender Gingivitis und V. a. Bruxismus/CMD."
+      },
+      {
+       "t": "say",
+       "x": "Geplant sind zahnfarbene Kompositfüllungen zur Abdeckung der Defekte, Fluoridierung beziehungsweise desensibilisierende Maßnahmen, professionelle Zahnreinigung und Mundhygieneunterweisung. Bei bestätigtem Bruxismus ist zusätzlich eine Aufbissschiene sowie gegebenenfalls Physiotherapie vorgesehen."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Beschwerden: Kälteempfindlichkeit kurz, Zahnhalsdefekte.",
+        "Ursachen: Putzdruck, Säuren, Abfraktion/Bruxismus.",
+        "Therapie: Komposit, PZR/MHU, Fluorid, Schiene."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diastema",
+   "title": "7. Diastema mediale / Komposit oder Veneers",
+   "sub": "11–21 arası boşluk: kompozit, veneer, ortodonti",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Petra Müller, 56 Jahre alt, privat versichert, die sich wegen einer störenden Zahnlücke im Oberkieferfrontzahnbereich vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete, die Lücke zwischen den oberen Frontzähnen bestehe seit der Kindheit und störe sie zunehmend aus ästhetischen Gründen. Eine Vergrößerung der Lücke, Schmerzen, Zahnlockerung und Bissprobleme wurden verneint. Zusätzlich habe sie seit einer Woche Zahnfleischbluten beim Zähneputzen bemerkt."
+      },
+      {
+       "t": "say",
+       "x": "Bei der Patientin ist ein Diabetes mellitus Typ 2 bekannt, der mit Metformin gut eingestellt sei. Es bestehen Allergien gegen Nickel und Clindamycin. Eine Schwangerschaft wurde verneint. Die Patientin sei Nichtraucherin."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigte sich ein Diastema mediale zwischen 11 und 21. Die Frontzähne waren vital und nicht perkussionsempfindlich. Es zeigten sich leichte gingivale Entzündungszeichen und approximale Plaque. Eine Zahnlockerung lag nicht vor. Röntgenologisch ergab sich kein Hinweis auf einen Mesiodens oder ausgeprägten Knochenabbau."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: Diastema mediale im Oberkieferfrontzahnbereich mit begleitender Gingivitis."
+      },
+      {
+       "t": "say",
+       "x": "Zunächst wurden professionelle Zahnreinigung und Mundhygieneunterweisung empfohlen. Anschließend wurden die Therapiemöglichkeiten Diastemaschluss mit direktem Kompositaufbau, Keramikveneers oder kieferorthopädische Behandlung mit anschließender Retention besprochen. Aufgrund des Wunsches nach schneller und minimalinvasiver Versorgung wurde ein Kompositaufbau beziehungsweise ein Mock-up zur ästhetischen Planung vorgeschlagen."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Diastema seit Kindheit, ästhetisch.",
+        "Vorher Gingiva stabilisieren.",
+        "Optionen: Komposit, Veneers, KFO + Retention."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cmd",
+   "title": "8. CMD / Bruxismus / Abrasionen",
+   "sub": "Sabah gerginlik, gıcırdatma, aşınma: plak + fizyoterapi",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Lisa Mayer, 52 Jahre alt, gesetzlich versichert, die sich wegen Kiefergelenksbeschwerden und abgenutzter Frontzähne vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete über beidseitige Verspannungen der Kaumuskulatur und Kiefergelenke, besonders morgens. Ihr Lebenspartner habe nächtliches Zähneknirschen bemerkt. Zusätzlich klagte sie über empfindliche Frontzähne und den Wunsch nach ästhetischer Verbesserung der abgenutzten Zähne."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war bis auf eine zurückliegende Rückenoperation unauffällig. Sie nehme bei Bedarf Ibuprofen ein. Allergien wurden verneint. Nikotin- und Drogenkonsum wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigten sich deutliche Abrasionen an den Oberkieferfrontzähnen 11, 12, 21 und 22 sowie Druckschmerz der Kaumuskulatur. Die Mundöffnung war leicht eingeschränkt. Kiefergelenkknacken wurde angegeben. Die Vitalität der Frontzähne war erhalten."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: CMD mit Bruxismus und ausgeprägten Abrasionen der Oberkieferfrontzähne."
+      },
+      {
+       "t": "say",
+       "x": "Geplant sind ein CMD-Screening beziehungsweise eine Funktionsdiagnostik, Herstellung einer individuellen Aufbissschiene, Physiotherapie und Stressreduktion. Nach funktioneller Stabilisierung können die Frontzähne je nach Substanzverlust mit Kompositaufbauten oder Kronen versorgt werden."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Morgens Verspannung + Partner bemerkt Knirschen.",
+        "Befund: Abrasionen, Muskel-/Gelenkschmerz.",
+        "Therapie: Schiene, Physio, dann Komposit/Kronen."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schwanger",
+   "title": "9. Karies / Kompositfüllung / Schwangerschaft",
+   "sub": "14. gebelik haftası: çürük + gebelik gingiviti",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Katrin Huber, 30 Jahre alt, gesetzlich versichert, die sich zur Kontrolle während der Schwangerschaft vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin befindet sich in der 14. Schwangerschaftswoche und nimmt Folsäure ein. Sie berichtete über leichte ziehende Schmerzen im rechten Oberkiefer, besonders bei Süßem. Zusätzlich habe sie Zahnfleischbluten beim Zähneputzen bemerkt. Fieber, Schwellung und Dauerschmerzen wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Weitere Vorerkrankungen, Dauermedikation und Allergien wurden verneint. Nikotin-, Alkohol- und Drogenkonsum wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigten sich kariöse Läsionen an den Zähnen 15, 16 und 17 sowie leichte gingivale Entzündungszeichen. Die Kältetests waren positiv ohne anhaltenden Schmerz. Röntgenaufnahmen wurden nur bei zwingender Indikation erwogen."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: Karies media/profunda an den Zähnen 15 bis 17 sowie Schwangerschaftsgingivitis."
+      },
+      {
+       "t": "say",
+       "x": "Geplant sind substanzschonende Kompositfüllungen unter lokaler Betäubung bei Bedarf und möglichst schonender Trockenlegung. Zusätzlich wurden professionelle Zahnreinigung, Mundhygieneunterweisung und regelmäßige Kontrollen während der Schwangerschaft empfohlen."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Schwanger + Folsäure.",
+        "Karies + Gingivitis.",
+        "Therapie: Komposit, PZR/MHU, vorsichtig mit Röntgen/Medikamenten."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krone",
+   "title": "10. Kronenversorgung / postendodontische Versorgung",
+   "sub": "Kanal tedavili diş 37: yapı + kron, ferrule",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Mariam Müller, 57 Jahre alt, gesetzlich versichert, die sich wegen eines stark zerstörten und wurzelbehandelten Zahnes 37 vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete, dass der Zahn 37 in der Vergangenheit wurzelbehandelt worden sei. Aktuell habe sie keine starken Schmerzen, aber der Zahn sei stark gefüllt und teilweise frakturiert. Sie wünsche eine langfristig stabile Versorgung."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war unauffällig. Allergien und Dauermedikation wurden verneint. Nikotin-, Alkohol- und Drogenkonsum wurden verneint."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigte sich an Zahn 37 ein großer Substanzverlust mit insuffizienter alter Füllung. Der Zahn war nicht perkussionsempfindlich. Röntgenologisch zeigte sich eine suffiziente Wurzelfüllung ohne apikale Aufhellung."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: stark substanzgeschwächter, wurzelkanalbehandelter Zahn 37 mit Indikation zur postendodontischen Stabilisierung."
+      },
+      {
+       "t": "say",
+       "x": "Geplant ist ein adhäsiver Aufbau, bei Bedarf mit Glasfaserstift, und anschließend eine Kronenversorgung. Vor der definitiven Krone werden Ferrule, Restzahnhartsubstanz, Randschluss, Okklusion und Beschwerdefreiheit geprüft."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "WKB-Zahn + viel Substanzverlust.",
+        "Befund: WF suffizient, keine apikale Läsion.",
+        "Therapie: Aufbau/Stift + Krone, Ferrule beachten."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "implantat",
+   "title": "11. Implantatplanung / Schaltlücke / Parodontitis vorher stabilisieren",
+   "sub": "Boşluk regio 25: önce PA, sonra DVT / sinüs lift / implant",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Lori Wagner, 53 Jahre alt, privat versichert, die sich wegen einer Zahnlücke im linken Oberkiefer und dem Wunsch nach festsitzendem Zahnersatz vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete, dass Zahn 25 vor einigen Jahren aufgrund starker Zerstörung entfernt worden sei. Sie wünsche eine stabile und möglichst festsitzende Versorgung der Lücke. Schmerzen wurden verneint. Zahnfleischbluten sei gelegentlich vorhanden."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war unauffällig. Allergien und Dauermedikation wurden verneint. Die Patientin sei Nichtraucherin."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigte sich eine Schaltlücke regio 25. Die Nachbarzähne waren teilweise restauriert. Es bestanden Hinweise auf parodontale Entzündung mit erhöhten Sondierungstiefen. Röntgenologisch zeigte sich reduziertes Knochenangebot im Oberkieferseitenzahnbereich und Nähe zur Kieferhöhle."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: Schaltlücke regio 25 mit Implantatwunsch bei reduzierter parodontaler und knöcherner Ausgangssituation."
+      },
+      {
+       "t": "say",
+       "x": "Geplant sind zunächst vollständige PA-Diagnostik und gegebenenfalls Parodontitistherapie. Nach Stabilisierung folgen DVT/Implantatplanung, gegebenenfalls Sinuslift beziehungsweise Knochenaufbau und anschließend Implantation mit späterer prothetischer Versorgung. Alternativ wurden Brücke oder herausnehmbare Teilprothese besprochen."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Vor Implantat: PA stabilisieren.",
+        "DVT, Knochenangebot, Kieferhöhle.",
+        "Alternativen: Brücke, Teilprothese."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prothese",
+   "title": "12. Teilprothese / Modellgussprothese / Teleskopprothese",
+   "sub": "Çok sayıda boşluk: model döküm vs. teleskop",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Herrn Thomas Becker, 64 Jahre alt, gesetzlich versichert, der sich wegen mehrerer fehlender Zähne und eingeschränkter Kaufunktion vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Der Patient berichtete, dass ihm mehrere Seitenzähne fehlen würden und er Schwierigkeiten beim Kauen habe. Er wünsche eine kostengünstige, aber möglichst stabile Versorgung. Schmerzen wurden verneint. Zahnfleischbluten trete gelegentlich auf."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war unauffällig. Dauermedikation und Allergien wurden verneint. Der Patient rauche gelegentlich."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigten sich mehrere Schalt- und Freiendlücken mit reduzierter Restbezahnung. Einige Pfeilerzähne waren parodontal vorgeschädigt, aber nach klinischer Einschätzung erhaltungswürdig. Röntgenologisch zeigte sich generalisierter horizontaler Knochenabbau."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: teilbezahnter Kiefer mit eingeschränkter Kaufunktion und reduzierter parodontaler Ausgangssituation."
+      },
+      {
+       "t": "say",
+       "x": "Zunächst wurden PZR, Mundhygieneunterweisung und gegebenenfalls PA-Therapie empfohlen. Als Zahnersatzoptionen wurden Modellgussprothese und Teleskopprothese besprochen. Bei stabiler parodontaler Situation ist eine Teleskopprothese vorteilhaft, da sie guten Halt bietet, klammerfrei ist und bei weiterem Zahnverlust erweiterbar bleibt."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "Viele Lücken + Restzähne.",
+        "Erst PA stabilisieren.",
+        "Optionen: Modellguss günstiger, Teleskop stabiler/ästhetischer/erweiterbar."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kfo",
+   "title": "13. KFO / Diastema oder Schaltlücke vor Implantat",
+   "sub": "Ön bölge diastemaları: kompozit, veneer, aligner + retansiyon",
+   "sections": [
+    {
+     "h": "Brief-Vorlage",
+     "blocks": [
+      {
+       "t": "say",
+       "x": "Sehr geehrte Kolleginnen und Kollegen,"
+      },
+      {
+       "t": "say",
+       "x": "heute berichte ich über Frau Anna Müller, 51 Jahre alt, privat versichert, die sich wegen mehrerer Lücken im Oberkieferfrontzahnbereich vorstellte."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin berichtete, dass die Lücken seit der Kindheit bestehen, sich aber in den letzten Monaten etwas vergrößert hätten. Sie störe vor allem die Ästhetik. Schmerzen, Zahnlockerung und Zahnfleischbluten wurden verneint. Sie wünsche eine möglichst zahnschonende Lösung."
+      },
+      {
+       "t": "say",
+       "x": "Die Allgemeinanamnese war bis auf eine Hypotonie unauffällig. Allergien wurden verneint. Die Patientin berichtete über eine frühere Kreislaufreaktion nach Lokalanästhesie."
+      },
+      {
+       "t": "say",
+       "x": "Klinisch zeigten sich Diastemata zwischen 12, 11, 21 und 22. Vitalitätstests und Perkussion waren unauffällig. Es lag kein erhöhter Lockerungsgrad vor. Die Mundhygiene war zufriedenstellend."
+      },
+      {
+       "t": "say",
+       "x": "Die Verdachtsdiagnose lautet: Diastemata im Oberkieferfrontzahnbereich bei ästhetischem Behandlungswunsch."
+      },
+      {
+       "t": "say",
+       "x": "Als Therapiemöglichkeiten wurden direkter Kompositaufbau, Veneers sowie kieferorthopädische Behandlung mit Alignern oder fester Zahnspange besprochen. Bei KFO wurde auf die längere Behandlungsdauer und die notwendige Retention mit Retainer oder Retentionsschiene hingewiesen. Bei Wunsch nach schneller Versorgung ist Komposit möglich; bei Wunsch nach kausaler und zahnschonender Behandlung ist KFO geeignet."
+      },
+      {
+       "t": "say",
+       "x": "Die Patientin/Der Patient wurde über die Diagnose, die Behandlungsmöglichkeiten, mögliche Risiken und die Nachsorge aufgeklärt und zeigte sich mit dem Therapieplan einverstanden."
+      },
+      {
+       "t": "say",
+       "x": "Mit freundlichen Grüßen"
+      }
+     ]
+    },
+    {
+     "h": "Schnellschema",
+     "blocks": [
+      {
+       "t": "ul",
+       "x": [
+        "KFO ist zahnschonend, aber dauert länger.",
+        "Retention unbedingt nötig, sonst Rezidiv.",
+        "Bei Schaltlücke vor Implantat: gekippte Zähne aufrichten."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bausteine",
+   "title": "Mini-Bausteine für Befund und Therapie",
+   "sub": "Her mektupta kullanılabilecek hazır cümleler",
+   "sections": [
+    {
+     "h": "Formulierungen",
+     "blocks": [
+      {
+       "t": "table",
+       "h": [
+        "Baustein",
+        "Formulierung"
+       ],
+       "rows": [
+        [
+         "Vitalität/Perkussion",
+         "Der Kältetest war positiv/negativ. Die Perkussion war positiv/negativ. Ein erhöhter Lockerungsgrad lag nicht vor."
+        ],
+        [
+         "Röntgen",
+         "Röntgenologisch zeigte sich eine apikale Aufhellung / kein Hinweis auf eine Wurzelfraktur / horizontaler Knochenabbau / ausreichendes oder reduziertes Knochenangebot."
+        ],
+        [
+         "Aufklärung",
+         "Die Patientin/Der Patient wurde über Diagnose, Behandlungsablauf, Alternativen, Risiken, Kosten und Nachsorge aufgeklärt."
+        ],
+        [
+         "Einverständnis",
+         "Die Patientin/Der Patient zeigte sich mit dem vorgeschlagenen Therapieplan einverstanden."
+        ],
+        [
+         "Bei Unsicherheit",
+         "Die definitive Therapieentscheidung erfolgt nach vollständiger klinischer und röntgenologischer Diagnostik."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Merksatz",
+     "blocks": [
+      {
+       "t": "note",
+       "x": "Schreibe im Brief nicht alles, was du weißt. Schreibe nur das, was gesprochen wurde und was zur Diagnose und Therapie passt."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
