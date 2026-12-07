@@ -1,7 +1,7 @@
 // Uygulama dosyalarını önbelleğe alır: internet yokken de açılır.
 // Önce ağ (her zaman en yeni sürüm), ağ yoksa ya da yavaşsa önbellek.
 
-const CACHE = 'kelime-v62';
+const CACHE = 'kelime-v63';
 const ASSETS = [
   './', 'index.html', 'app.css', 'ds.css',
   'vendor/fonts/inter-latin-wght-normal.woff2', 'vendor/fonts/inter-latin-ext-wght-normal.woff2',
@@ -10,7 +10,7 @@ const ASSETS = [
   'vendor/supabase.js', 'vendor/capacitor.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.png',
   'content/task1-collocations.json', 'content/reading-sample.json', 'content/writing-criteria.json',
-  'content/fsp-cases.json', 'content/fsp-guide.json', 'content/fsp-bayern.json', 'content/fsp-skript.json', 'content/fsp-brief.json', 'content/fsp-training.json',
+  'content/fsp-cases.json', 'content/fsp-guide.json', 'content/fsp-bayern.json', 'content/fsp-skript.json', 'content/fsp-brief.json', 'content/fsp-teil3.json', 'content/fsp-training.json',
   'content/german/a1.json', 'content/german/a2.json', 'content/german/b1.json', 'content/german/b2.json', 'content/german/c1.json', 'content/german/c2.json',
 ];
 
