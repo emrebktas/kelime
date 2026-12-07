@@ -143,10 +143,13 @@ async function renderFolder() {
   box.onclick = async (e) => { if (e.target.closest('[data-ls="pick"]') && await pickRoot()) renderFolder(); };
 }
 
-/* ---- test sayfasındaki ses çubuğu */
+/* ---- test sayfasındaki ses çubuğu: başlangıç kartı, pratik ve sınav modu */
 
-const L = { id: null, part: -1, audio: null, error: null, loading: false };
+const REVIEW_SEC = 120; // sınavda son part bittikten sonraki gözden geçirme süresi
+const L = { id: null, part: -1, audio: null, error: null, loading: false, exam: false, review: 0, reviewTimer: null };
 const fmt = (s) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '–:––');
+const curTest = () => C.store.getReading(L.id);
+const modeOf = () => C.reading.answers?._mode || null;
 
 function audioEl() {
   if (L.audio) return L.audio;
@@ -156,22 +159,30 @@ function audioEl() {
   a.addEventListener('loadedmetadata', renderTime);
   a.addEventListener('play', renderBar);
   a.addEventListener('pause', renderBar);
-  a.addEventListener('ended', renderBar);
+  a.addEventListener('ended', onEnded);
   L.audio = a;
   return a;
 }
 
-/** openReading listening testi açınca çağırır. */
-export function onOpen(t) {
-  if (L.id !== t.id) { stopAudio(); Object.assign(L, { id: t.id, part: -1, error: null }); }
-  renderBar();
-  onPart(C.reading.part);
+/** Cevaplarla birlikte saklanan alanlar (_mode, _examPart); puanlamada yok sayılır. */
+function saveMeta(fields) {
+  Object.assign(C.reading.answers, fields);
+  for (const [k, v] of Object.entries(fields)) if (v === undefined) delete C.reading.answers[k];
+  C.store.saveReadingAnswers(L.id, { ...C.reading.answers });
 }
 
-/** Part sekmesi değişti: pratik modunda o part'ın sesi yüklenir (çalmaya başlamaz). */
+/** openReading listening testi açınca çağırır. */
+export function onOpen(t) {
+  if (L.id !== t.id || !modeOf()) { stopAudio(); Object.assign(L, { id: t.id, part: -1, error: null }); }
+  L.id = t.id;
+  renderBar();
+  if (modeOf() === 'practice' || t.result) onPart(C.reading.part);
+}
+
+/** Part sekmesi değişti: pratik modunda o part'ın sesi yüklenir (çalmaya başlamaz). Sınavda ses kendi sırasıyla ilerler. */
 export function onPart(i) {
-  const t = C.store.getReading(L.id);
-  if (!t || i === L.part) return;
+  const t = curTest();
+  if (!t || i === L.part || L.exam || (modeOf() !== 'practice' && !t.result)) return;
   loadPart(t, i, { play: false });
 }
 
@@ -189,19 +200,24 @@ async function loadPart(t, i, { play = false, prompt = false } = {}) {
   } catch (e) {
     a.removeAttribute('src');
     L.error = e;
+    if (L.exam) { L.exam = false; } // sınav duraklar; devam kartından sürdürülebilir
   }
   L.loading = false;
   renderBar();
 }
 
 function stopAudio() {
+  clearInterval(L.reviewTimer);
+  L.reviewTimer = null;
+  L.review = 0;
+  L.exam = false;
   if (!L.audio) return;
   L.audio.pause();
   L.audio.removeAttribute('src');
   L.audio.load();
 }
 
-/** Liste ya da başka sayfaya geçince ses durur. */
+/** Liste ya da başka sayfaya geçince ses durur (sınav yarıda kalır; devam kartından sürdürülür). */
 export function leaveListening() {
   if (C?.state.view === 'reading') return;
   stopAudio();
@@ -209,18 +225,111 @@ export function leaveListening() {
   L.part = -1;
 }
 
+/* ---- sınav akışı */
+
+function startExam(fromPart) {
+  const t = curTest();
+  if (!t) return;
+  stopAudio();
+  L.exam = true;
+  saveMeta({ _mode: 'exam', _examPart: fromPart });
+  C.reading.part = fromPart;
+  C.showReadingPart();
+  loadPart(t, fromPart, { play: true, prompt: true });
+}
+
+function onEnded() {
+  const t = curTest();
+  if (!L.exam || !t) { renderBar(); return; }
+  const next = L.part + 1;
+  if (next < t.content.parts.length) {
+    saveMeta({ _examPart: next });
+    C.reading.part = next;
+    C.showReadingPart();
+    loadPart(t, next, { play: true });
+    return;
+  }
+  // son part bitti: gözden geçirme süresi, sonra otomatik kontrol
+  L.exam = false;
+  L.review = REVIEW_SEC;
+  L.reviewTimer = setInterval(() => {
+    L.review--;
+    if (L.review <= 0) { clearInterval(L.reviewTimer); L.reviewTimer = null; finishExam(); } else renderBar();
+  }, 1000);
+  renderBar();
+}
+
+function finishExam() {
+  stopAudio();
+  saveMeta({ _examPart: undefined });
+  if (!C.reading.checked) C.checkReading();
+  renderBar();
+}
+
+/** Sınav sürüyor mu (ses çalıyor ya da gözden geçirme süresi işliyor)? */
+export const examRunning = () => L.exam || L.reviewTimer !== null;
+
+/** "Kontrol et"e basılınca: sınav sürüyorsa onay ister ve sınavı bitirir. false dönerse kontrol yapılmaz. */
+export async function beforeCheck() {
+  if (!examRunning()) return true;
+  if (!await C.confirmBox('Sınav bitirilip cevapların kontrol edilecek. Kalan ses çalınmayacak.', { ok: 'Sınavı bitir' })) return false;
+  stopAudio();
+  saveMeta({ _examPart: undefined });
+  setTimeout(renderBar, 0); // kontrol (sonuç kaydı) bittikten sonra çubuk pratik görünümüne geçer
+  return true;
+}
+
+/* ---- çizim */
+
 function renderBar() {
   const bar = $('#ls-bar');
-  const t = C.store.getReading(L.id);
+  const t = curTest();
   if (!bar || !t) return;
-  const a = audioEl();
+  const mode = modeOf();
+  const gate = !t.result && (!mode || (mode === 'exam' && !L.exam && !L.reviewTimer));
+  $('.rd-page')?.classList.toggle('ls-gate', gate);
+  C.renderReadingBar();
+  if (gate) {
+    const resume = mode === 'exam' ? Number(C.reading.answers._examPart) || 0 : -1;
+    bar.innerHTML = resume >= 0
+      ? `<div class="ls-start panel">
+          <h2>${ic('headphones')} Sınav yarıda kaldı</h2>
+          <p class="muted">Cevapların kayıtlı. Sınav ${esc(t.content.parts[resume]?.title || '')} başından devam eder; ses yine durdurulamaz.</p>
+          ${L.error ? `<p class="ls-err">${ic('alert')} ${esc(L.error.code === 'perm' ? 'Ses klasörüne erişim izni gerekiyor; devam edince izin istenecek.' : L.error.message)}</p>` : ''}
+          <div class="ls-start-btns">
+            <button type="button" class="primary" data-ls="resume" data-part="${resume}">${ic('play')} ${esc(t.content.parts[resume]?.title || '')} başından devam et</button>
+            ${L.error?.code === 'noroot' || L.error?.code === 'nofile' ? '<button type="button" data-ls="pick">Klasörü bağla</button>' : ''}
+          </div>
+        </div>`
+      : `<div class="ls-start panel">
+          <h2>${ic('headphones')} Nasıl çözmek istersin?</h2>
+          <div class="ls-modes">
+            <button type="button" data-ls="exam"><b>Sınav modu</b><span>Dört part bir kez, durdurmadan çalar. Sonunda 2 dakika gözden geçirme süresi var.</span></button>
+            <button type="button" data-ls="practice"><b>Pratik modu</b><span>Sesi durdurup geri sarabilir, part'lar arasında gezebilirsin.</span></button>
+          </div>
+          <p class="muted">Her iki modda da transkript, cevaplar kontrol edildikten sonra açılır.</p>
+        </div>`;
+    return;
+  }
   if (L.error) {
     const perm = L.error.code === 'perm';
     bar.innerHTML = `<div class="ls-warn">${ic('alert')} <span>${esc(perm ? 'Ses klasörüne erişim için izin gerekiyor.' : L.error.message)}</span>
       <button type="button" class="primary" data-ls="${perm ? 'grant' : 'pick'}">${perm ? 'İzin ver' : 'Klasörü bağla'}</button></div>`;
     return;
   }
+  const a = audioEl();
   const partTitle = t.content.parts[L.part]?.title || '';
+  if (L.reviewTimer) {
+    bar.innerHTML = `<div class="ls-ctrl"><span class="badge">Sınav modu</span><b class="ls-part">Gözden geçirme</b>
+      <span class="muted">Ses bitti. Cevaplarını gözden geçir; süre dolunca kontrol edilecek.</span><span class="spacer"></span><b class="ls-time">${fmt(L.review)}</b></div>`;
+    return;
+  }
+  if (L.exam) {
+    bar.innerHTML = `<div class="ls-ctrl"><span class="badge">Sınav modu</span><b class="ls-part">${L.loading ? 'Yükleniyor…' : `${ic('headphones')} ${esc(partTitle)} çalıyor`}</b>
+      <div class="ls-prog"><i></i></div><span class="ls-time muted"></span></div>`;
+    renderTime();
+    return;
+  }
   bar.innerHTML = `<div class="ls-ctrl">
       <button type="button" class="icon-btn" data-ls="back" title="5 sn geri" aria-label="5 saniye geri">−5</button>
       <button type="button" class="primary ls-play" data-ls="toggle" title="Oynat / durdur (Boşluk)" ${L.loading ? 'disabled' : ''}>${a.paused ? `${ic('play')} Oynat` : `${ic('pause')} Durdur`}</button>
@@ -235,39 +344,49 @@ function renderBar() {
 function renderTime() {
   const a = L.audio;
   const time = $('#ls-bar .ls-time');
-  if (!a || !time) return;
-  time.textContent = `${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+  if (!a || !time || L.reviewTimer) return;
+  time.textContent = L.exam ? `${fmt(a.currentTime)} / ${fmt(a.duration)}` : `${fmt(a.currentTime)} / ${fmt(a.duration)}`;
   const seek = $('#ls-bar .ls-seek');
   if (seek && document.activeElement !== seek && a.duration) seek.value = String(Math.round((a.currentTime / a.duration) * 1000));
+  const prog = $('#ls-bar .ls-prog i');
+  if (prog && a.duration) prog.style.width = `${(a.currentTime / a.duration) * 100}%`;
 }
 
 function toggle() {
+  if (L.exam || L.reviewTimer) return; // sınavda ses durdurulamaz
   const a = audioEl();
-  const t = C.store.getReading(L.id);
-  if (!a.src) { if (t) loadPart(t, L.part < 0 ? 0 : L.part, { play: true, prompt: true }); return; }
+  const t = curTest();
+  if (!a.src) { if (t) loadPart(t, L.part < 0 ? C.reading.part : L.part, { play: true, prompt: true }); return; }
   if (a.paused) a.play().catch((e) => { L.error = e; renderBar(); }); else a.pause();
 }
 
 /** Test sayfasındaki çubuk tıklamaları (openReading bağlar). */
 export function onBarClick(e) {
-  const act = e.target.closest('[data-ls]')?.dataset.ls;
+  const btn = e.target.closest('[data-ls]');
+  const act = btn?.dataset.ls;
   if (!act) return;
+  const t = curTest();
+  if (!t) return;
+  if (act === 'exam') { startExam(0); return; }
+  if (act === 'resume') { startExam(Number(btn.dataset.part) || 0); return; }
+  if (act === 'practice') { saveMeta({ _mode: 'practice' }); renderBar(); loadPart(t, C.reading.part, { prompt: true }); return; }
+  if (act === 'pick') { pickRoot().then((h) => { if (h && modeOf() !== 'exam') loadPart(t, Math.max(0, L.part)); else { L.error = null; renderBar(); } }); return; }
+  if (L.exam || L.reviewTimer) return;
   const a = audioEl();
-  const t = C.store.getReading(L.id);
   if (act === 'toggle') toggle();
   else if (act === 'back') a.currentTime = Math.max(0, a.currentTime - 5);
   else if (act === 'fwd') a.currentTime = Math.min(a.duration || 0, a.currentTime + 5);
-  else if (act === 'grant' && t) loadPart(t, Math.max(0, L.part), { prompt: true });
-  else if (act === 'pick' && t) pickRoot().then((h) => { if (h) loadPart(t, Math.max(0, L.part)); });
+  else if (act === 'grant') loadPart(t, Math.max(0, L.part), { prompt: true });
 }
 export function onBarInput(e) {
   const a = L.audio;
+  if (L.exam) return;
   if (e.target.classList.contains('ls-seek') && a?.duration) a.currentTime = (Number(e.target.value) / 1000) * a.duration;
 }
 
-/** Test sayfasında klavye: Boşluk oynat/durdur (yazı alanında değilken). İşlendiyse true. */
+/** Test sayfasında klavye: pratik modunda Boşluk oynat/durdur (yazı alanında değilken). İşlendiyse true. */
 export function listeningKey(e, typing) {
-  if (typing || e.key !== ' ' || !isListening(C.store.getReading(L.id))) return false;
+  if (typing || e.key !== ' ' || !isListening(curTest())) return false;
   if (e.target.closest?.('button, input[type=range]')) return false; // düğmede Boşluk zaten tıklar
   e.preventDefault();
   toggle();

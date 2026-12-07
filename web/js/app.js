@@ -4,7 +4,7 @@ import { nowSec } from './srs.js';
 import { initFsp, showFsp, fspBack, fspRemote, flushFsp } from './fsp.js';
 import { initSpeaking, showSpeaking, speakingBack, leaveSpeaking } from './speaking.js';
 import { initGerman, showGerman, germanBack, germanKey } from './german.js';
-import { initListening, showListenings, isListening, onOpen as listeningOpen, onPart as listeningPart, onBarClick as listeningBarClick, onBarInput as listeningBarInput, listeningKey, leaveListening } from './listening.js';
+import { initListening, showListenings, isListening, onOpen as listeningOpen, onPart as listeningPart, onBarClick as listeningBarClick, onBarInput as listeningBarInput, listeningKey, leaveListening, examRunning as listeningExamRunning, beforeCheck as listeningBeforeCheck } from './listening.js';
 import { svg, ICON, ic } from './icons.js';
 
 // Android uygulaması (Capacitor) içinde mi çalışıyoruz? Orada bazı işler yerel eklentilerle yapılır.
@@ -4425,7 +4425,7 @@ function openReading(id) {
       </header>
       ${c.kind === 'listening' ? '<div class="ls-bar" id="ls-bar"></div>' : ''}
       <div class="seg rd-panes ${c.kind === 'listening' ? 'hidden' : ''}" role="tablist">
-        <button type="button" data-rd-pane="text">${ic('doc')} Metin</button>
+        <button type="button" data-rd-pane="text">${ic('doc')} ${c.kind === 'listening' ? 'Transkript' : 'Metin'}</button>
         <button type="button" data-rd-pane="questions">${ic('note')} Sorular</button>
       </div>
       <div class="rd-split ${c.kind === 'listening' ? 'no-passage' : ''}" id="rd-split">
@@ -4570,7 +4570,8 @@ function renderReadingBar() {
   $('#rd-progress').textContent = reading.checked && t.result
     ? `${t.result.score}/${t.result.total} doğru${t.result.band ? ` · Band ${t.result.band.toFixed(1)}` : ''}`
     : `${answered}/${total} cevaplandı`;
-  $('#rd-check').innerHTML = reading.checked ? `${ic('refresh')} Tekrar çöz` : `${ic('check')} Kontrol et`;
+  $('#rd-check').innerHTML = reading.checked ? `${ic('refresh')} Tekrar çöz`
+    : isListening(t) && listeningExamRunning() ? `${ic('check')} Sınavı bitir` : `${ic('check')} Kontrol et`;
   renderReadingTimerBtn();
 }
 
@@ -4588,6 +4589,12 @@ function renderReadingMarks() {
   const box = $('#rd-questions');
   if (!t || !box) return;
   box.classList.toggle('checked', reading.checked);
+  if (isListening(t)) {
+    // Listening'de transkript yalnızca cevaplar kontrol edildikten sonra açılır
+    $('.rd-panes')?.classList.toggle('hidden', !reading.checked);
+    $('#rd-split')?.classList.toggle('no-passage', !reading.checked);
+    if (!reading.checked && reading.pane !== 'questions') { reading.pane = 'questions'; showReadingPart(); }
+  }
   $$('.rd-correct', box).forEach((el) => el.remove());
   const qs = new Map(allQuestions(t.content).map((q) => [qKey(q), q]));
   $$('[data-mark]', box).forEach((el) => {
@@ -4844,7 +4851,10 @@ document.addEventListener('click', (e) => {
       case 'speaking': await showSpeaking(); break;
       case 'german': await showGerman(); break;
       case 'reading-import': readingImportModal(); break;
-      case 'reading-check': checkReading(); break;
+      case 'reading-check':
+        if (isListening(store.getReading(state.readingId)) && !(await listeningBeforeCheck())) break;
+        checkReading();
+        break;
       case 'reading-timer': {
         if (timer.status !== 'idle') { timerModal(); break; }
         timer.mode = 'countdown';
@@ -5127,7 +5137,7 @@ async function init() {
     renderSidebar, setTitle, leaveStudy, refreshDecks, showHome });
   initSpeaking({ $, $$, main, state, prefs, savePrefs, sync, ICON, toast, openModal, confirmBox, setTitle, leaveStudy, renderSidebar, showHome });
   initGerman({ $, $$, main, state, ICON, toast, speak, setTitle, leaveStudy, renderSidebar, showHome });
-  initListening({ store, state, main, reading, toast, setTitle, leaveStudy, renderSidebar, normalizeReading, readingItemHtml, openReading });
+  initListening({ store, state, main, reading, confirmBox, checkReading, renderReadingBar, showReadingPart, toast, setTitle, leaveStudy, renderSidebar, normalizeReading, readingItemHtml, openReading });
   store.onRemoteChange(onRemoteChange);
   sync.setPresenceProvider(() => (timer.status === 'running' ? Math.floor((Date.now() - liveSec() * 1000) / 1000) : null));
   sync.onStatus(() => renderAccount());
