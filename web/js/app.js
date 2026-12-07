@@ -6,6 +6,7 @@ import { initSpeaking, showSpeaking, speakingBack, leaveSpeaking } from './speak
 import { initGerman, showGerman, germanBack, germanKey } from './german.js';
 import { initListening, showListenings, isListening, onOpen as listeningOpen, onPart as listeningPart, onBarClick as listeningBarClick, onBarInput as listeningBarInput, listeningKey, leaveListening, examRunning as listeningExamRunning, beforeCheck as listeningBeforeCheck } from './listening.js';
 import { svg, ICON, ic } from './icons.js';
+import { normalizeWriting } from './mock-core.js';
 
 // Android uygulaması (Capacitor) içinde mi çalışıyoruz? Orada bazı işler yerel eklentilerle yapılır.
 const Cap = window.Capacitor;
@@ -3992,6 +3993,7 @@ const qCount = (q) => (Array.isArray(q.n) ? q.n.length : 1);
 /** İçe aktarılan testi doğrular ve düzenler. Hata varsa anlaşılır mesajla durur. */
 function normalizeReading(raw, { lenient = false } = {}) {
   const d = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  if (d?.kind === 'writing') return normalizeWriting(d); // deneme sınavının Writing soruları
   if (!d || !Array.isArray(d.parts) || !d.parts.length) throw new Error('Bu bir okuma testi dosyası değil (“parts” listesi yok).');
   const seen = new Set();
   const parts = d.parts.map((p, pi) => {
@@ -4092,7 +4094,7 @@ function showReadings() {
   document.body.classList.remove('menu-open');
   renderSidebar();
   setTitle('Okuma');
-  const tests = store.listReadings().filter((t) => !isListening(t));
+  const tests = store.listReadings().filter((t) => !isListening(t) && t.content?.kind !== 'writing');
   main.innerHTML = `
     <div class="page">
       <header class="deck-head">
@@ -4379,6 +4381,7 @@ function addReadingFiles(texts) {
       continue;
     }
     if (content.kind === 'listening') { errors.push(`“${content.title}” bir listening testi; Listening bölümünden ekle`); continue; }
+    if (content.kind === 'writing') { errors.push(`“${content.title}” bir Writing testi; Deneme sınavı sayfasından ekle`); continue; }
     if (have.has(content.title)) { skipped++; continue; }
     store.createReading(content);
     have.add(content.title);
