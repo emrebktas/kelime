@@ -667,17 +667,41 @@ function queueTx(id, idx) {
   if (C.state.view === 'speaking-result' && ui.cur?.id === id) { renderResult(); attachAudio(ui.cur); }
 }
 
+/**
+ * Kayıtta konuşma var mı? Model sessiz kayıt için uydurma bir cevap yazabildiğinden, sessizse hiç gönderilmez.
+ * 50 ms'lik parçalardan, ortam gürültüsünün belirgin üstüne çıkanların toplam süresine bakılır.
+ */
+export async function hasSpeech(blob) {
+  let buf;
+  try {
+    buf = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await blob.arrayBuffer());
+  } catch { return true; } // çözülemeyen kayıtta karar verilemez: yine de gönder
+  const d = buf.getChannelData(0);
+  const n = Math.round(buf.sampleRate * 0.05);
+  const levels = [];
+  for (let i = 0; i + n <= d.length; i += n) {
+    let sum = 0;
+    for (let j = i; j < i + n; j++) sum += d[j] * d[j];
+    levels.push(10 * Math.log10(sum / n + 1e-12)); // dBFS
+  }
+  const floor = [...levels].sort((a, b) => a - b)[Math.floor(levels.length * 0.1)] ?? -120;
+  const limit = Math.max(-50, floor + 10);
+  return levels.filter((l) => l > limit).length * 0.05 >= 0.25;
+}
+
 async function runTx(id, idx, key) {
   try {
     const blob = await dbGet('audio', key);
     const a = await getAttempt(id);
     const x = a?.answers[idx];
     if (!blob || !x) { await patchAnswer(id, idx, { txFail: true }); return; }
+    // Tarayıcı kelime tanıdıysa konuşma kesin vardır; tanımadıysa sese bakılır
+    if (!x.text && !(await hasSpeech(blob))) { await patchAnswer(id, idx, { txFail: true, silent: true }); return; }
     const text = (await C.sync.aiTranscribe(blob, x.q)).replace(/\s+/g, ' ').trim();
     if (!text) { await patchAnswer(id, idx, { txFail: true }); return; }
     const words = wordCount(text);
     const speak = x.secs - (x.latency || 0);
-    await patchAnswer(id, idx, { srText: x.text, text, tx: true, txFail: false, words, wpm: speak > 3 ? Math.round(words / (speak / 60)) : x.wpm });
+    await patchAnswer(id, idx, { srText: x.text, text, tx: true, txFail: false, silent: false, words, wpm: speak > 3 ? Math.round(words / (speak / 60)) : x.wpm });
   } catch (e) {
     await patchAnswer(id, idx, { txFail: true });
     if (!ui.txWarned) { ui.txWarned = true; C.toast(`Yazıya çevirme başarısız: ${e.message || e}. Tarayıcının canlı metni kullanılacak.`, 'info', 6000); }
@@ -787,7 +811,7 @@ function answerHtml(x, i, a) {
     <p class="sp-aq"><b>${x.part === 2 ? 'Konu' : `Soru ${x.n}`}:</b> ${esc(x.q)}</p>
     ${x.audio ? `<audio id="sp-au-${i}" controls preload="metadata"></audio>` : '<p class="muted">Bu cevap için ses kaydı yok.</p>'}
     <div class="sp-chips">${stats.map((s) => `<span class="badge">${esc(s)}</span>`).join('')}
-      ${busy ? '<span class="badge sp-busy">AI ile yazıya çevriliyor…</span>' : x.tx ? '<span class="badge sp-ai" title="Ses kaydından birebir dökümü">AI dökümü</span>' : ''}
+      ${busy ? '<span class="badge sp-busy">AI ile yazıya çevriliyor…</span>' : x.tx ? '<span class="badge sp-ai" title="Ses kaydından birebir dökümü">AI dökümü</span>' : x.silent && !x.text ? '<span class="badge">Kayıtta konuşma yok</span>' : ''}
       ${!busy && !x.tx && x.audio && canAi() ? `<button type="button" class="link" data-sp="retx" data-i="${i}">AI ile yazıya çevir</button>` : ''}</div>
     ${x.notes ? `<details class="sp-notes-saved"><summary>Hazırlık notların</summary><p>${esc(x.notes)}</p></details>` : ''}
     ${editing

@@ -1,6 +1,6 @@
-// Kelime: yapay zekâ ile kart doldurma (NVIDIA API vekili)
+// Kelime: yapay zekâ ile kart doldurma ve değerlendirme (Google Gemini, yedek: NVIDIA)
 //
-// NVIDIA anahtarı sadece burada, Supabase'in gizli değişkenlerinde (NVIDIA_API_KEY) durur;
+// Anahtarlar sadece burada, Supabase'in gizli değişkenlerinde (GEMINI_API_KEY, NVIDIA_API_KEY) durur;
 // uygulamaya, depoya ya da APK'ya hiç inmez. Sadece giriş yapmış kullanıcılar çağırabilir.
 //
 // İstek:  POST { "words": ["abandon", "die Erfahrung"], "language": "en" }
@@ -10,13 +10,10 @@ import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
 const NVIDIA_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const MODEL = Deno.env.get('NVIDIA_MODEL') ?? 'z-ai/glm-5.3-flash';
-// Task 1 görselini (grafik/tablo/diyagram) okuyan görüntü modeli; okuduklarını yukarıdaki modele metin olarak verir
-// Sırayla denenir; ilk çalışan kullanılır (NVIDIA_VISION_MODEL gizli değişkeniyle başa başka model eklenebilir)
+// Gemini görseli okuyamazsa denenen yedek görüntü modelleri (NVIDIA_VISION_MODEL gizli değişkeniyle başa başka model eklenebilir)
 const VISION_MODELS = [...new Set([
   Deno.env.get('NVIDIA_VISION_MODEL') ?? '',
   'z-ai/glm-5.3-flash',
-  'google/gemma-4-31b-it',
-  'meta/llama-3.2-90b-vision-instruct',
   'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
 ].filter(Boolean))];
 const FIGURE_PROMPT = `This image is the visual from an IELTS Academic Writing Task 1 question.
@@ -28,6 +25,11 @@ Transcribe it accurately for an examiner who cannot see it. Plain text, no table
 Describe only what is shown. Do not invent values you cannot read.`;
 const DAILY_LIMIT = Number(Deno.env.get('AI_DAILY_LIMIT') ?? 300); // kişi başı, son 24 saatte kelime
 const MAX_WORDS = 15; // tek istekte
+const NVIDIA_RESERVE_MS = 35_000; // Gemini cevap vermezse NVIDIA'ya ayrılan süre
+
+type ModelAnswer = { text: string; model: string };
+type CallModel = (messages: ChatMessage[], maxTokens: number, timeoutMs: number, temperature?: number) => Promise<ModelAnswer | Response>;
+type ChatMessage = { role: 'system' | 'user'; content: string };
 
 const ALLOWED_ORIGINS = [
   'https://emrebktas.github.io', // web
@@ -112,8 +114,9 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers });
   if (req.method !== 'POST') return reply({ error: 'Sadece POST.' }, 405);
 
-  const apiKey = Deno.env.get('NVIDIA_API_KEY');
-  if (!apiKey) return reply({ error: 'Sunucuda NVIDIA_API_KEY tanımlı değil.' }, 500);
+  const apiKey = Deno.env.get('NVIDIA_API_KEY') ?? '';
+  const geminiKey = Deno.env.get('GEMINI_API_KEY') ?? '';
+  if (!apiKey && !geminiKey) return reply({ error: 'Sunucuda GEMINI_API_KEY ya da NVIDIA_API_KEY tanımlı değil.' }, 500);
 
   // Sadece gerçek, giriş yapmış kullanıcılar (anon anahtarıyla gelen istekler reddedilir)
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
@@ -141,33 +144,46 @@ Deno.serve(async (req) => {
     return null;
   };
 
-  // Modeli çağırır; hata durumunda kullanıcıya gösterilecek cevabı döndürür
-  const callModel = async (messages: unknown[], maxTokens: number, timeoutMs: number, temperature = 0.2, model = MODEL): Promise<string | Response> => {
-    let res: Response;
-    try {
-      res = await fetch(NVIDIA_URL, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model,
-          temperature,
-          max_tokens: maxTokens,
-          // uzun "düşünme" aşamasını kapatır: cevap birkaç kat hızlı gelir (görüntü modeli bu ayarı tanımayabilir)
-          ...(model === MODEL ? { reasoning_effort: 'low' } : {}),
-          messages,
-        }),
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-    } catch {
-      return reply({ error: 'Yapay zekâ servisi zamanında cevap vermedi. Tekrar dene.' }, 504);
+  // JSON üreten metin çağrısı: önce Gemini (ana + yedek model), olmazsa NVIDIA. Toplam süre timeoutMs'i aşmaz.
+  // Hata durumunda kullanıcıya gösterilecek cevabı döndürür.
+  const callModel: CallModel = async (messages, maxTokens, timeoutMs, temperature = 0.2) => {
+    const deadline = Date.now() + timeoutMs;
+    let status = 0;
+    if (geminiKey) {
+      const g = await callGemini(geminiKey, {
+        system: messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n'),
+        parts: messages.filter((m) => m.role === 'user').map((m) => ({ text: m.content })),
+        json: true, maxTokens, temperature,
+      }, timeoutMs - (apiKey ? NVIDIA_RESERVE_MS : 0));
+      if (g.text) return { text: g.text, model: g.model };
+      status = g.status;
     }
-    if (!res.ok) {
-      console.error('NVIDIA hata', model, res.status, await res.text());
-      const msg = res.status === 429 ? 'Yapay zekâ servisi şu an yoğun. Biraz sonra tekrar dene.' : 'Yapay zekâ servisine ulaşılamadı.';
-      return reply({ error: msg }, 502);
+    const left = deadline - Date.now();
+    if (apiKey && left > 5000) {
+      try {
+        const res = await fetch(NVIDIA_URL, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          // reasoning_effort: uzun "düşünme" aşamasını kısaltır, cevap birkaç kat hızlı gelir
+          body: JSON.stringify({ model: MODEL, temperature, max_tokens: maxTokens, reasoning_effort: 'low', messages }),
+          signal: AbortSignal.timeout(left),
+        });
+        if (res.ok) {
+          const text = (await res.json()).choices?.[0]?.message?.content;
+          if (text) return { text, model: MODEL };
+          console.error('NVIDIA boş cevap', MODEL);
+        } else {
+          console.error('NVIDIA hata', MODEL, res.status, (await res.text()).slice(0, 400));
+          status ||= res.status;
+        }
+      } catch (e) {
+        console.error('NVIDIA ulaşılamadı', MODEL, String(e));
+        status ||= 504;
+      }
     }
-    const data = await res.json();
-    return data.choices?.[0]?.message?.content ?? '';
+    if (status === 429 || status === 503) return reply({ error: 'Yapay zekâ servisi şu an yoğun ya da kotası doldu. Biraz sonra tekrar dene.' }, status);
+    if (status === 504) return reply({ error: 'Yapay zekâ servisi zamanında cevap vermedi. Tekrar dene.' }, 504);
+    return reply({ error: 'Yapay zekâ servisine ulaşılamadı.' }, 502);
   };
 
   if (body.action === 'essay') return evaluateEssay(body, admin, useQuota, callModel, reply, apiKey);
@@ -203,16 +219,16 @@ Deno.serve(async (req) => {
     const out = await callModel([
       { role: 'system', content: PART_PROMPT },
       { role: 'user', content: `PART BAŞLIĞI: ${str(body.title, 40) || 'Part'}\n\nCEVAP ANAHTARI (sadece bu partın soru numaralarını kullan):\n${key || '(yok)'}\n\nOCR METNİ:\n${text}` },
-    ], 12000, 140_000, 0.1);
+    ], 16000, 140_000, 0.1);
     if (out instanceof Response) return out;
     try {
-      const m = out.match(/\{[\s\S]*\}/);
+      const m = out.text.match(/\{[\s\S]*\}/);
       if (!m) throw new Error('JSON yok');
       const part = JSON.parse(m[0]);
       if (!Array.isArray(part.passage) || !Array.isArray(part.groups)) throw new Error('eksik alan');
       return reply({ part });
     } catch (e) {
-      console.error('Okuma partı çözülemedi', e, out.slice(0, 300));
+      console.error('Okuma partı çözülemedi', e, out.model, out.text.slice(0, 300));
       return reply({ error: 'Yapay zekâ bu partı düzgün biçime çeviremedi. Tekrar dene.' }, 502);
     }
   }
@@ -228,10 +244,10 @@ Deno.serve(async (req) => {
   const out = await callModel([
     { role: 'system', content: SYSTEM_PROMPT },
     { role: 'user', content: `Öğrenilen dil: ${langName}\nKelimeler:\n${words.map((w) => `- ${w}`).join('\n')}` },
-  ], 250 * words.length + 200, 110_000);
+  ], 400 * words.length + 2000, 110_000);
   if (out instanceof Response) return out;
   try {
-    const cards = parseModelJson(out)
+    const cards = parseModelJson(out.text)
       .map((c) => cleanCard(c ?? {}))
       .filter((c): c is NonNullable<typeof c> => !!c);
     return reply({ cards });
@@ -403,6 +419,26 @@ const band = (v: unknown) => {
 const strList = (v: unknown, max: number, len: number) =>
   (Array.isArray(v) ? v : []).map((s) => str(s, len)).filter(Boolean).slice(0, max);
 
+/** Görseli önce Gemini ile okur; okuyamazsa kalan sürede NVIDIA'daki görüntü modellerini dener. */
+async function readImage(apiKey: string, image: string, prompt: string, maxTokens: number, budgetMs = 115_000): Promise<{ text: string; model: string; error: string }> {
+  const deadline = Date.now() + budgetMs;
+  const geminiKey = Deno.env.get('GEMINI_API_KEY') ?? '';
+  let error = '';
+  if (geminiKey) {
+    const [, mime, data] = image.match(/^data:(image\/\w+);base64,(.+)$/) ?? [];
+    const g = await callGemini(geminiKey, {
+      parts: [{ inline_data: { mime_type: mime, data } }, { text: prompt }],
+      maxTokens: maxTokens + 3000, temperature: 0.1,
+    }, apiKey ? Math.round(budgetMs * 0.7) : budgetMs);
+    if (g.text) return { text: g.text, model: g.model, error: '' };
+    error = g.error;
+  }
+  const left = deadline - Date.now();
+  if (!apiKey || left < 5000) return { text: '', model: '', error };
+  const seen = await readImageNvidia(apiKey, image, prompt, maxTokens, left);
+  return { ...seen, error: [error, seen.error].filter(Boolean).join(' · ') };
+}
+
 /**
  * Görseli görüntü modellerine aynı anda gönderir (birkaç saniye arayla); ilk düzgün cevap kullanılır, diğerleri iptal edilir.
  * NVIDIA'nın ücretsiz sunucuları yoğunken tek bir model uzun süre bekletebiliyor. Hata nedenleri rapora yazılır.
@@ -411,7 +447,7 @@ function readFigure(apiKey: string, image: string, budgetMs = 115_000) {
   return readImage(apiKey, image, FIGURE_PROMPT, 1200, budgetMs);
 }
 
-async function readImage(apiKey: string, image: string, prompt: string, maxTokens: number, budgetMs = 115_000): Promise<{ text: string; model: string; error: string }> {
+async function readImageNvidia(apiKey: string, image: string, prompt: string, maxTokens: number, budgetMs: number): Promise<{ text: string; model: string; error: string }> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), budgetMs);
   const errors: string[] = [];
@@ -474,7 +510,7 @@ async function evaluateEssay(
   body: Record<string, unknown>,
   admin: SupabaseClient,
   useQuota: (units: number) => Promise<Response | null>,
-  callModel: (messages: unknown[], maxTokens: number, timeoutMs: number, temperature?: number, model?: string) => Promise<string | Response>,
+  callModel: CallModel,
   reply: (b: unknown, status?: number) => Response,
   apiKey: string,
 ): Promise<Response> {
@@ -532,11 +568,11 @@ async function evaluateEssay(
             + '"why" kısa Türkçe açıklama. Uygun yer yoksa boş dizi ver.'
           : ''),
     },
-  ], 5500, Math.max(60_000, 140_000 - (Date.now() - started)), 0.1);
+  ], 12000, 140_000 - (Date.now() - started), 0.1);
   if (out instanceof Response) return out;
 
   try {
-    const m = out.match(/\{[\s\S]*\}/);
+    const m = out.text.match(/\{[\s\S]*\}/);
     if (!m) throw new Error('JSON yok');
     const raw = JSON.parse(m[0]);
     const criteria: Record<string, { band: number; comment: string; descriptor: string; evidence: string[]; next_band: string }> = {};
@@ -573,7 +609,7 @@ async function evaluateEssay(
         ? { original: str(raw.improved_sentence.original, 500), improved: str(raw.improved_sentence.improved, 600) }
         : null,
       words: count,
-      model: MODEL,
+      model: out.model,
       descriptor_source: descriptorCache ? 'official-2023' : 'summary',
       figure_status: figureStatus,
       figure_model: figureModel,
@@ -592,7 +628,7 @@ async function evaluateEssay(
     };
     return reply({ report });
   } catch (e) {
-    console.error('Essay değerlendirmesi çözülemedi', e, out.slice(0, 500));
+    console.error('Essay değerlendirmesi çözülemedi', e, out.model, out.text.slice(0, 500));
     return reply({ error: 'Yapay zekâ anlaşılır bir değerlendirme vermedi. Tekrar dene.' }, 502);
   }
 }
@@ -679,7 +715,7 @@ FIELD RULES:
 async function evaluateSpeaking(
   body: Record<string, unknown>,
   useQuota: (units: number) => Promise<Response | null>,
-  callModel: (messages: unknown[], maxTokens: number, timeoutMs: number, temperature?: number, model?: string) => Promise<string | Response>,
+  callModel: CallModel,
   reply: (b: unknown, status?: number) => Response,
 ): Promise<Response> {
   const n = (v: unknown, max = 100000) => (v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v)) ? Math.min(max, Math.max(0, Number(v))) : null);
@@ -714,11 +750,11 @@ async function evaluateSpeaking(
   const out = await callModel([
     { role: 'system', content: SPEAKING_PROMPT },
     { role: 'user', content: `Parts present: ${parts}\n\n${blocks}` },
-  ], 6500, 140_000, 0.1);
+  ], 12000, 140_000, 0.1);
   if (out instanceof Response) return out;
 
   try {
-    const m = out.match(/\{[\s\S]*\}/);
+    const m = out.text.match(/\{[\s\S]*\}/);
     if (!m) throw new Error('JSON yok');
     const raw = JSON.parse(m[0]);
     const criteria: Record<string, { band: number; comment: string; evidence: string[]; next_band: string }> = {};
@@ -764,11 +800,11 @@ async function evaluateSpeaking(
         ? { question: str(raw.model_answer.question, 400), answer: str(raw.model_answer.answer, 1500) } : null,
       practice_plan: strList(raw.practice_plan, 6, 300),
       words: spoken,
-      model: MODEL,
+      model: out.model,
     };
     return reply({ report });
   } catch (e) {
-    console.error('Speaking değerlendirmesi çözülemedi', e, out.slice(0, 500));
+    console.error('Speaking değerlendirmesi çözülemedi', e, out.model, out.text.slice(0, 500));
     return reply({ error: 'Yapay zekâ anlaşılır bir değerlendirme vermedi. Tekrar dene.' }, 502);
   }
 }
@@ -782,6 +818,64 @@ const GEMINI_MODELS = [...new Set([
   Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.8-flash',
   Deno.env.get('GEMINI_FALLBACK_MODEL') ?? 'gemini-3.5-flash-lite',
 ].filter(Boolean))];
+
+type GeminiPart = { text: string } | { inline_data: { mime_type: string; data: string } };
+type GeminiRequest = { system?: string; parts: GeminiPart[]; json?: boolean; maxTokens: number; temperature: number };
+
+/** Gemini modellerini sırayla dener. Hata, zaman aşımı, boş ya da yarım kalan cevapta sonrakine geçer; hepsi budgetMs içinde biter. */
+async function callGemini(apiKey: string, o: GeminiRequest, budgetMs: number): Promise<{ text: string; model: string; error: string; status: number }> {
+  const deadline = Date.now() + budgetMs;
+  const errors: string[] = [];
+  let status = 502;
+  for (const [i, model] of GEMINI_MODELS.entries()) {
+    const left = deadline - Date.now();
+    if (left < 3000) break;
+    // Sonraki modele de zaman kalsın diye ilk modele sürenin en fazla %60'ı verilir
+    const signal = AbortSignal.timeout(i < GEMINI_MODELS.length - 1 ? Math.round(left * 0.6) : left);
+    const send = (thinking: boolean) => fetch(`${GEMINI_BASE}/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...(o.system ? { systemInstruction: { parts: [{ text: o.system }] } } : {}),
+        contents: [{ role: 'user', parts: o.parts }],
+        generationConfig: {
+          temperature: o.temperature,
+          maxOutputTokens: o.maxTokens, // düşünme jetonları da bu sınıra dahil
+          ...(o.json ? { responseMimeType: 'application/json' } : {}),
+          ...(thinking ? { thinkingConfig: { thinkingLevel: 'low' } } : {}),
+        },
+      }),
+      signal,
+    });
+    try {
+      let res = await send(true);
+      // düşünme ayarını tanımayan modelde ayarsız tekrar
+      if (res.status === 400 && /thinking/i.test(await res.clone().text())) res = await send(false);
+      if (!res.ok) {
+        console.error('Gemini hata', model, res.status, (await res.text()).slice(0, 400));
+        errors.push(`${model}: HTTP ${res.status}`);
+        status = res.status === 429 || res.status === 503 ? res.status : 502;
+        continue;
+      }
+      const data = await res.json();
+      const cand = data.candidates?.[0];
+      const text = (cand?.content?.parts ?? [])
+        .filter((p: Record<string, unknown>) => !p.thought && typeof p.text === 'string')
+        .map((p: Record<string, unknown>) => p.text).join('').trim();
+      if (text && cand.finishReason !== 'MAX_TOKENS') return { text, model, error: '', status: 200 };
+      const why = cand?.finishReason || data.promptFeedback?.blockReason || 'boş cevap';
+      console.error('Gemini eksik cevap', model, why);
+      errors.push(`${model}: ${why}`);
+      status = 502;
+    } catch (e) {
+      console.error('Gemini ulaşılamadı', model, String(e));
+      errors.push(`${model}: ${signal.aborted ? 'zaman aşımı' : 'bağlantı hatası'}`);
+      status = signal.aborted ? 504 : 502;
+    }
+  }
+  return { text: '', model: '', error: errors.join(' · '), status };
+}
+
 const TRANSCRIBE_COST = 3;
 const TRANSCRIBE_PROMPT = `Transcribe this audio exactly as spoken. The speaker is a learner of English taking a mock IELTS Speaking test.
 Rules:

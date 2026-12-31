@@ -42,13 +42,13 @@ There is no build step, bundler, linter or test suite. `web/` is plain HTML/CSS/
 
 **Backend (`supabase/`)**
 - `migrations/`: tables, RLS, RPCs (sharing codes, history triggers, study board, messages, activity feed, user stats, reading tests). New migrations go in date-named files (`YYYYMMDD000000_name.sql`) and must be idempotent enough to run by hand.
-- `functions/kelime-ai/index.ts`: the only AI entry point. It calls NVIDIA-hosted models with `NVIDIA_API_KEY` from Supabase secrets and has a per-user daily limit. It switches on an `action` field: card generation by default, plus `essay`, `speaking`, `figure` (vision models raced against a time budget), `ocr` and `reading-part`. The client never calls a model directly.
+- `functions/kelime-ai/index.ts`: the only AI entry point. It calls Google Gemini first (`GEMINI_API_KEY`) and falls back to NVIDIA-hosted models (`NVIDIA_API_KEY`); both keys are Supabase secrets. It has a per-user daily limit. It switches on an `action` field: card generation by default, plus `essay`, `speaking`, `figure` (image reading), `ocr` and `reading-part`. The client never calls a model directly.
 
 **Legacy:** `app.py` and `ui/` are the old Windows-only pywebview app (no sync). Don't change them unless asked.
 
 ## Rules for this repo
 
 - Never commit: `android-imza/`, `data/`, `kelime_yedek.json`, `ielts-descriptors/`, `reading-tests/`, `speaking-tests/`. Stage files selectively (`git add web/ ...`), never `git add -A`.
-- The NVIDIA API key lives only in Supabase secrets, never in client code or the repo.
+- The Gemini and NVIDIA API keys live only in Supabase secrets, never in client code or the repo.
 - Copyright: don't transcribe IELTS/Cambridge books or the official band descriptors into tracked files. The in-app criteria page is an original Turkish summary. Reading tests built from user-provided text stay in the gitignored `reading-tests/`.
 - Don't create accounts or enter secrets on the live Supabase project; test against local Supabase.
