@@ -33,6 +33,7 @@ export const user = () => session?.user || null;
 const MESSAGES = [
   [/invalid login credentials/i, 'E-posta ya da şifre hatalı.'],
   [/already registered|already been registered/i, 'Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.'],
+  [/user is banned/i, 'Bu hesap askıya alındı.'],
   [/email not confirmed/i, 'E-posta adresin henüz onaylanmadı. Gelen kutundaki onay bağlantısına tıkla.'],
   [/password should be at least|weak password/i, 'Şifre en az 6 karakter olmalı.'],
   [/unable to validate email|invalid email|email address .* is invalid/i, 'Geçerli bir e-posta adresi gir.'],
@@ -608,6 +609,35 @@ export async function clearChat(other) {
   }
   return true;
 }
+
+/* ------------------------------------------------------------------ admin paneli */
+
+// Yetkiyi her çağrıda sunucu denetler. SQL çalıştırılmadıysa isAdmin false döner, menü hiç görünmez.
+async function adminRpc(name, args = {}) {
+  if (!session) throw new Error('Giriş yapmalısın.');
+  const { data, error } = await client.rpc(name, args);
+  if (error) {
+    const err = new Error(message(error));
+    err.forbidden = error.code === '42501';
+    err.missing = isMissingFn(error);
+    throw err;
+  }
+  return data;
+}
+export async function isAdmin() {
+  if (!session) return false;
+  try { return (await adminRpc('is_admin')) === true; } catch (e) {
+    if (e.missing || e.forbidden) return false;
+    throw e;
+  }
+}
+export const adminUsers = (days) => adminRpc('admin_users', { p_days: days });
+export const adminUser = (id, days) => adminRpc('admin_user', {
+  p_user: id, p_days: days, p_tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+});
+export const adminLog = (id = null) => adminRpc('admin_log_list', { p_user: id });
+export const adminSuspend = (id, suspend, reason = '') => adminRpc('admin_suspend', { p_user: id, p_suspend: suspend, p_reason: reason });
+export const adminSetLimits = (id, ai, fsp) => adminRpc('admin_set_limits', { p_user: id, p_ai: ai, p_fsp: fsp });
 
 /* ------------------------------------------------------------------ paylaşım ve geçmiş */
 

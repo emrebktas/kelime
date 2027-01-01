@@ -1,0 +1,45 @@
+/* Admin paneli (admin.js). Renkler ds.css tokenlarından gelir. */
+.ad-tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-3); }
+.ad-tools input { flex: 1; min-width: min(220px, 100%); }
+.ad-tools label { display: flex; align-items: center; gap: var(--sp-2); color: var(--muted); font-size: var(--fs-sm); }
+.ad-tools select { width: auto; }
+
+.ad-rows { display: flex; flex-direction: column; gap: var(--sp-2); }
+.ad-row { display: grid; grid-template-columns: 36px minmax(0, 2.2fr) repeat(5, minmax(0, 1fr)); gap: var(--sp-3); align-items: center; width: 100%; text-align: left;
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--panel); font-weight: 400; }
+.ad-row:hover { border-color: var(--border-strong); }
+.ad-row .avatar { width: 36px; height: 36px; grid-row: auto; }
+.ad-row.off .avatar { opacity: .5; }
+.ad-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ad-who b, .ad-who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.ad-cell small { font-size: var(--fs-xs); }
+.ad-badges { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.ad-badges:empty { display: none; }
+.ad-b-admin { background: var(--sage-soft); border-color: var(--sage); color: var(--text); }
+.ad-b-off { background: var(--accent-soft); border-color: var(--danger); color: var(--text); }
+
+.ad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.ad-grid h3 small, .ad-sec h3 small { font-weight: 400; font-size: var(--fs-xs); }
+.ad-sec { margin-top: var(--sp-4); }
+.ad-note { margin: 0 0 var(--sp-3); font-size: var(--fs-sm); line-height: 1.5; }
+.ad-counts, .ad-list { list-style: none; margin: 0; padding: 0; }
+.ad-counts li, .ad-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.ad-counts li:last-child, .ad-list li:last-child { border-bottom: none; }
+.ad-counts b { font-variant-numeric: tabular-nums; }
+.ad-list li .muted { font-size: var(--fs-sm); }
+.ad-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }
+.ad-limits label { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-sm); }
+.ad-limits button { justify-self: start; grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  .ad-row { grid-template-columns: 36px repeat(3, minmax(0, 1fr)); }
+  .ad-who { grid-column: 2 / -1; }
+  .ad-cell:nth-child(3), .ad-cell:nth-child(6) { grid-column: 2; }
+}
+/* Telefonda alt sekme çubuğu dolu: panel Ayarlar penceresinden açılır */
+@media (max-width: 760px) {
+  #sidebar #nav-admin { display: none; }
+  .ad-grid { grid-template-columns: minmax(0, 1fr); }
+  .ad-page .us-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

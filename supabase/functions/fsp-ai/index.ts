@@ -14,7 +14,7 @@
 //   answer    { question, model, answer, kind } → { check }           soru bankası: tek cevabın kontrolü
 //   translate { text }                          → { tr }              kurs okuyucusu: paragraf çevirisi
 
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 
 const MODEL = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.5-flash-lite';
 // Ana model yoğun/yavaşken kullanılan yedek; boş bırakılırsa ('') yedek kapalı
@@ -457,6 +457,17 @@ function cleanCase(r: Record<string, unknown>) {
 
 /* ------------------------------------------------------------------ sunucu */
 
+/** Kişiye özel günlük sınır (admin panelinden): satır yoksa ya da SQL henüz çalışmadıysa genel sınır; okunamazsa null. */
+async function dailyLimit(admin: SupabaseClient, userId: string): Promise<number | null> {
+  const { data, error } = await admin.from('ai_limits').select('fsp_daily').eq('user_id', userId).maybeSingle();
+  if (error) {
+    if (['PGRST205', '42P01'].includes(error.code)) return DAILY_LIMIT; // tablo yok
+    console.error('ai_limits', error);
+    return null;
+  }
+  return (data?.fsp_daily as number | null | undefined) ?? DAILY_LIMIT;
+}
+
 Deno.serve(async (req) => {
   const headers = corsHeaders(req);
   const reply = (body: unknown, status = 200) =>
@@ -488,7 +499,9 @@ Deno.serve(async (req) => {
       return reply({ error: 'Kullanım bilgisi okunamadı (FSP SQL dosyası çalıştırıldı mı?).' }, 500);
     }
     const used = (usage ?? []).reduce((a, r) => a + (r.units as number), 0);
-    if (used + units > DAILY_LIMIT) return reply({ error: 'Günlük FSP yapay zekâ sınırına ulaştın. Yarın tekrar dene.' }, 429);
+    const limit = await dailyLimit(admin, user.id);
+    if (limit === null) return reply({ error: 'Kullanım bilgisi okunamadı.' }, 500);
+    if (used + units > limit) return reply({ error: 'Günlük FSP yapay zekâ sınırına ulaştın. Yarın tekrar dene.' }, 429);
     await admin.from('fsp_usage').insert({ user_id: user.id, units });
     return null;
   };

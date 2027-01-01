@@ -4,6 +4,7 @@ import { nowSec } from './srs.js';
 import { initFsp, showFsp, fspBack, fspRemote, flushFsp } from './fsp.js';
 import { initSpeaking, showSpeaking, speakingBack, leaveSpeaking } from './speaking.js';
 import { initGerman, showGerman, germanBack, germanKey } from './german.js';
+import { initAdmin, showAdmin, adminBack, refreshAdmin, isAdmin } from './admin.js';
 import { initListening, showListenings, isListening, onOpen as listeningOpen, onPart as listeningPart, onBarClick as listeningBarClick, onBarInput as listeningBarInput, listeningKey, leaveListening, examRunning as listeningExamRunning, beforeCheck as listeningBeforeCheck } from './listening.js';
 import { svg, ICON, ic } from './icons.js';
 import { normalizeWriting } from './mock-core.js';
@@ -401,6 +402,7 @@ function renderSidebar() {
   $('#nav-fsp')?.classList.toggle('active', ['fsp', 'fsp-run'].includes(state.view));
   $('#nav-speaking')?.classList.toggle('active', String(state.view).startsWith('speaking'));
   $('#nav-german')?.classList.toggle('active', String(state.view).startsWith('german'));
+  $('#nav-admin')?.classList.toggle('active', String(state.view).startsWith('admin'));
   if (!String(state.view).startsWith('speaking')) leaveSpeaking(); // mikrofon ve kayıt açık kalmasın
   leaveListening(); // test sayfasından çıkınca ses durur
   document.body.classList.toggle('reading-on', state.view === 'reading');
@@ -2303,6 +2305,7 @@ function settingsModal() {
       <button type="button" class="settings-link" data-act="speech-settings">${ic('speaker')} Seslendirme ve bildirim sesi <span aria-hidden="true">›</span></button>
       <button type="button" class="settings-link" data-act="account">${ic('user')} ${sync.user() ? 'Hesap ve eşitleme' : 'Giriş yap / Kayıt ol'} <span aria-hidden="true">›</span></button>
       <button type="button" class="settings-link" data-act="timer">${ic('timer')} Çalışma sayacı ve geçmişi <span aria-hidden="true">›</span></button>
+      ${isAdmin() ? `<button type="button" class="settings-link" data-act="admin">${ic('key')} Admin paneli <span aria-hidden="true">›</span></button>` : ''}
     </div>
     <div class="modal-actions"><button type="button" class="primary" data-close>Tamam</button></div>`);
   form.addEventListener('click', (e) => {
@@ -4903,6 +4906,7 @@ document.addEventListener('click', (e) => {
       case 'fsp': await showFsp(); break;
       case 'speaking': await showSpeaking(); break;
       case 'german': await showGerman(); break;
+      case 'admin': closeModal(); await showAdmin(); break;
       case 'reading-import': readingImportModal(); break;
       case 'reading-check':
         if (isListening(store.getReading(state.readingId)) && !(await listeningBeforeCheck())) break;
@@ -5096,6 +5100,11 @@ document.addEventListener('keydown', (e) => {
     if (germanKey(e)) return;
   }
 
+  if (String(state.view).startsWith('admin') && e.key === 'Escape') {
+    if (typing) document.activeElement.blur(); else adminBack();
+    return;
+  }
+
   if ((state.view === 'fsp' || state.view === 'fsp-run') && e.key === 'Escape') {
     if (typing) document.activeElement.blur(); else fspBack();
     return;
@@ -5198,6 +5207,7 @@ async function init() {
     renderSidebar, setTitle, leaveStudy, refreshDecks, showHome });
   initSpeaking({ $, $$, main, state, prefs, savePrefs, sync, ICON, toast, openModal, confirmBox, setTitle, leaveStudy, renderSidebar, showHome });
   initGerman({ $, $$, main, state, ICON, toast, speak, setTitle, leaveStudy, renderSidebar, showHome });
+  initAdmin({ $, main, state, sync, ICON, toast, openModal, confirmBox, timeAgo, fmtDur, setTitle, leaveStudy, renderSidebar, showHome });
   initListening({ store, state, main, reading, confirmBox, checkReading, renderReadingBar, showReadingPart, toast, setTitle, leaveStudy, renderSidebar, normalizeReading, readingItemHtml, openReading,
     onExamDone: onListeningDone, mockActive });
   initMock({ store, state, main, reading, confirmBox, toast, setTitle, leaveStudy, renderSidebar, showHome, normalizeReading, openReading, readingResult, flushReading, essayReportFor });
@@ -5207,6 +5217,7 @@ async function init() {
   sync.onAuth((session, event) => {
     if (event === 'PASSWORD_RECOVERY') recoveryModal();
     loadProfile();
+    refreshAdmin();
     chat.unread.clear();
     chat.unreadReady = false;
     refreshDecks();
@@ -5246,6 +5257,7 @@ async function init() {
       else if (state.view === 'deck') showDecks();
       else if (fspBack()) { /* FSP kendi geri adımını yaptı */ }
       else if (String(state.view).startsWith('german') && germanBack()) { /* Almanca kendi geri adımını yaptı */ }
+      else if (adminBack()) { /* admin paneli kendi geri adımını yaptı */ }
       else if (['decks', 'essays', 'chat'].includes(state.view)) showHome();
       else NativeApp.exitApp();
     });
