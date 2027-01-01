@@ -89,6 +89,36 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8888113/",
    "changes": "Als JPEG gespeichert"
+  },
+  "apikal36": {
+   "file": "apikale-parodontitis-36.jpg",
+   "art": "Zahnfilm Regio 36",
+   "zeigt": "Ausgedehnte Karies an 36 bis an das mesiale Pulpahorn, apikale Aufhellung an der mesialen Wurzel, erweiterter Parodontalspalt an der distalen Wurzel.",
+   "credit": "Thomas et al., Br Dent J 2025",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11908969/",
+   "changes": "Bildausschnitt (eine Teilabbildung), als JPEG gespeichert"
+  },
+  "apikal25": {
+   "file": "apikale-parodontitis-25.jpg",
+   "art": "Zahnfilm Regio 25",
+   "zeigt": "Zahn 25 mit ausgedehntem distalem Defekt und Füllungsmaterial bis an die Pulpa, periapikale Aufhellung; keine Wurzelfüllung.",
+   "credit": "Moreira et al., Cureus 2023",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10158847/",
+   "changes": "Bildausschnitt (eine Teilabbildung), als JPEG gespeichert"
+  },
+  "paroluecken": {
+   "file": "parodontitis-zahnluecken.jpg",
+   "art": "OPG",
+   "zeigt": "Generalisierter horizontaler Knochenabbau mit einzelnen vertikalen Defekten; mehrere Zahnlücken in beiden Kiefern, unter anderem Regio 46 mit nach mesial gekipptem, wurzelgefülltem Molaren dahinter; Wurzelreste und Wurzelfüllungen im Oberkiefer.",
+   "credit": "Mejia Ocampo et al., Cureus 2026",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13717812/",
+   "changes": "Bildausschnitt (eine Teilabbildung), als JPEG gespeichert"
   }
  },
  "cases": {
@@ -145,6 +175,18 @@
   "kb-zahnformanomalien": {
    "img": "dens22",
    "hinweis": "Eine periapikale Aufhellung ist auf dem Bild nicht sicher zu erkennen; der zusätzliche Höcker gehört nur zum Bild."
+  },
+  "abszess-36-endokarditis": {
+   "img": "apikal36",
+   "hinweis": "Auf dem Bild liegt die Karies eher mesial, im Fall distal; die Aufhellung ist auf dem Bild vor allem an der mesialen Wurzel zu sehen."
+  },
+  "by-endo-paro": {
+   "img": "apikal25",
+   "hinweis": "Auf dem Bild ist 24 vorhanden und 26 nicht überkront; der starke Knochenabbau und die Messaufnahme fehlen auf dem Bild."
+  },
+  "by-luecken-implantat": {
+   "img": "paroluecken",
+   "hinweis": "Die Zahnlücken stimmen nicht genau überein: Auf dem Bild steht hinter der Lücke 46 ein gekippter Molar, und im Oberkiefer rechts ist noch ein Molar vorhanden; im Fall fehlen 16, 17, 46 und 47. Kieferhöhle und Restknochenhöhe Regio 16/17 sind auf dem Bild nicht beurteilbar."
   }
  }
 }

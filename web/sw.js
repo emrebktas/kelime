@@ -1,7 +1,7 @@
 // Uygulama dosyalarını önbelleğe alır: internet yokken de açılır.
 // Önce ağ (her zaman en yeni sürüm), ağ yoksa ya da yavaşsa önbellek.
 
-const CACHE = 'kelime-v67';
+const CACHE = 'kelime-v68';
 const ASSETS = [
   './', 'index.html', 'app.css', 'ds.css',
   'vendor/fonts/inter-latin-wght-normal.woff2', 'vendor/fonts/inter-latin-ext-wght-normal.woff2',
@@ -11,7 +11,7 @@ const ASSETS = [
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.png',
   'content/task1-collocations.json', 'content/reading-sample.json', 'content/writing-criteria.json',
   'content/fsp-cases.json', 'content/fsp-guide.json', 'content/fsp-bayern.json', 'content/fsp-skript.json', 'content/fsp-brief.json', 'content/fsp-teil3.json', 'content/fsp-training.json', 'content/fsp-xray.json',
-  'content/xray/weisheitszaehne-mesioangulaer.jpg', 'content/xray/vollbezahnt-unauffaellig.jpg', 'content/xray/karies-profunda-46.jpg', 'content/xray/parodontitis-generalisiert.jpg', 'content/xray/fraktur-11-21-offener-apex.jpg', 'content/xray/fraktur-11.jpg', 'content/xray/periimplantitis-36.jpg', 'content/xray/mronj-46-47.jpg', 'content/xray/dens-invaginatus-22.jpg',
+  'content/xray/weisheitszaehne-mesioangulaer.jpg', 'content/xray/vollbezahnt-unauffaellig.jpg', 'content/xray/karies-profunda-46.jpg', 'content/xray/parodontitis-generalisiert.jpg', 'content/xray/fraktur-11-21-offener-apex.jpg', 'content/xray/fraktur-11.jpg', 'content/xray/periimplantitis-36.jpg', 'content/xray/mronj-46-47.jpg', 'content/xray/dens-invaginatus-22.jpg', 'content/xray/apikale-parodontitis-36.jpg', 'content/xray/apikale-parodontitis-25.jpg', 'content/xray/parodontitis-zahnluecken.jpg',
   'content/german/a1.json', 'content/german/a2.json', 'content/german/b1.json', 'content/german/b2.json', 'content/german/c1.json', 'content/german/c2.json',
 ];
 
