@@ -1,6 +1,7 @@
 import { initKurs, kursHtml, mountKurs, getStudy } from './kurs.js';
 import { initTrain, trainHtml, mountTrain } from './fsp-train.js';
 import { initLearn, learnHtml, mountLearn, learnBack } from './fsp-learn.js';
+import { splitBefund, xrayFor, aiCase } from './fsp-xray.js';
 import { ic } from './icons.js';
 // Fachsprachprüfung (FSP) Zahnmedizin: hasta görüşmesi (Teil 1), Arztbrief (Teil 2), Arzt-Arzt-Gespräch (Teil 3),
 // değerlendirme, Fachbegriffe ve rehber. Yapay zekâ sunucudaki fsp-ai fonksiyonundan (Gemini) gelir.
@@ -9,7 +10,8 @@ import { ic } from './icons.js';
 let C = null; // app.js'ten gelen yardımcılar
 let content = null; // { cases, guide }
 const ui = { tab: 'panel', subs: { train: 'anamnese', ref: 'nachschlagen' }, fach: '', termQ: '', termKat: '', attemptId: null, pending: false, tick: null, rec: null, saveT: null,
-  bySec: 'fragen', byTopic: '', byQ: '', byTr: true, practice: null, byOpen: new Set() };
+  bySec: 'fragen', byTopic: '', byQ: '', byTr: true, practice: null, byOpen: new Set(),
+  befundOpen: new Set(), musterBusy: new Set(), musterErr: new Map() };
 
 const PARTS = {
   1: { label: 'Teil 1 · Patientengespräch', short: 'Gespräch', minutes: 20, icon: 'talk' },
@@ -90,6 +92,7 @@ export function initFsp(ctx) {
   // Soru cevapları yalnızca kullanıcı kapatınca kapansın: yeniden çizimde (eşitleme, dil değişimi…) açık olanlar korunur
   C.main.addEventListener('toggle', (e) => {
     const d = e.target;
+    if (d.matches?.('details[data-befund]')) { ui.befundOpen[d.open ? 'add' : 'delete'](d.dataset.befund); return; }
     if (!d.matches?.('details.by-q[data-qid]')) return;
     if (d.open) ui.byOpen.add(d.dataset.qid); else ui.byOpen.delete(d.dataset.qid);
   }, true);
@@ -101,10 +104,11 @@ export function initFsp(ctx) {
 async function load() {
   if (content) return content;
   const get = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error(); return r.json(); });
-  const [cases, guide, bayern, skript, brief, teil3] = await Promise.all([get('content/fsp-cases.json'), get('content/fsp-guide.json'),
+  const [cases, guide, bayern, skript, brief, teil3, xray] = await Promise.all([get('content/fsp-cases.json'), get('content/fsp-guide.json'),
     get('content/fsp-bayern.json').catch(() => null), get('content/fsp-skript.json').catch(() => null),
-    get('content/fsp-brief.json').catch(() => null), get('content/fsp-teil3.json').catch(() => null)]);
-  content = { cases: [...(bayern?.cases || []), ...(cases.cases || [])], guide, bayern, skript, brief, teil3 };
+    get('content/fsp-brief.json').catch(() => null), get('content/fsp-teil3.json').catch(() => null),
+    get('content/fsp-xray.json').catch(() => null)]);
+  content = { cases: [...(bayern?.cases || []), ...(cases.cases || [])], guide, bayern, skript, brief, teil3, xray };
   return content;
 }
 
@@ -411,7 +415,7 @@ function sideHtml(d) {
   blocks.push(`<section class="panel fsp-side-card"><h3>${d.part === 1 ? 'Hasta' : 'Vaka'}</h3>
     <dl><dt>Hasta</dt><dd>${esc(p.name)}${p.age ? `, ${p.age} yaş` : ''}</dd><dt>Meslek</dt><dd>${esc(p.job)}</dd><dt>Başvuru</dt><dd>${esc(c.complaint)}</dd></dl></section>`);
   if (d.part !== 1) {
-    blocks.push(`<section class="panel fsp-side-card"><h3>Röntgen / klinik bulgu</h3><p class="fsp-xray">${esc(c.xray)}</p></section>`);
+    blocks.push(`<section class="panel fsp-side-card"><h3>Röntgen / klinik bulgu</h3>${befundHtml(d, 'ask')}</section>`);
     if (prev) {
       blocks.push(`<details class="panel fsp-side-card"><summary><b>Teil 1 konuşman</b></summary><div class="fsp-transcript">${prev.messages.map((m) => `<p><b>${m.role === 'user' ? 'Du' : 'Patient'}:</b> ${esc(m.text)}</p>`).join('')}</div></details>`);
     } else {
@@ -429,6 +433,38 @@ function sideHtml(d) {
     if (ph) blocks.push(`<details class="panel fsp-side-card"><summary><b>Kalıp ifadeler</b></summary><ul class="say-list">${ph.items.map((i) => `<li><span>${esc(i)}</span></li>`).join('')}</ul></details>`);
   }
   return `<aside class="fsp-side">${blocks.join('')}</aside>`;
+}
+
+/**
+ * Röntgen ve klinik bulgu. Vakanın gerçek görüntüsü yoksa yazılı bulgu olduğu gibi gösterilir.
+ * Görüntü varsa yazılı röntgen bulgusu — 'hide': yalnız sonuçta görüleceği söylenir (tam sınav), 'ask': açılır kutuda, 'full': açık.
+ */
+function befundHtml(d, mode) {
+  const text = d.case?.xray;
+  const im = xrayFor(content?.xray, d.caseId);
+  if (!im) return `<p class="fsp-xray">${esc(text) || '—'}</p>`;
+  const { roentgen, klinisch } = splitBefund(text);
+  const finding = `<p class="fsp-xray" lang="de">${esc(roentgen)}</p>${im.hinweis ? `<p class="fx-xray-diff" lang="de"><b>Bild und Fall:</b> ${esc(im.hinweis)}</p>` : ''}`;
+  return `<figure class="fx-xray">
+      <button type="button" class="fx-xray-btn" data-f="xray-big" data-case="${esc(d.caseId)}" title="Büyüt" aria-label="${esc(im.art)} – büyüt"><img src="content/xray/${esc(im.file)}" alt="${esc(im.art)}"></button>
+      <figcaption>${xrayCredit(im)}</figcaption>
+    </figure>
+    ${mode === 'full' ? finding
+    : mode === 'ask' ? `<details class="fx-befund" data-befund="${esc(ui.attemptId)}" ${ui.befundOpen.has(ui.attemptId) ? 'open' : ''}><summary>Bulguyu göster</summary>${finding}</details>`
+      : '<p class="muted fx-xray-note">Görüntüyü kendin tarif et; yazılı röntgen bulgusu sınav sonucunda görünür.</p>'}
+    ${klinisch ? `<p class="fsp-xray fx-klin" lang="de">${esc(klinisch)}</p>` : ''}`;
+}
+
+const xrayCredit = (im) => `<b lang="de">${esc(im.art)}</b> · Kaynak: <a href="${esc(im.source)}" target="_blank" rel="noopener">${esc(im.credit)}</a> · <a href="${esc(im.licenseUrl)}" target="_blank" rel="noopener">${esc(im.license)}</a>`;
+
+function xrayModal(caseId) {
+  const im = xrayFor(content?.xray, caseId);
+  if (!im) return;
+  const form = C.openModal(`
+    <div class="fx-xray-scroll" tabindex="0"><img class="fx-xray-img" src="content/xray/${esc(im.file)}" alt="${esc(im.art)}"></div>
+    <p class="muted fx-xray-cap">${xrayCredit(im)} · <span lang="de">${esc(im.changes)}</span></p>
+    <div class="modal-actions"><button type="button" class="primary" data-close>Kapat</button></div>`, { wide: true });
+  form.classList.add('fx-xray-modal');
 }
 
 function chatHtml(d) {
@@ -494,10 +530,11 @@ function reportHtml(d, rk = '') {
       <div class="fr-cat"><div class="fr-cat-h"><b>${esc(k.name)}</b><span class="sc ${scoreClass(k.punkte)}">${k.punkte}</span></div>
         <div class="fr-bar"><i class="${scoreClass(k.punkte)}" style="width:${k.punkte}%"></i></div>
         <p class="muted">${esc(k.kommentar)}</p></div>`).join('')}</section>` : ''}
-    ${r.fehlend.length ? `<section class="panel"><h3>${d.part === 1 ? 'Sorulmayan / eksik kalanlar' : 'Eksik içerik'}</h3><ul class="fr-miss">${r.fehlend.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+    ${r.fehlend.length || r.fehlend_so?.length ? `<section class="panel"><h3>${d.part === 1 ? 'Sorulmayan / eksik kalanlar' : 'Eksik içerik'}</h3>${missHtml(r)}</section>` : ''}
     ${r.korrekturen.length ? `<section class="panel"><h3>Düzeltmeler <span class="muted">(${r.korrekturen.length})</span></h3>${r.korrekturen.map((k) => `
       <div class="fr-fix"><div><del>${esc(k.original)}</del></div><div><ins>${esc(k.korrigiert)}</ins>${k.typ ? ` <span class="badge">${esc(k.typ)}</span>` : ''}</div>
-        ${k.erklaerung ? `<p class="muted">${esc(k.erklaerung)}</p>` : ''}</div>`).join('')}</section>` : ''}
+        ${k.erklaerung ? `<p class="muted">${esc(k.erklaerung)}</p>` : ''}
+        ${k.beispiel ? `<p class="fr-bsp"><b>Örnek:</b> <span lang="de">${esc(k.beispiel)}</span> ${sayBtn(k.beispiel)}</p>` : ''}</div>`).join('')}</section>` : ''}
     ${r.abschnitte?.length ? `<section class="panel"><h3>Düzeltilmiş Arztbrief</h3>${r.abschnitte.map((s) => `<h4>${esc(s.name)}</h4><p class="fsp-pre">${esc(s.verbessert)}</p>`).join('')}</section>` : ''}
     ${r.besser.length ? `<section class="panel"><h3>Daha iyi ifade</h3>${r.besser.map((b) => `
       <div class="fr-fix">${b.statt ? `<div class="muted">„${esc(b.statt)}“</div>` : ''}<div><b>${esc(b.besser)}</b> <button class="icon-btn ft-say" data-f="say" data-text="${esc(b.besser)}" aria-label="Seslendir">${C.ICON.speaker}</button></div>
@@ -506,8 +543,82 @@ function reportHtml(d, rk = '') {
     ${uebungHtml(r.uebung)}
     ${r.vokabeln.length ? `<section class="panel"><div class="sec-head"><h3>Faydalı kelimeler</h3><button data-f="vocab-all"${rkAttr}>${ic('plus')}Hepsini “${DECK_NAME}” destesine ekle</button></div>
       <div class="fsp-terms">${r.vokabeln.map((v, i) => `<div class="ft-row"><div class="ft-fach"><b>${esc(v.de)}</b><button class="icon-btn ft-say" data-f="say" data-text="${esc(v.de)}" aria-label="Seslendir">${C.ICON.speaker}</button></div><div class="ft-tr muted">${esc(v.tr)}</div><button class="icon-btn" data-f="vocab-add" data-i="${i}"${rkAttr} title="Desteye ekle" aria-label="Desteye ekle">${ic('plus')}</button></div>`).join('')}</div></section>` : ''}
+    ${d.part !== 1 && !rk && xrayFor(content?.xray, d.caseId) ? `<section class="panel"><h3>Röntgen / klinik bulgu</h3>${befundHtml(d, 'full')}</section>` : ''}
     ${ref}
+    ${musterHtml(d)}
   </div>`;
+}
+
+const sayBtn = (t) => `<button type="button" class="icon-btn ft-say" data-f="say" data-text="${esc(t)}" title="Seslendir" aria-label="Seslendir">${C.ICON.speaker}</button>`;
+
+/** Eksik noktalar; varsa her birinin altında nasıl söylenebileceği. Eski raporlarda fehlend_so yok → düz liste. */
+function missHtml(r) {
+  const so = Array.isArray(r.fehlend_so) ? r.fehlend_so : [];
+  if (!so.length) return `<ul class="fr-miss">${r.fehlend.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const key = (x) => String(x || '').trim().toLowerCase();
+  const row = (x, say) => `<li><b>${esc(x)}</b>${say ? `<p lang="de">„${esc(say)}“ ${sayBtn(say)}</p>` : ''}</li>`;
+  // Model noktayı birebir tekrarlamayabilir: eşleşmeyen cümle atılmaz, kendi başlığıyla sona eklenir
+  const left = [...so];
+  const rows = r.fehlend.map((x) => {
+    const i = left.findIndex((y) => key(y.punkt) === key(x));
+    return row(x, i >= 0 ? left.splice(i, 1)[0].formulierung : '');
+  });
+  return `<ul class="fr-miss-so">${rows.join('')}${left.map((y) => row(y.punkt || 'Ek öneri', y.formulierung)).join('')}</ul>`;
+}
+
+/* ------------------------------------------------------------------ baştan sona örnek */
+
+const ROLLE = { arzt: 'Zahnärztin', patient: 'Patient', kandidat: 'Du', oberarzt: 'Oberarzt' };
+const MUSTER_SUB = { 1: 'Hasta görüşmesi, karşılamadan vedaya', 2: 'Arztbrief’in tamamı', 3: 'Vaka sunumu ve Oberarzt soruları' };
+
+/** Bölümün örnek çözümü: hazırsa metni, hazırlanıyorsa beklemeyi, yoksa düğmeyi gösterir. */
+function musterHtml(d) {
+  const n = d.part;
+  const k = `${ui.attemptId}:${n}`;
+  const m = d.report?.muster;
+  const err = ui.musterErr.get(k);
+  const body = m
+    ? `${m.hinweis ? `<p class="fx-muster-tip">${esc(m.hinweis)}</p>` : ''}
+      ${(m.abschnitte || []).map((s) => `<h4 lang="de">${esc(s.name)} ${sayBtn(s.text)}</h4><p class="fsp-pre" lang="de">${esc(s.text)}</p>`).join('')}
+      ${(m.dialog || []).length ? `<div class="fx-dialog">${m.dialog.map((x) => `<div class="fx-dl ${x.rolle === 'arzt' || x.rolle === 'kandidat' ? 'me' : ''}"><b lang="de">${ROLLE[x.rolle] || esc(x.rolle)}</b><p lang="de">${esc(x.text)}</p>${sayBtn(x.text)}</div>`).join('')}</div>` : ''}`
+    : ui.musterBusy.has(k)
+      ? '<p class="muted fx-muster-wait"><span class="fx-spin" aria-hidden="true"></span>Örnek hazırlanıyor… 30–90 saniye sürebilir.</p>'
+      : `${err ? `<p class="fx-muster-err">${esc(err)}</p>` : '<p class="muted">Bu vakada bu bölümün baştan sona nasıl yapılması gerektiğini gösteren örnek.</p>'}
+        <button type="button" data-f="muster" data-n="${n}">${ic('sparkles')}${err ? 'Tekrar dene' : 'Örneği hazırla'}</button>`;
+  return `<section class="panel fx-muster" id="fsp-muster-${n}" aria-live="polite"><h3>Baştan sona örnek <span class="muted">· ${MUSTER_SUB[n]}</span></h3>${body}</section>`;
+}
+
+/** Yalnız örnek bölümünü yeniler: açık ayrıntılar ve kaydırma yeri korunur. */
+function patchMuster(id, n) {
+  if (C.state.view !== 'fsp-run' || ui.attemptId !== id) return;
+  const el = document.getElementById(`fsp-muster-${n}`);
+  const a = C.store.getFsp(id);
+  if (el && a) el.outerHTML = musterHtml(isExam(a) ? examView(a.data, n) : a.data);
+}
+
+/** Örnek çözümü ister ve rapora kaydeder. Puandan ayrı istek: gecikirse ya da hata verirse rapor etkilenmez. */
+async function ensureMuster(id, n) {
+  const k = `${id}:${n}`;
+  const a = C.store.getFsp(id);
+  const repIn = (x) => (isExam(x) ? x.data.reports?.[n] : x?.data.report);
+  if (!a || !repIn(a) || repIn(a).muster || ui.musterBusy.has(k)) return;
+  ui.musterBusy.add(k);
+  ui.musterErr.delete(k);
+  patchMuster(id, n);
+  try {
+    const res = await C.sync.fspAi({ action: 'muster', part: n, case: aiCase(content?.xray, a.data.caseId, a.data.case), konjunktiv: !!a.data.konjunktiv }, 130_000);
+    if (!res?.muster) throw new Error('Örnek hazırlanamadı. Tekrar dene.');
+    const cur = C.store.getFsp(id); // bu arada değişmiş olabilir: güncel kayda ekle
+    if (!cur || !repIn(cur)) return;
+    const report = { ...repIn(cur), muster: res.muster };
+    C.store.updateFsp(id, isExam(cur) ? { ...cur.data, reports: { ...cur.data.reports, [n]: report } } : { ...cur.data, report });
+  } catch (e) {
+    const msg = e.message || String(e);
+    ui.musterErr.set(k, /Bilinmeyen işlem/.test(msg) ? 'Sunucudaki fsp-ai fonksiyonu henüz güncellenmemiş; örnek için yeni sürümü yayınlanmalı.' : msg);
+  } finally {
+    ui.musterBusy.delete(k);
+    patchMuster(id, n);
+  }
 }
 
 /** Rapordaki hata türüne göre alıştırmalar; çözüm açılır kutuda gizli. Eski raporlarda alan yok → boş. */
@@ -570,7 +681,7 @@ async function send(text) {
   renderRun();
   try {
     const res = await C.sync.fspAi({
-      action: part === 1 ? 'patient' : 'oberarzt', case: d.case, level: exam ? 'pruefung' : levelOf(d.level),
+      action: part === 1 ? 'patient' : 'oberarzt', case: part === 1 ? d.case : aiCase(content?.xray, d.caseId, d.case), level: exam ? 'pruefung' : levelOf(d.level),
       history: d[key].map(({ role, text: t }) => ({ role, text: t })),
     }, 60_000);
     const cur = current();
@@ -653,7 +764,7 @@ async function finish() {
   C.$$('[data-f=finish]').forEach((b) => { b.disabled = true; b.textContent = 'Değerlendiriliyor…'; });
   try {
     const res = await C.sync.fspAi({
-      action: 'evaluate', part: d.part, case: d.case, konjunktiv: !!d.konjunktiv,
+      action: 'evaluate', part: d.part, case: aiCase(content?.xray, d.caseId, d.case), konjunktiv: !!d.konjunktiv,
       ...(d.part === 2 ? { brief: d.brief } : { history: d.messages.map(({ role, text }) => ({ role, text })) }),
     }, 170_000);
     const cur = current();
@@ -668,6 +779,7 @@ async function finish() {
     ui.pending = false;
     if (C.state.view === 'fsp-run' && ui.attemptId === a.id) { renderRun(); C.main.scrollTop = 0; window.scrollTo(0, 0); }
   }
+  if (C.store.getFsp(a.id)?.data.report) ensureMuster(a.id, d.part);
 }
 
 /* ------------------------------------------------------------------ kayıt (not, brief) */
@@ -741,6 +853,8 @@ function onClick(e) {
       case 'exam-next': await examAdvance(false); break;
       case 'exam-retry': runExamEval(); break;
       case 'exam-again': await load(); examModal(current()?.data.caseId); break;
+      case 'xray-big': xrayModal(el.dataset.case); break;
+      case 'muster': ensureMuster(ui.attemptId, Number(el.dataset.n)); break;
       case 'say': C.speak(el.dataset.text, 'de'); break;
       case 'send': sendFromInput(); break;
       case 'retry': send(''); break;
@@ -1139,7 +1253,7 @@ async function evalExamPart(d, n) {
     return emptyReport(n, 'Bu bölümde değerlendirilecek kadar konuşma yok; 0 puan sayıldı.');
   }
   const res = await C.sync.fspAi({
-    action: 'evaluate', part: n, case: d.case, konjunktiv: !!d.konjunktiv, level: 'pruefung',
+    action: 'evaluate', part: n, case: aiCase(content?.xray, d.caseId, d.case), konjunktiv: !!d.konjunktiv, level: 'pruefung',
     ...(n === 2 ? { brief: d.brief } : { history: v.messages.map(({ role, text }) => ({ role, text })) }),
   }, 170_000);
   return res.report;
@@ -1178,6 +1292,9 @@ async function runExamEval() {
     ui.examNow = 0;
     if (view()) { renderRun(); window.scrollTo(0, 0); }
   }
+  // Örnekler sonuçtan sonra sırayla hazırlanır; boş teslim edilen bölümde yalnız düğme kalır
+  if (!C.store.getFsp(id)?.data.report) return;
+  for (const n of [1, 2, 3]) if (!C.store.getFsp(id)?.data.reports?.[n]?.empty) await ensureMuster(id, n);
 }
 
 /* ---- sonuç hesabı */
@@ -1298,7 +1415,7 @@ function prepHtml(d) {
         <dt>Name</dt><dd>${esc(p.name) || '—'}</dd>
         <dt>Alter</dt><dd>${p.age ? `${p.age} Jahre` : '—'}</dd>
         <dt>Vorstellungsgrund</dt><dd>${esc(c.complaint) || '—'}</dd>
-        <dt>Röntgen / Befund</dt><dd class="fsp-xray">${esc(c.xray) || '—'}</dd>
+        <dt>Röntgen / Befund</dt><dd>${befundHtml(d, 'hide')}</dd>
       </dl>
       <div class="fx-prep-tips">
         <b>Hazırlıkta yapılacaklar</b>
@@ -1321,7 +1438,7 @@ function examSideHtml(v) {
   const p = c.patient || {};
   const blocks = [`<section class="panel fsp-side-card"><h3>Anamnesebogen</h3>
     <dl><dt>Patient</dt><dd>${esc(p.name)}${p.age ? `, ${p.age} J.` : ''}</dd><dt>Anlass</dt><dd>${esc(c.complaint)}</dd></dl></section>`];
-  if (v.part >= 2 && c.xray) blocks.push(`<section class="panel fsp-side-card"><h3>Röntgen / klinik bulgu</h3><p class="fsp-xray">${esc(c.xray)}</p></section>`);
+  if (v.part >= 2 && c.xray) blocks.push(`<section class="panel fsp-side-card"><h3>Röntgen / klinik bulgu</h3>${befundHtml(v, 'hide')}</section>`);
   if (v.part === 3 && BRIEF.some(([k]) => v.brief?.[k])) {
     blocks.push(`<details class="panel fsp-side-card"><summary><b>Arztbrief’in</b></summary>${BRIEF.map(([k, label]) => (v.brief?.[k] ? `<h4>${label}</h4><p class="fsp-pre">${esc(v.brief[k])}</p>` : '')).join('')}</details>`);
   }
@@ -1368,6 +1485,7 @@ function examResultHtml(d) {
         <p class="muted">${esc(k.kommentar)}</p></div>`).join('')}</section>` : ''}
     ${s.top.length ? `<section class="panel"><h3>En önemli 5 eksik</h3><ol class="fx-top">${s.top.map((x) => `<li><span>${esc(x.text)}</span> <span class="badge">Teil ${x.part}</span></li>`).join('')}</ol></section>` : ''}
     ${s.tipps.length ? `<section class="panel"><h3>Gelişim önerileri</h3><ul class="fx-tips">${s.tipps.map((t) => `<li><b>${esc(t.name)}</b> <span class="sc ${scoreClass(t.punkte)}">${t.punkte}</span><p>${esc(t.tip)}</p></li>`).join('')}</ul></section>` : ''}
+    ${xrayFor(content?.xray, d.caseId) ? `<section class="panel"><h3>Röntgen / klinik bulgu</h3>${befundHtml(d, 'full')}</section>` : ''}
     <h3 class="fsp-h">Bölüm raporları</h3>
     ${[1, 2, 3].map((n) => {
       const v = examView(d, n);

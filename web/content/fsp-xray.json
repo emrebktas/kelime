@@ -1,0 +1,150 @@
+{
+ "images": {
+  "weisheitszaehne": {
+   "file": "weisheitszaehne-mesioangulaer.jpg",
+   "art": "OPG",
+   "zeigt": "Zähne 38 und 48 mesioangulär verlagert und teilretiniert; 18 und 28 noch nicht durchgebrochen; übrige Zahnreihen ohne auffälligen Befund.",
+   "credit": "Challiyan, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Orthopantomogram_showing_mesio_angular_impaction_of_third_molars.jpg",
+   "changes": "Verkleinert, Rand beschnitten, Namenszug geschwärzt"
+  },
+  "vollbezahnt": {
+   "file": "vollbezahnt-unauffaellig.jpg",
+   "art": "OPG",
+   "zeigt": "Vollbezahntes Gebiss ohne kariöse Läsionen oder apikale Befunde, Knochenniveau regelrecht, Kondylen beidseits unauffällig; Drahtretainer in der Ober- und Unterkieferfront.",
+   "credit": "Roquex, Wikimedia Commons",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Idealpano.png",
+   "changes": "Verkleinert, als JPEG gespeichert"
+  },
+  "karies46": {
+   "file": "karies-profunda-46.jpg",
+   "art": "Zahnfilm Regio 46",
+   "zeigt": "Tiefe okklusale Karies an 46 bis in Pulpanähe; periapikal kein pathologischer Befund, Parodontalspalt unauffällig.",
+   "credit": "Pattnaik et al., Cureus 2026",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627916/",
+   "changes": "Bildausschnitt (eine Teilabbildung), als JPEG gespeichert"
+  },
+  "parodontitis": {
+   "file": "parodontitis-generalisiert.jpg",
+   "art": "OPG",
+   "zeigt": "Generalisierter horizontaler Knochenabbau, an einzelnen Zähnen bis über das mittlere Wurzeldrittel hinaus; Kronen an den Unterkieferfrontzähnen, Zahnlücke im linken Oberkieferseitenzahnbereich, 18 retiniert.",
+   "credit": "Hu et al., Front Cell Infect Microbiol 2026",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13696291/",
+   "changes": "Bildausschnitt (eine Teilabbildung), als JPEG gespeichert"
+  },
+  "trauma": {
+   "file": "fraktur-11-21-offener-apex.jpg",
+   "art": "Zahnfilm 11/21",
+   "zeigt": "Kronenfrakturen an 11 und 21, weite Wurzelkanäle und offenes Foramen apicale; keine erkennbare Wurzelfraktur.",
+   "credit": "Shrestha et al., Case Rep Dent 2026",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270417/",
+   "changes": "Als JPEG gespeichert"
+  },
+  "fraktur11": {
+   "file": "fraktur-11.jpg",
+   "art": "Zahnfilm 11/21",
+   "zeigt": "Kronenfraktur an 11, keine Wurzelfraktur, Parodontalspalt durchgehend und nicht erweitert.",
+   "credit": "Zhang, Case Rep Dent 2025",
+   "license": "CC BY",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507484/",
+   "changes": "Bildausschnitt (eine Teilabbildung), als JPEG gespeichert"
+  },
+  "periimplantitis": {
+   "file": "periimplantitis-36.jpg",
+   "art": "Zahnfilm Regio 36",
+   "zeigt": "Implantat Regio 36 mit zirkulärem, schüsselförmigem periimplantärem Knochenabbau; Zementrest distal.",
+   "credit": "Chen et al., Periodontol 2000 2026",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881251/",
+   "changes": "Bildausschnitt (eine Teilabbildung), als JPEG gespeichert"
+  },
+  "mronj": {
+   "file": "mronj-46-47.jpg",
+   "art": "OPG (Ausschnitt rechts)",
+   "zeigt": "Leere Extraktionsalveolen Regio 46 und 47 mit scharfen, unregelmäßigen Knochenrändern; Brücke im rechten Oberkiefer.",
+   "credit": "Rothweiler et al., Oral Maxillofac Surg 2026",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13838728/",
+   "changes": "Bildausschnitt (eine Teilabbildung), als JPEG gespeichert"
+  },
+  "dens22": {
+   "file": "dens-invaginatus-22.jpg",
+   "art": "Zahnfilm 21–23",
+   "zeigt": "Zahn 22 mit Dens invaginatus (Schmelzeinstülpung in der Krone) und zusätzlichem Höcker (Talon cusp).",
+   "credit": "Ghosh et al., Case Rep Dent 2022",
+   "license": "CC BY",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8888113/",
+   "changes": "Als JPEG gespeichert"
+  }
+ },
+ "cases": {
+  "perikoronitis-38": {
+   "img": "weisheitszaehne"
+  },
+  "pulpitis-46": {
+   "img": "karies46",
+   "hinweis": "Auf dem Bild ist keine Füllung zu sehen; im Fall liegt die Karies unter einer Kompositfüllung."
+  },
+  "parodontitis-diabetes": {
+   "img": "parodontitis",
+   "hinweis": "Der vertikale Einbruch und die Furkationsbeteiligung an 46 sind auf dem Bild nicht sicher zu erkennen; Zahnlücke, Kronen und retinierter 18 gehören nur zum Bild."
+  },
+  "cmd-bruxismus": {
+   "img": "vollbezahnt",
+   "hinweis": "Auf dem Bild sind Drahtretainer in der Front zu sehen; im Fall werden sie nicht erwähnt."
+  },
+  "trauma-11": {
+   "img": "trauma",
+   "hinweis": "Auf dem Bild ist auch 21 deutlich frakturiert; im Fall hat 21 nur eine Schmelzinfraktion."
+  },
+  "by-trauma-11": {
+   "img": "fraktur11",
+   "hinweis": "Auf dem Bild ist das Wurzelwachstum fast, im Fall ganz abgeschlossen."
+  },
+  "kb-perikoronitis": {
+   "img": "weisheitszaehne",
+   "hinweis": "Ein horizontaler Knochenabbau ist auf dem Bild nicht zu sehen."
+  },
+  "kb-caries-profunda": {
+   "img": "karies46"
+  },
+  "kb-parodontitis-chronisch": {
+   "img": "parodontitis",
+   "hinweis": "Vertikale Defekte an 36 und 46 sind auf dem Bild nicht sicher zu erkennen; Zahnlücke, Kronen und retinierter 18 gehören nur zum Bild."
+  },
+  "kb-periimplantitis": {
+   "img": "periimplantitis",
+   "hinweis": "Der Zementrest gehört nur zum Bild; die Vergleichsaufnahme fehlt."
+  },
+  "kb-mronj": {
+   "img": "mronj",
+   "hinweis": "Auf dem Bild ist auch die Alveole 47 leer."
+  },
+  "kb-diskusverlagerung": {
+   "img": "vollbezahnt",
+   "hinweis": "Auf dem Bild sind Drahtretainer in der Front zu sehen; im Fall werden sie nicht erwähnt."
+  },
+  "kb-bruxismus": {
+   "img": "vollbezahnt",
+   "hinweis": "Auf dem Bild sind Drahtretainer in der Front zu sehen; im Fall werden sie nicht erwähnt."
+  },
+  "kb-zahnformanomalien": {
+   "img": "dens22",
+   "hinweis": "Eine periapikale Aufhellung ist auf dem Bild nicht sicher zu erkennen; der zusätzliche Höcker gehört nur zum Bild."
+  }
+ }
+}

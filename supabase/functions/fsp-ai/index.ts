@@ -9,6 +9,7 @@
 //   oberarzt  { case, history, level }          → { reply, done }     Teil 3: simüle Oberarzt
 //             level: 'anfaenger' | 'mittel' (varsayılan) | 'fortgeschritten' | 'pruefung'
 //   evaluate  { part, case, history | brief, konjunktiv } → { report } değerlendirme
+//   muster    { part, case, konjunktiv }        → { muster }          baştan sona örnek çözüm
 //   case      { fachgebiet, hint }              → { case }            yeni (uydurma) vaka
 //   answer    { question, model, answer, kind } → { check }           soru bankası: tek cevabın kontrolü
 //   translate { text }                          → { tr }              kurs okuyucusu: paragraf çevirisi
@@ -22,7 +23,7 @@ const FALLBACK_MODEL = Deno.env.get('GEMINI_FALLBACK_MODEL') ?? 'gemini-3.5-flas
 const GEMINI_BASE = Deno.env.get('GEMINI_BASE_URL') ?? 'https://generativelanguage.googleapis.com';
 const GEMINI_URL = (model: string) => `${GEMINI_BASE}/v1beta/models/${model}:generateContent`;
 const DAILY_LIMIT = Number(Deno.env.get('FSP_DAILY_LIMIT') ?? 600); // kişi başı, son 24 saatte birim
-const COST = { turn: 1, evaluate: 8, case: 6, answer: 2, translate: 1 };
+const COST = { turn: 1, evaluate: 8, muster: 4, case: 6, answer: 2, translate: 1 };
 const MAX_TURNS = 80;
 const MAX_MSG = 3000;
 
@@ -69,6 +70,7 @@ function readCase(raw: unknown): Case | null {
     facts: str(c.facts, 4000),
     worry: str(c.worry, 400),
     xray: str(c.xray, 1500),
+    bild: str(c.bild, 1200), // adaya gösterilen gerçek röntgende ne göründüğü (görüntüsüz vakada boş)
     expected: {
       diagnosis: str(e.diagnosis, 400),
       differential: list(e.differential, 8),
@@ -101,7 +103,9 @@ Anlass: ${c.complaint}
 Fakten (vollständig):
 ${c.facts}
 Sorge des Patienten: ${c.worry}
-Röntgenbefund/Befund: ${c.xray}
+Röntgenbefund/Befund: ${c.xray}${c.bild ? `
+Dem Kandidaten wurde dazu ein echtes Röntgenbild gezeigt (der schriftliche Röntgenbefund war verdeckt). Darauf ist zu sehen: ${c.bild}
+Beschreibt der Kandidat zutreffend dieses Bild, ist das richtig, auch wenn Einzelheiten vom Fallbefund abweichen oder dort fehlen.` : ''}
 Erwartete Verdachtsdiagnose: ${e.diagnosis}
 Differentialdiagnosen: ${(e.differential as string[]).join('; ')}
 Weitere Diagnostik: ${(e.diagnostics as string[]).join('; ')}
@@ -199,9 +203,10 @@ const REPORT_SHAPE = `{
  "ergebnis": "bestanden" | "knapp" | "nicht bestanden",
  "fazit": "2-4 Sätze auf Türkisch",
  "kategorien": [{"name": "...", "punkte": 0-100, "kommentar": "Türkisch, 1-2 Sätze"}],
- "fehlend": ["fehlende Pflichtpunkte, auf Deutsch"],
- "korrekturen": [{"original": "wörtlich aus dem Text", "korrigiert": "korrekte deutsche Fassung", "typ": "Grammatik|Wortwahl|Fachsprache|Register|Konjunktiv|Rechtschreibung", "erklaerung": "kurz auf Türkisch"}],
- "besser": [{"statt": "...", "besser": "...", "warum": "kurz auf Türkisch"}],
+ "fehlend": ["fehlende Pflichtpunkte, kurz, auf Deutsch"],
+ "fehlend_so": [{"punkt": "derselbe Punkt wie in fehlend", "formulierung": "1-2 vollständige deutsche Sätze, wie man es in dieser Situation richtig gefragt, gesagt oder geschrieben hätte"}],
+ "korrekturen": [{"original": "wörtlich aus dem Text", "korrigiert": "korrekte deutsche Fassung", "typ": "Grammatik|Wortwahl|Fachsprache|Register|Konjunktiv|Rechtschreibung", "erklaerung": "ausführlich auf Türkisch, 2-4 Sätze", "beispiel": "ein weiterer richtiger deutscher Satz mit derselben Regel"}],
+ "besser": [{"statt": "...", "besser": "...", "warum": "1-3 Sätze auf Türkisch"}],
  "staerken": ["Türkisch"],
  "vokabeln": [{"de": "nützlicher Fachbegriff oder Redemittel mit Artikel", "tr": "Türkisch"}],
  "uebung": [{"fokus": "Fehlertyp, z. B. Konjunktiv I|Artikel|Wortstellung|Präpositionen|Fachsprache|Register", "aufgabe": "kurze Übungsaufgabe auf Deutsch (Lücke, Umformung oder Satzbildung)", "loesung": "Lösung auf Deutsch", "erklaerung_tr": "kurze Erklärung auf Türkisch"}]
@@ -216,7 +221,8 @@ ${caseSheet(c)}
 
 Antworte NUR mit gültigem JSON in genau dieser Form (keine Erklärung, kein Codeblock):
 ${REPORT_SHAPE}
-- "korrekturen": bis zu 20 echte Fehler, wörtlich zitiert; keine erfundenen Fehler. Bei fehlerfreiem Text weniger Einträge.
+- "korrekturen": bis zu 15 echte Fehler, die wichtigsten zuerst, wörtlich zitiert; keine erfundenen Fehler. Bei fehlerfreiem Text weniger Einträge. "erklaerung" sagt genau, was falsch ist, warum es falsch ist und welche Regel gilt (z. B. Kasus nach der Präposition, Verbstellung im Nebensatz), sodass die Kandidatin es beim nächsten Mal selbst richtig machen kann. Nicht nur "yanlış artikel" schreiben. "beispiel" ist ein neuer Satz aus dem Praxisalltag, keine Wiederholung der Korrektur.
+- "fehlend_so": zu jedem Punkt aus "fehlend" (höchstens 12, die wichtigsten zuerst; "punkt" wörtlich wie in "fehlend") die fertige Formulierung.
 - "besser": 3–6 Vorschläge für natürlichere oder präzisere Formulierungen.
 - "vokabeln": 5–10 Begriffe/Redemittel, die in diesem Fall nützlich gewesen wären.
 - "ergebnis": ab 70 bestanden, 60–69 knapp, darunter nicht bestanden.
@@ -247,6 +253,40 @@ Zusätzlich das Feld "abschnitte": [{"name": "Aktuelle Anamnese|Allgemeinanamnes
 Teil 3: Arzt-Arzt-Gespräch. Der Kandidat stellt den Fall einer Oberärztin/einem Oberarzt vor und beantwortet Rückfragen. Bewerte nur die Äußerungen des Kandidaten.
 "kategorien" genau diese 9, in dieser Reihenfolge: Grammatik · Wortschatz · Medizinische Fachsprache · Flüssigkeit · Verständlichkeit · Gesprächsführung (Rückfragen präzise beantworten, nachfragen) · Struktur (strukturierte, vollständige Fallvorstellung) · Medizinische Plausibilität (Diagnose, Differentialdiagnosen, Diagnostik, Therapie) · Professionelle Kommunikation (kollegialer Ton, Register).
 "fehlend": Inhalte, die in der Vorstellung oder den Antworten fehlten oder falsch waren.`;
+}
+
+/** Baştan sona örnek çözüm: adayın cevabından bağımsız, bu vakada yüksek puan alacak ideal performans. */
+function musterPrompt(part: number, c: Case, konjunktiv: boolean) {
+  const shape = part === 2
+    ? '{"hinweis": "...", "abschnitte": [{"name": "Aktuelle Anamnese", "text": "..."}, {"name": "Allgemeinanamnese", "text": "..."}, {"name": "Röntgenbefund", "text": "..."}, {"name": "Therapieplan", "text": "..."}]}'
+    : `{"hinweis": "...", "dialog": [{"rolle": "${part === 1 ? 'arzt|patient' : 'kandidat|oberarzt'}", "text": "..."}]}`;
+  const task = part === 1
+    ? `Teil 1: Schreibe das vollständige Anamnese- und Aufklärungsgespräch von der Begrüßung bis zur Verabschiedung.
+- 30–44 Redebeiträge, abwechselnd Zahnärztin/Zahnarzt ("arzt") und Patient ("patient"). Immer nur ein bis zwei Fragen auf einmal.
+- Ablauf: Begrüßung und Vorstellung, offene Einstiegsfrage, aktuelle Beschwerden, Vorerkrankungen, Medikamente mit Dosis, Allergien, Noxen, Sozial- und Familienanamnese, Zusammenfassung, Erklärung von Verdacht, Diagnostik, Behandlung, Risiken und Alternativen, Umgang mit der Sorge des Patienten, Rückfragen, Verabschiedung.
+- Alle Pflichtpunkte der Anamnese kommen vor. Die Ärztin spricht einfache Alltagssprache und erklärt jeden Fachbegriff, empathisch, Sie-Form.
+- Der Patient antwortet in gesprochener Alltagssprache und nur mit den Fakten des Falls.`
+    : part === 2
+      ? `Teil 2: Schreibe den vollständigen Arztbrief mit genau diesen vier Abschnitten: Aktuelle Anamnese, Allgemeinanamnese, Röntgenbefund, Therapieplan.
+- Vollständige Sätze, Fachsprache, Passiv/Nominalstil. Im Therapieplan: Verdachtsdiagnose, Differentialdiagnosen, weitere Diagnostik, Therapieschritte, Aufklärung.
+- ${konjunktiv ? 'Anamneseabschnitte in indirekter Rede (Konjunktiv I, ersatzweise Konjunktiv II).' : 'Anamneseabschnitte im Indikativ.'}
+- Länge wie in der Prüfung in 20 Minuten machbar (insgesamt ca. 250–380 Wörter).`
+      : `Teil 3: Schreibe das vollständige Arzt-Arzt-Gespräch.
+- Der erste Beitrag ist vom Kandidaten ("kandidat"): die komplette strukturierte Fallvorstellung (Patient, Anlass, Anamnese, Befund und Röntgenbild, Verdachtsdiagnose, Differentialdiagnosen, Diagnostik, Therapie).
+- Danach 7–9 Rückfragen der Oberärztin/des Oberarztes ("oberarzt"), jeweils mit vollständiger, begründeter Antwort des Kandidaten (2–5 Sätze, kollegiale Fachsprache). Mindestens einmal wird ein Fachbegriff patientengerecht erklärt. Höflicher Abschluss.
+
+Geplante Rückfragen:
+${(c.questions as string[]).join('\n')}`;
+  return `Du bist erfahrene/r Prüfer/in der Fachsprachprüfung Zahnmedizin und schreibst für eine ausländische Zahnärztin eine Musterlösung (Niveau C1, realistisch sprechbar bzw. schreibbar), an der sie von Anfang bis Ende sieht, wie es richtig geht.
+
+${caseSheet(c)}
+
+${task}
+- Verwende nur die Fakten des Falls; erfinde keine Erkrankungen, Medikamente oder Befunde. Fachlich korrekt. Kein Markdown.
+- "hinweis": 2–3 Sätze auf Türkisch, worauf sie bei Aufbau und Sprache achten soll.
+
+Antworte NUR mit gültigem JSON in genau dieser Form:
+${shape}`;
 }
 
 const CASE_SHAPE = `{
@@ -382,10 +422,12 @@ function cleanReport(r: Record<string, unknown>, part: number) {
     fazit: str(r.fazit, 1500),
     kategorien: objs(r.kategorien, 12).map((k) => ({ name: str(k.name, 80), punkte: num(k.punkte), kommentar: str(k.kommentar, 600) })).filter((k) => k.name),
     fehlend: list(r.fehlend, 30, 300),
+    // Eksik noktaların hazır cümleleri (eski raporlarda yok; istemci yokluğunu tolere eder)
+    fehlend_so: objs(r.fehlend_so, 15).map((k) => ({ punkt: str(k.punkt, 300), formulierung: str(k.formulierung, 600) })).filter((k) => k.formulierung),
     korrekturen: objs(r.korrekturen, 25).map((k) => ({
-      original: str(k.original, 500), korrigiert: str(k.korrigiert, 500), typ: str(k.typ, 40), erklaerung: str(k.erklaerung, 500),
+      original: str(k.original, 500), korrigiert: str(k.korrigiert, 500), typ: str(k.typ, 40), erklaerung: str(k.erklaerung, 1200), beispiel: str(k.beispiel, 400),
     })).filter((k) => k.original && k.korrigiert),
-    besser: objs(r.besser, 10).map((k) => ({ statt: str(k.statt, 400), besser: str(k.besser, 400), warum: str(k.warum, 400) })).filter((k) => k.besser),
+    besser: objs(r.besser, 10).map((k) => ({ statt: str(k.statt, 400), besser: str(k.besser, 400), warum: str(k.warum, 700) })).filter((k) => k.besser),
     staerken: list(r.staerken, 8, 400),
     vokabeln: objs(r.vokabeln, 14).map((k) => ({ de: str(k.de, 120), tr: str(k.tr, 160) })).filter((k) => k.de),
     abschnitte: objs(r.abschnitte, 4).map((k) => ({ name: str(k.name, 60), verbessert: str(k.verbessert, 4000) })).filter((k) => k.verbessert),
@@ -394,6 +436,17 @@ function cleanReport(r: Record<string, unknown>, part: number) {
       fokus: str(k.fokus, 80), aufgabe: str(k.aufgabe, 600), loesung: str(k.loesung, 600), erklaerung_tr: str(k.erklaerung_tr, 500),
     })).filter((k) => k.aufgabe && k.loesung),
   };
+}
+
+function cleanMuster(r: Record<string, unknown> | null, part: number) {
+  if (!r) return null;
+  const roles = part === 1 ? ['arzt', 'patient'] : ['kandidat', 'oberarzt'];
+  const dialog = part === 2 ? [] : objs(r.dialog, 60).map((d) => ({ rolle: str(d.rolle, 20).toLowerCase(), text: str(d.text, 4000) }))
+    .filter((d) => d.text && roles.includes(d.rolle));
+  const abschnitte = part === 2 ? objs(r.abschnitte, 4).map((d) => ({ name: str(d.name, 60), text: str(d.text, 4000) })).filter((d) => d.name && d.text) : [];
+  // Yarım kalmış örnek "baştan sona" sayılmaz
+  if (part === 2 ? abschnitte.length < 4 : dialog.length < 8) return null;
+  return { hinweis: str(r.hinweis, 1000), dialog, abschnitte };
 }
 
 function cleanCase(r: Record<string, unknown>) {
@@ -487,12 +540,29 @@ Deno.serve(async (req) => {
     const r = await callGemini(apiKey, {
       system: evaluatePrompt(part, c, body.konjunktiv !== false),
       turns: [{ role: 'user', text: material }],
-      json: true, maxTokens: 10000, temperature: 0.2, timeoutMs: 140_000, think: 'medium',
+      json: true, maxTokens: 24000, temperature: 0.2, timeoutMs: 140_000, think: 'medium',
     });
     if (!r.text) return fail(r);
     const raw = parseJson(r.text);
     if (!raw) return reply({ error: 'Yapay zekâ geçerli bir değerlendirme döndürmedi. Tekrar dene.' }, 502);
     return reply({ report: { ...cleanReport(raw, part), model: r.model ?? MODEL, at: Math.floor(Date.now() / 1000) } });
+  }
+
+  if (action === 'muster') {
+    const c = readCase(body.case);
+    if (!c) return reply({ error: 'Vaka bilgisi eksik.' }, 400);
+    const part = [1, 2, 3].includes(Number(body.part)) ? Number(body.part) : 1;
+    const quota = await useQuota(COST.muster);
+    if (quota) return quota;
+    const r = await callGemini(apiKey, {
+      system: musterPrompt(part, c, body.konjunktiv !== false),
+      turns: [{ role: 'user', text: 'Schreibe jetzt die Musterlösung.' }],
+      json: true, maxTokens: 14000, temperature: 0.4, timeoutMs: 110_000, think: 'low',
+    });
+    if (!r.text) return fail(r);
+    const muster = cleanMuster(parseJson(r.text), part);
+    if (!muster) return reply({ error: 'Yapay zekâ geçerli bir örnek döndürmedi. Tekrar dene.' }, 502);
+    return reply({ muster });
   }
 
   if (action === 'case') {
