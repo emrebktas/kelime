@@ -16,7 +16,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const MODEL = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.8-flash';
+const MODEL = Deno.env.get('GEMINI_MODEL') ?? 'gemini-3.5-flash-lite';
 // Ana model yoğun/yavaşken kullanılan yedek; boş bırakılırsa ('') yedek kapalı
 const FALLBACK_MODEL = Deno.env.get('GEMINI_FALLBACK_MODEL') ?? 'gemini-3.5-flash-lite';
 // GEMINI_BASE_URL sadece yerel testte sahte sunucuya yönlendirmek için
