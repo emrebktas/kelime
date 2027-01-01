@@ -24,4 +24,6 @@ Simülasyonda aday, gerçek sınavdaki gibi röntgeni kendisi yorumlasın. Değe
 - Eski raporlar ve eski sunucu sürümü bozulmadan çalışır.
 
 ## Kapsam dışı
-Kullanıcının görüntü yüklemesi, yapay zekâyla görüntü üretimi, Teil 1 sırasında görüntü gösterimi.
+Kullanıcının görüntü yüklemesi, yapay zekâyla görüntü üretimi.
+
+Güncelleme (2027-01-01): Teil 1'de de röntgen ve klinik bulgu görünür (sınavda yazılı röntgen bulgusu gizli, tek başına çalışmada açılır kutuda).

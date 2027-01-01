@@ -414,8 +414,8 @@ function sideHtml(d) {
   const blocks = [];
   blocks.push(`<section class="panel fsp-side-card"><h3>${d.part === 1 ? 'Hasta' : 'Vaka'}</h3>
     <dl><dt>Hasta</dt><dd>${esc(p.name)}${p.age ? `, ${p.age} yaş` : ''}</dd><dt>Meslek</dt><dd>${esc(p.job)}</dd><dt>Başvuru</dt><dd>${esc(c.complaint)}</dd></dl></section>`);
+  if (c.xray) blocks.push(`<section class="panel fsp-side-card"><h3>Röntgen / klinik bulgu</h3>${befundHtml(d, 'ask')}</section>`);
   if (d.part !== 1) {
-    blocks.push(`<section class="panel fsp-side-card"><h3>Röntgen / klinik bulgu</h3>${befundHtml(d, 'ask')}</section>`);
     if (prev) {
       blocks.push(`<details class="panel fsp-side-card"><summary><b>Teil 1 konuşman</b></summary><div class="fsp-transcript">${prev.messages.map((m) => `<p><b>${m.role === 'user' ? 'Du' : 'Patient'}:</b> ${esc(m.text)}</p>`).join('')}</div></details>`);
     } else {
@@ -543,7 +543,7 @@ function reportHtml(d, rk = '') {
     ${uebungHtml(r.uebung)}
     ${r.vokabeln.length ? `<section class="panel"><div class="sec-head"><h3>Faydalı kelimeler</h3><button data-f="vocab-all"${rkAttr}>${ic('plus')}Hepsini “${DECK_NAME}” destesine ekle</button></div>
       <div class="fsp-terms">${r.vokabeln.map((v, i) => `<div class="ft-row"><div class="ft-fach"><b>${esc(v.de)}</b><button class="icon-btn ft-say" data-f="say" data-text="${esc(v.de)}" aria-label="Seslendir">${C.ICON.speaker}</button></div><div class="ft-tr muted">${esc(v.tr)}</div><button class="icon-btn" data-f="vocab-add" data-i="${i}"${rkAttr} title="Desteye ekle" aria-label="Desteye ekle">${ic('plus')}</button></div>`).join('')}</div></section>` : ''}
-    ${d.part !== 1 && !rk && xrayFor(content?.xray, d.caseId) ? `<section class="panel"><h3>Röntgen / klinik bulgu</h3>${befundHtml(d, 'full')}</section>` : ''}
+    ${!rk && xrayFor(content?.xray, d.caseId) ? `<section class="panel"><h3>Röntgen / klinik bulgu</h3>${befundHtml(d, 'full')}</section>` : ''}
     ${ref}
     ${musterHtml(d)}
   </div>`;
@@ -1432,13 +1432,13 @@ function prepHtml(d) {
   </div>`;
 }
 
-/** Sınavda yan panel: yalnızca form bilgisi, (Teil 2'den itibaren) röntgen ve notlar. Leitfaden ve Teil 1 kaydı yok. */
+/** Sınavda yan panel: yalnızca form bilgisi, röntgen ve notlar. Leitfaden ve Teil 1 kaydı yok. */
 function examSideHtml(v) {
   const c = v.case;
   const p = c.patient || {};
   const blocks = [`<section class="panel fsp-side-card"><h3>Anamnesebogen</h3>
     <dl><dt>Patient</dt><dd>${esc(p.name)}${p.age ? `, ${p.age} J.` : ''}</dd><dt>Anlass</dt><dd>${esc(c.complaint)}</dd></dl></section>`];
-  if (v.part >= 2 && c.xray) blocks.push(`<section class="panel fsp-side-card"><h3>Röntgen / klinik bulgu</h3>${befundHtml(v, 'hide')}</section>`);
+  if (c.xray) blocks.push(`<section class="panel fsp-side-card"><h3>Röntgen / klinik bulgu</h3>${befundHtml(v, 'hide')}</section>`);
   if (v.part === 3 && BRIEF.some(([k]) => v.brief?.[k])) {
     blocks.push(`<details class="panel fsp-side-card"><summary><b>Arztbrief’in</b></summary>${BRIEF.map(([k, label]) => (v.brief?.[k] ? `<h4>${label}</h4><p class="fsp-pre">${esc(v.brief[k])}</p>` : '')).join('')}</details>`);
   }

@@ -167,7 +167,8 @@ Deine Rolle: ${p.name}, ${p.age} Jahre, ${p.job}.
 Grund des Besuchs: ${c.complaint}
 Alles, was du über dich weißt (nur auf Nachfrage preisgeben):
 ${c.facts}
-Deine Sorge: ${c.worry}
+Deine Sorge: ${c.worry}${c.xray ? `
+In der Praxis wurde heute schon ein Befund erhoben, bei Bedarf mit Röntgenbild; er liegt der Zahnärztin vor.` : ''}
 
 Regeln:
 - Sprich natürliches, gesprochenes Alltagsdeutsch, wie ein echter Patient. 1–3 kurze Sätze. Keine Listen, kein Markdown.
@@ -177,6 +178,7 @@ Regeln:
 - Was nicht in deinen Fakten steht, verneinst du oder sagst, dass du es nicht weißt. Erfinde keine neuen Krankheiten oder Medikamente.
 - Medikamente kennst du oft nur ungefähr ("so eine Tablette für den Blutdruck, ich glaube Ramipril").
 - Wenn die Zahnärztin erklärt, was sie vorhat, stellst du passend zu deiner Sorge ein bis zwei Rückfragen.
+- Du kannst ein Röntgenbild nicht deuten und weißt nicht, was darauf zu sehen ist. Zeigt oder erklärt dir die Zahnärztin das Bild, hörst du zu und fragst in Alltagssprache nach, wenn du etwas nicht verstehst ("Ist das der dunkle Fleck da?"). Von dir aus sprichst du nicht darüber.
 - Du bist nie die Ärztin, stellst keine Diagnose und gibst keine Tipps zur Prüfung.
 - Verabschiedet sich die Zahnärztin, verabschiedest du dich auch.${levelRules(PATIENT_LEVEL[level])}`;
 };
@@ -233,6 +235,7 @@ ${REPORT_SHAPE}
 
 Teil 1: Anamnese- und Aufklärungsgespräch mit dem Patienten (simuliert). Bewerte die Äußerungen der Zahnärztin/des Zahnarztes.
 "kategorien" genau diese 10, in dieser Reihenfolge: Grammatik · Wortschatz · Medizinische Fachsprache (hier: Fachbegriffe vermeiden bzw. patientengerecht erklären) · Flüssigkeit · Verständlichkeit · Gesprächsführung (offene/geschlossene Fragen, Nachfragen, Zusammenfassen) · Vollständigkeit der Anamnese · Struktur (Begrüßung, Ablauf, Abschluss) · Medizinische Plausibilität (Verdacht, Diagnostik, Therapie, Risiken richtig und einfach erklärt) · Professionelle Kommunikation (Empathie, Sie-Form, Umgang mit Sorgen).
+Der Röntgenbefund/Befund lag dem Kandidaten schon während dieses Gesprächs vor. Zur Aufklärung gehört, das Wichtigste daraus in einfachen Worten zu erklären; fehlt das, gehört es in "fehlend". Eine bereits vorliegende Aufnahme muss nicht noch einmal angeordnet werden.
 "fehlend": alle Pflichtpunkte der Anamnese und Aufklärung, die nicht oder nur ungenau erfragt/erklärt wurden.
 "besser": vor allem Fragen, die präziser oder patientengerechter gestellt werden könnten.`;
   }
@@ -263,7 +266,7 @@ function musterPrompt(part: number, c: Case, konjunktiv: boolean) {
   const task = part === 1
     ? `Teil 1: Schreibe das vollständige Anamnese- und Aufklärungsgespräch von der Begrüßung bis zur Verabschiedung.
 - 30–44 Redebeiträge, abwechselnd Zahnärztin/Zahnarzt ("arzt") und Patient ("patient"). Immer nur ein bis zwei Fragen auf einmal.
-- Ablauf: Begrüßung und Vorstellung, offene Einstiegsfrage, aktuelle Beschwerden, Vorerkrankungen, Medikamente mit Dosis, Allergien, Noxen, Sozial- und Familienanamnese, Zusammenfassung, Erklärung von Verdacht, Diagnostik, Behandlung, Risiken und Alternativen, Umgang mit der Sorge des Patienten, Rückfragen, Verabschiedung.
+- Ablauf: Begrüßung und Vorstellung, offene Einstiegsfrage, aktuelle Beschwerden, Vorerkrankungen, Medikamente mit Dosis, Allergien, Noxen, Sozial- und Familienanamnese, Zusammenfassung, Erklärung des vorliegenden Röntgenbilds/Befunds in einfachen Worten, Erklärung von Verdacht, Diagnostik, Behandlung, Risiken und Alternativen, Umgang mit der Sorge des Patienten, Rückfragen, Verabschiedung.
 - Alle Pflichtpunkte der Anamnese kommen vor. Die Ärztin spricht einfache Alltagssprache und erklärt jeden Fachbegriff, empathisch, Sie-Form.
 - Der Patient antwortet in gesprochener Alltagssprache und nur mit den Fakten des Falls.`
     : part === 2
