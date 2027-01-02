@@ -114,7 +114,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
 input[type=range] { accent-color: var(--accent); padding: 0; background: transparent; border: none; }
 
 /* ---------- yüzeyler (Figma: Elevation/1, radius/lg) ---------- */
-.panel, .tile, .table-wrap, .study-panel, .essay-item, .phr-group, .chat, .rd-group .rd-optlist { border-radius: var(--r-lg); box-shadow: var(--e1); }
+.panel, .tile, .table-wrap, .study-panel, .essay-item, .phr-group, .rd-group .rd-optlist { border-radius: var(--r-lg); box-shadow: var(--e1); }
 .panel { padding: var(--sp-5); }
 .tile { padding: var(--sp-4); gap: var(--sp-2); transition: border-color .12s, transform .12s, box-shadow .12s; }
 .tile:hover, .essay-item:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: var(--e1), 0 6px 18px rgba(40, 25, 10, .08); }
@@ -188,7 +188,6 @@ input[type=range] { accent-color: var(--accent); padding: 0; background: transpa
   #sidebar .nav-btn.active { color: var(--text); background: var(--panel); border-color: var(--border); box-shadow: var(--e1); }
   #sidebar .nav-ic { font-style: normal; font-size: 19px; line-height: 1; height: 22px; display: flex; align-items: center; justify-content: center; }
   #sidebar .nav-ic svg { width: 20px; height: 20px; vertical-align: 0; }
-  #nav-chat .count-badge { position: absolute; top: 3px; right: 8px; margin: 0; min-width: 17px; height: 17px; font-size: 10px; }
   #sidebar .timer-widget {
     display: flex; flex-direction: column; align-items: center; gap: 2px;
     width: 64px; margin: 8px 0 0; padding: 8px 4px; text-align: center; box-shadow: none;
@@ -231,7 +230,6 @@ input[type=range] { accent-color: var(--accent); padding: 0; background: transpa
   #sidebar .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
   #sidebar .nav-ic { font-style: normal; font-size: 19px; line-height: 1; height: 22px; display: flex; align-items: center; justify-content: center; }
   #sidebar .nav-ic svg { width: 20px; height: 20px; vertical-align: 0; }
-  #nav-chat .count-badge { position: absolute; top: 2px; right: calc(50% - 22px); margin: 0; min-width: 16px; height: 16px; font-size: 10px; }
   body.menu-open #scrim { display: none; }
   #main { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
   #toast-root { bottom: calc(74px + env(safe-area-inset-bottom)); }
@@ -537,7 +535,7 @@ button:has(> svg) { display: inline-flex; align-items: center; justify-content: 
     background: var(--border-strong); opacity: .55; transition: opacity .2s, height .2s, margin-top .2s;
   }
   body.rail-hidden #rail-hot:hover::after { opacity: 1; height: 80px; margin-top: -40px; background: var(--accent); }
-  body.rail-hidden #rail-hot:hover + #sidebar, body.rail-hidden #sidebar:hover, body.rail-hidden #sidebar:focus-within {
+  body.rail-hidden #rail-hot:hover + #sidebar, body.rail-hidden #sidebar:hover, body.rail-hidden #sidebar:focus-within, body.rail-hidden.ielts-open #sidebar {
     transform: none; box-shadow: 10px 0 34px rgba(30, 20, 10, .18);
   }
 }
@@ -835,3 +833,23 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 /* ızgara öğeleri içerikten geniş olmasın: uzun üst çubuk başlığı (ör. yazı metni) sayfayı yatay kaydırıyordu */
 #topbar, #main { min-width: 0; }
 #topbar-title { overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- IELTS menüsü: çubuktan sağa açılır, telefonda sekme çubuğunun üstüne ---------- */
+#ielts-pop {
+  position: fixed; z-index: 61; left: 82px; top: var(--ielts-top, 8px); min-width: 210px; max-height: calc(100vh - 16px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px; padding: var(--sp-2);
+  background: var(--raised); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--e2);
+  animation: ielts-in var(--dur) var(--ease-out);
+}
+#sidebar #nav-ielts[aria-expanded="true"]:not(.active) { background: var(--hover); color: var(--text); }
+#ielts-pop .nav-btn { align-items: center; margin: 0; }
+#ielts-pop .nav-btn small { padding-left: var(--sp-4); }
+#ielts-pop .nav-ic { color: var(--muted); }
+#ielts-pop .nav-btn.active { background: var(--accent-soft); border-color: transparent; box-shadow: none; }
+#ielts-pop .nav-btn.active .nav-ic { color: var(--accent); }
+#ielts-pop #nav-mock { position: relative; margin-top: var(--sp-2); }
+#ielts-pop #nav-mock::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; border-top: 1px solid var(--border); }
+@keyframes ielts-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  #ielts-pop { left: 8px; right: 8px; top: auto; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 36; animation-name: ds-pop; }
+}

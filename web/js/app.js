@@ -401,6 +401,7 @@ function renderSidebar() {
   $('#nav-listening')?.classList.toggle('active', onListening);
   $('#nav-fsp')?.classList.toggle('active', ['fsp', 'fsp-run'].includes(state.view));
   $('#nav-speaking')?.classList.toggle('active', String(state.view).startsWith('speaking'));
+  $('#nav-ielts')?.classList.toggle('active', !!$('#ielts-pop .nav-btn.active'));
   $('#nav-german')?.classList.toggle('active', String(state.view).startsWith('german'));
   $('#nav-admin')?.classList.toggle('active', String(state.view).startsWith('admin'));
   if (!String(state.view).startsWith('speaking')) leaveSpeaking(); // mikrofon ve kayıt açık kalmasın
@@ -3440,6 +3441,8 @@ const chat = {
   unread: new Map(),  // gönderen id -> { display_name, unread, last_at, last_body }
   unreadReady: false, // ilk okumada "yeni mesaj" bildirimi gösterme
   lastNotified: 0,
+  open: false,        // sohbet penceresi açık mı
+  userId: null,       // pencere kimin için dolduruldu (hesap değişince boşaltılır)
   missing: false,     // sunucuda mesaj fonksiyonları yok (SQL çalıştırılmadı)
 };
 const CHAT_PAGE = 50;
@@ -3448,9 +3451,11 @@ function renderChatBadges() {
   const on = sync.enabled && !!sync.user() && !chat.missing;
   const total = [...chat.unread.values()].reduce((a, u) => a + u.unread, 0);
   const label = total > 99 ? '99+' : String(total);
-  $('#nav-chat')?.classList.toggle('hidden', !on);
-  $('#nav-chat')?.classList.toggle('active', state.view === 'chat');
-  $('#chat-chip')?.classList.toggle('hidden', !on);
+  const fab = $('#chat-fab');
+  fab.classList.toggle('hidden', !on);
+  fab.setAttribute('aria-label', total ? `Mesajlar, ${total} okunmamış` : 'Mesajlar');
+  document.body.classList.toggle('has-chat', on); // sayfa altında ve bildirimlerde balona yer açılır
+  if (chat.open && (!on || mockActive())) closeChat();
   $$('.chat-count').forEach((b) => { b.textContent = label; b.classList.toggle('hidden', !total); });
 }
 
@@ -3459,13 +3464,13 @@ async function checkUnread() {
   let rows;
   try { rows = await sync.chatUnread(); } catch { return; }
   if (rows === null) { chat.missing = !!sync.user(); renderChatBadges(); return; }
-  const open = state.view === 'chat' ? chat.peer : null; // açık sohbettekiler zaten okunuyor
+  const open = chat.open ? chat.peer : null; // açık sohbettekiler zaten okunuyor
   rows = rows.filter((r) => r.sender !== open);
   chat.unread = new Map(rows.map((r) => [r.sender, r]));
   const newest = rows.reduce((a, r) => (!a || r.last_at > a.last_at ? r : a), null);
   const t = newest ? new Date(newest.last_at).getTime() : 0;
   if (chat.unreadReady && t > chat.lastNotified) messageSound();
-  if (chat.unreadReady && t > chat.lastNotified && state.view !== 'chat') {
+  if (chat.unreadReady && t > chat.lastNotified && !chat.open) {
     const el = toast(`💬 ${newest.display_name || 'Yeni mesaj'}: ${newest.last_body}`, 'info', 6000);
     el.classList.add('tappable');
     el.addEventListener('click', () => { el.remove(); showChat(newest.sender); });
@@ -3473,40 +3478,51 @@ async function checkUnread() {
   chat.lastNotified = Math.max(chat.lastNotified, t);
   chat.unreadReady = true;
   renderChatBadges();
-  if (state.view === 'chat') loadContacts();
+  if (chat.open) loadContacts();
 }
 
+/** Sohbet penceresini açar; bulunduğun sayfa değişmez. Kapatıp açınca kaldığın sohbet ve yazdığın taslak durur. */
 function showChat(peer = null, name = '') {
-  leaveStudy();
-  state.view = 'chat';
-  document.body.classList.remove('menu-open');
-  Object.assign(chat, { peer: null, msgs: [], hasMore: false, listHtml: '', msgsHtml: '' });
-  renderSidebar();
-  setTitle('Mesajlar');
-  main.innerHTML = `
-    <div class="page chat-page">
-      <header class="deck-head">
-        <button class="icon-btn head-btn" data-act="home" title="Ana sayfaya dön (Esc)" aria-label="Ana sayfaya dön">${ICON.home}</button>
-        <div class="deck-title">
-          <h1>Mesajlar</h1>
-          <div class="sub">Ortak destede olduğun kişilerle yazış</div>
-        </div>
-      </header>
-      <div class="chat" id="chat">
-        <aside class="chat-list" id="chat-list"><div class="muted chat-note">Yükleniyor…</div></aside>
-        <section class="chat-thread" id="chat-thread"></section>
-      </div>
-    </div>`;
-  if (peer) openThread(peer, name); else closeThread();
+  if (!sync.user() || chat.missing || mockActive()) return;
+  chat.userId = sync.user().id;
+  chat.open = true;
+  $('#chat-panel').classList.remove('hidden');
+  $('#chat-fab').setAttribute('aria-expanded', 'true');
+  document.body.classList.add('chat-open');
+  if (!chat.contacts) $('#chat-list').innerHTML = '<div class="muted chat-note">Yükleniyor…</div>';
+  if (peer || chat.peer) openThread(peer || chat.peer, name);
+  else { closeThread(); $('#chat-panel .chat-x').focus({ preventScroll: true }); }
+  const box = $('#chat-msgs');
+  if (box) box.scrollTop = box.scrollHeight;
   loadContacts();
   clearInterval(chat.poll);
   let tick = 0;
   chat.poll = setInterval(() => {
-    if (state.view !== 'chat') { clearInterval(chat.poll); return; }
     if (document.hidden || !navigator.onLine) return;
     if (chat.peer) fetchThread().catch(() => {});
     if (++tick % 4 === 0) loadContacts();
   }, 4000);
+}
+
+function closeChat() {
+  const panel = $('#chat-panel');
+  const focused = panel.contains(document.activeElement);
+  clearInterval(chat.poll);
+  chat.open = false;
+  panel.classList.add('hidden');
+  $('#chat-fab').setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('chat-open');
+  if (focused) $('#chat-fab').focus({ preventScroll: true });
+}
+
+/** Çıkış yapılınca ya da hesap değişince önceki hesabın sohbeti ekranda kalmasın. */
+function resetChat() {
+  const id = sync.user()?.id || null;
+  if (chat.userId === id) return;
+  closeChat();
+  closeThread();
+  Object.assign(chat, { userId: id, contacts: null, peerName: '', listHtml: '' });
+  $('#chat-list').innerHTML = '';
 }
 
 const contactOf = (id) => chat.contacts?.find((c) => c.user_id === id);
@@ -3525,11 +3541,11 @@ async function loadContacts() {
     if (!chat.contacts && $('#chat-list')) $('#chat-list').innerHTML = `<div class="muted chat-note">Kişiler yüklenemedi: ${esc(e.message)}</div>`;
     return;
   }
-  if (state.view !== 'chat') return;
+  if (!chat.open) return;
   if (list === null) {
     chat.missing = true;
     renderChatBadges();
-    main.querySelector('.chat').outerHTML = '<div class="panel muted">Mesajlaşma sunucuda henüz kurulmadı. Uygulama yöneticisinin mesajlar SQL dosyasını çalıştırması gerekiyor.</div>';
+    toast('Mesajlaşma sunucuda henüz kurulmadı. Uygulama yöneticisinin mesajlar SQL dosyasını çalıştırması gerekiyor.', 'error', 6000);
     return;
   }
   chat.contacts = list;
@@ -3562,7 +3578,7 @@ function openThread(peer, name = '') {
   chat.peer = peer;
   if (name) chat.peerName = name;
   if (!same) Object.assign(chat, { msgs: [], hasMore: false, msgsHtml: '' });
-  $('#chat')?.classList.add('has-peer');
+  $('#chat-panel').classList.add('has-peer');
   renderContacts();
   if (!same || !$('#chat-msgs')) {
     $('#chat-thread').innerHTML = `
@@ -3581,8 +3597,8 @@ function openThread(peer, name = '') {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !isMobile()) { e.preventDefault(); sendChat(); }
     });
     $('#chat-compose').addEventListener('submit', (e) => { e.preventDefault(); sendChat(); });
-    if (!isMobile()) input.focus();
   }
+  if (!isMobile()) $('#chat-input').focus({ preventScroll: true });
   renderThreadHead();
   // Okunmamışlardan düş
   if (chat.unread.delete(peer)) renderChatBadges();
@@ -3594,9 +3610,8 @@ function openThread(peer, name = '') {
 function closeThread() {
   chat.peer = null;
   Object.assign(chat, { msgs: [], hasMore: false, msgsHtml: '' });
-  $('#chat')?.classList.remove('has-peer');
-  const thread = $('#chat-thread');
-  if (thread) thread.innerHTML = `<div class="chat-placeholder muted"><span>${ic('chat')}</span>Yazışmak için listeden birini seç.</div>`;
+  $('#chat-panel').classList.remove('has-peer');
+  $('#chat-thread').innerHTML = '';
   renderContacts();
 }
 
@@ -3631,7 +3646,8 @@ function renderThreadHead() {
     <button type="button" class="icon-btn chat-back" data-act="chat-back" aria-label="Kişilere dön">${ICON.back}</button>
     <span class="avatar sm">${initialOf(name)}</span>
     <b>${esc(name)}</b>
-    <button type="button" class="icon-btn chat-clear" data-act="chat-clear" title="Sohbeti temizle" aria-label="Sohbeti temizle">${ICON.trash}</button>`;
+    <button type="button" class="icon-btn chat-clear" data-act="chat-clear" title="Sohbeti temizle" aria-label="Sohbeti temizle">${ICON.trash}</button>
+    <button type="button" class="icon-btn chat-x" data-act="chat-close" title="Kapat (Esc)" aria-label="Mesajları kapat">${ICON.x}</button>`;
   // Kişi listesinde varsa ve artık ortak deste yoksa sadece okunur
   const readonly = !!c && !c.can_send;
   $('#chat-compose')?.classList.toggle('hidden', readonly);
@@ -3647,7 +3663,7 @@ function mergeMessages(rows) {
 async function fetchThread(first = false) {
   const peer = chat.peer;
   const rows = await sync.chatMessages(peer, null, CHAT_PAGE);
-  if (chat.peer !== peer || state.view !== 'chat' || rows === null) return;
+  if (chat.peer !== peer || !chat.open || rows === null) return;
   const known = new Set(chat.msgs.map((m) => m.id));
   if (!first && rows.some((m) => m.sender === peer && !known.has(m.id))) messageSound();
   mergeMessages(rows);
@@ -4831,6 +4847,48 @@ function onRemoteChange() {
 
 /* =========================================================== olaylar */
 
+/* ---------- IELTS menüsü: fareyle üzerine gelince, dokunma/klavyede tıklayınca açılır ---------- */
+
+let ieltsTimer = 0;
+let ieltsByHover = false;
+const ieltsOpen = () => !$('#ielts-pop').classList.contains('hidden');
+
+function toggleIelts(open) {
+  clearTimeout(ieltsTimer);
+  const pop = $('#ielts-pop');
+  const btn = $('#nav-ielts');
+  pop.classList.toggle('hidden', !open);
+  btn.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('ielts-open', open); // gizlenebilir çubuk menü açıkken kapanmasın
+  if (!open) { ieltsByHover = false; return; }
+  // Masaüstünde düğmenin hizasında durur, ekranın altına taşmaz (telefonda yeri CSS'te)
+  const top = Math.min(btn.getBoundingClientRect().top, innerHeight - pop.offsetHeight - 8);
+  pop.style.setProperty('--ielts-top', `${Math.max(8, top)}px`);
+}
+
+function initIeltsMenu() {
+  const pop = $('#ielts-pop');
+  const btn = $('#nav-ielts');
+  for (const el of [btn, pop]) {
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(ieltsTimer);
+      if (!ieltsOpen()) { toggleIelts(true); ieltsByHover = true; }
+    });
+    // Kısa gecikme: fare düğmeden menüye geçerken menü kapanmasın
+    el.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(ieltsTimer);
+      ieltsTimer = setTimeout(() => toggleIelts(false), 250);
+    });
+    el.addEventListener('focusout', (e) => {
+      const to = e.relatedTarget;
+      if (to && !pop.contains(to) && !btn.contains(to)) toggleIelts(false);
+    });
+  }
+  addEventListener('resize', () => { if (ieltsOpen()) toggleIelts(false); });
+}
+
 const deckMenu = () => $('#deck-menu');
 const deckMenuOpen = () => deckMenu() && !deckMenu().classList.contains('hidden');
 function toggleDeckMenu(open) {
@@ -4850,6 +4908,7 @@ function mockAllowedEl(el) {
 document.addEventListener('click', (e) => {
   // Deste menüsü: ⚙ dışında bir yere (ya da bir seçeneğe) tıklanınca kapanır
   if (deckMenuOpen() && !e.target.closest('[data-act=deck-menu]')) toggleDeckMenu(false);
+  if (ieltsOpen() && !e.target.closest('#nav-ielts')) toggleIelts(false);
   const chkCell = e.target.closest('td.chk, th.chk');
   if (chkCell) {
     if (e.target.tagName !== 'INPUT') chkCell.querySelector('input')?.click();
@@ -4874,6 +4933,11 @@ document.addEventListener('click', (e) => {
     switch (act) {
       case 'menu': document.body.classList.toggle('menu-open'); break;
       case 'deck-menu': toggleDeckMenu(!deckMenuOpen()); break;
+      case 'ielts-menu':
+        // Fareyle üzerine gelince zaten açıldı; ilk tıklama onu kapatmasın
+        if (ieltsByHover) ieltsByHover = false; else toggleIelts(!ieltsOpen());
+        if (e.detail === 0 && ieltsOpen()) $('#ielts-pop .nav-btn').focus(); // klavyeyle açıldı
+        break;
       case 'menu-close': break;
       case 'home': showHome(); break;
       case 'decks': showDecks(); break;
@@ -4946,15 +5010,16 @@ document.addEventListener('click', (e) => {
         break;
       case 'phrases': showPhrases(); break;
       case 'criteria': showCriteria(); break;
-      case 'chat': showChat(); break;
+      case 'chat': if (chat.open) closeChat(); else showChat(); break;
+      case 'chat-close': closeChat(); break;
       case 'json-help': jsonHelpModal(); break;
       case 'activity-more': activity.limit += 20; renderActivity(); break;
       case 'user-stats': await userStatsModal(el.dataset.peer, el.dataset.name, !!el.dataset.me); break;
       case 'chat-open':
-        if (state.view === 'chat') openThread(el.dataset.peer);
+        if (chat.open) openThread(el.dataset.peer);
         else showChat(el.dataset.peer, el.dataset.name);
         break;
-      case 'chat-back': closeThread(); break;
+      case 'chat-back': closeThread(); $('#chat-panel .chat-x').focus({ preventScroll: true }); break;
       case 'chat-more': await loadOlderMessages(); break;
       case 'chat-clear': await clearThread(); break;
       case 'essay-new': newEssayModal(); break;
@@ -5067,6 +5132,12 @@ document.addEventListener('change', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (ieltsOpen() && e.key === 'Escape') {
+    e.preventDefault();
+    if ($('#ielts-pop').contains(document.activeElement)) $('#nav-ielts').focus();
+    toggleIelts(false);
+    return;
+  }
   if (deckMenuOpen()) {
     if (e.key === 'Escape') { e.preventDefault(); toggleDeckMenu(false); $('[data-act=deck-menu]')?.focus(); }
     return;
@@ -5078,6 +5149,13 @@ document.addEventListener('keydown', (e) => {
   const tag = document.activeElement?.tagName;
   const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
   const key = e.key.toLowerCase();
+
+  // Sohbet penceresi: Esc kapatır; içindeyken sayfanın kısayolları çalışmaz
+  if (chat.open) {
+    const inside = $('#chat-panel').contains(document.activeElement);
+    if (e.key === 'Escape' && (inside || !typing)) { e.preventDefault(); closeChat(); return; }
+    if (inside) return;
+  }
 
   // Deneme sürerken kısayollar ve Esc ile çıkış yok (yazı alanından çıkmak dışında)
   if (mockBack()) {
@@ -5141,11 +5219,6 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !typing) showHome();
   } else if (state.view === 'essays' || state.view === 'phrases' || state.view === 'criteria') {
     if (e.key === 'Escape' && !typing) { if (state.view === 'essays') showHome(); else showEssays(); }
-  } else if (state.view === 'chat') {
-    if (e.key !== 'Escape') return;
-    if (typing) document.activeElement.blur();
-    else if (chat.peer && isMobile()) closeThread();
-    else showHome();
   } else if (state.view === 'deck') {
     if (e.ctrlKey && key === 'f') { e.preventDefault(); $('#card-search')?.focus(); $('#card-search')?.select(); return; }
     if (typing) {
@@ -5199,6 +5272,7 @@ async function loadProfile() {
 }
 
 async function init() {
+  initIeltsMenu();
   $$('[data-ic]').forEach((el) => { el.innerHTML = ICON[el.dataset.ic] || ''; el.setAttribute('aria-hidden', 'true'); });
   applyTheme();
   applyRail();
@@ -5219,9 +5293,11 @@ async function init() {
     loadProfile();
     refreshAdmin();
     chat.unread.clear();
+    resetChat();
     chat.unreadReady = false;
     refreshDecks();
-    if (state.view === 'home' || (state.view === 'chat' && !sync.user())) showHome();
+    if (state.view === 'home') showHome();
+    renderChatBadges();
     checkUnread();
   });
   // Önce cihazdaki verilerle hemen aç. Senkron arka planda başlar: oturumun süresi dolmuşken
@@ -5246,11 +5322,12 @@ async function init() {
     // Android geri tuşu: önce pencere/menü kapanır, sonra bir üst ekrana dönülür, en son uygulamadan çıkılır
     NativeApp.addListener('backButton', () => {
       if (modalOpen()) closeModal();
+      else if (ieltsOpen()) toggleIelts(false);
+      else if (chat.open) { if (chat.peer) closeThread(); else closeChat(); }
       else if (mockBack()) { /* deneme sürerken geri tuşu bir şey yapmaz */ }
       else if (mockNavBack()) { /* deneme sayfalarında bir üst ekran */ }
       else if (document.body.classList.contains('menu-open')) document.body.classList.remove('menu-open');
       else if (state.view === 'study') backToDeck();
-      else if (state.view === 'chat' && chat.peer) closeThread();
       else if (state.view === 'essay' || state.view === 'phrases' || state.view === 'criteria') showEssays();
       else if (state.view === 'reading') { flushReading(); showTestList(); }
       else if (state.view === 'readings' || state.view === 'listenings') showHome();
@@ -5258,7 +5335,7 @@ async function init() {
       else if (fspBack()) { /* FSP kendi geri adımını yaptı */ }
       else if (String(state.view).startsWith('german') && germanBack()) { /* Almanca kendi geri adımını yaptı */ }
       else if (adminBack()) { /* admin paneli kendi geri adımını yaptı */ }
-      else if (['decks', 'essays', 'chat'].includes(state.view)) showHome();
+      else if (['decks', 'essays'].includes(state.view)) showHome();
       else NativeApp.exitApp();
     });
     NativeApp.addListener('resume', () => { sync.schedule(0); checkForUpdate(); onTimerTick(); resetNativeVoices(); });

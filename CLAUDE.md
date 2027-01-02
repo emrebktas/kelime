@@ -29,8 +29,9 @@ There is no build step, bundler, linter or test suite. `web/` is plain HTML/CSS/
 - `sync.js`: Supabase auth, push of dirty rows, pull, RPC helpers. Tables in `OPTIONAL_TABLES` are wrapped in `optionalTable(...)`, so the app keeps working when a migration hasn't been run yet. New server features should degrade the same way.
 - `srs.js`: scheduling. `config.js`: Supabase URL and the public anon key (safe; RLS protects data).
 - `app.js`: the entire UI, a single large file.
-  - The view is in `state.view` (home, decks, deck, study, essays, essay, phrases, criteria, readings, reading, chat). Each view has a `showX()` that renders into `main.innerHTML` and calls `renderSidebar()`.
+  - The view is in `state.view` (home, decks, deck, study, essays, essay, phrases, criteria, readings, reading). Each view has a `showX()` that renders into `main.innerHTML` and calls `renderSidebar()`.
   - Clicks go through one delegated `data-act="..."` switch. To add an action, add a `case` there.
+  - Messages are not a view: `#chat-fab` (bottom-right bubble) toggles `#chat-panel`, which floats over any view (`chat.open`, `showChat`, `closeChat`).
   - Esc/keyboard handling and the Android back button each have per-view branches. Update them when adding a view.
   - Remote-change refresh (`onRemoteChange`) re-renders the current view. The home page patches nodes instead of re-rendering, to avoid flicker (`refreshHome`, `patchNode`).
   - Native features (TTS, files, notifications, share) go through Capacitor plugins when `isNative`, and fall back to web APIs otherwise.

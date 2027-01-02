@@ -30,9 +30,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       <span id="topbar-title">Kelime</span>
-      <button id="chat-chip" class="icon-btn chat-chip hidden" data-act="chat" title="Mesajlar" aria-label="Mesajlar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="chat-count count-badge hidden"></span>
-      </button>
       <button id="timer-chip" class="timer-chip" data-act="timer" title="Çalışma sayacı"></button>
       <button id="btn-settings" class="icon-btn" data-act="settings" title="Ayarlar" aria-label="Ayarlar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -51,16 +48,9 @@
       </div>
       <button id="nav-home" class="nav-btn" data-act="home" title="Ana sayfa"><i class="nav-ic" data-ic="home"></i><span>Ana sayfa</span></button>
       <button id="nav-decks" class="nav-btn" data-act="decks" title="Desteler"><i class="nav-ic" data-ic="layers"></i><span>Desteler</span></button>
-      <button id="nav-essays" class="nav-btn" data-act="essays" title="IELTS Writing yazıların"><i class="nav-ic" data-ic="pen"></i><span>Yazılarım</span><small>IELTS Writing</small></button>
-      <button id="nav-reading" class="nav-btn" data-act="readings" title="IELTS Reading testlerin"><i class="nav-ic" data-ic="book"></i><span>Okuma</span><small>IELTS Reading</small></button>
-      <button id="nav-listening" class="nav-btn" data-act="listenings" title="IELTS Listening testlerin"><i class="nav-ic" data-ic="headphones"></i><span>Listening</span><small>IELTS Listening</small></button>
-      <button id="nav-mock" class="nav-btn" data-act="mocks" title="Listening, Reading ve Writing'i art arda, gerçek sürelerle çöz"><i class="nav-ic" data-ic="target"></i><span>Deneme</span><small>Tam IELTS testi</small></button>
-      <button id="nav-speaking" class="nav-btn" data-act="speaking" title="IELTS Speaking sınav simülasyonu"><i class="nav-ic" data-ic="mic"></i><span>Konuşma</span><small>IELTS Speaking</small></button>
+      <button id="nav-ielts" class="nav-btn" data-act="ielts-menu" aria-expanded="false" aria-controls="ielts-pop"><i class="nav-ic" data-ic="ielts"></i><span>IELTS</span><small>4 bölüm + deneme</small></button>
       <button id="nav-german" class="nav-btn" data-act="german" title="Almanca gramer: A1–C2 konu anlatımı ve alıştırmalar"><i class="nav-ic" data-ic="grad"></i><span>Almanca</span><small>Gramer A1–C2</small></button>
       <button id="nav-fsp" class="nav-btn" data-act="fsp" title="Fachsprachprüfung Zahnmedizin"><i class="nav-ic" data-ic="tooth"></i><span>FSP</span><small>Zahnmedizin</small></button>
-      <button id="nav-chat" class="nav-btn hidden" data-act="chat" title="Ortak destedeki kişilerle mesajlaş">
-        <i class="nav-ic" data-ic="chat"></i><span>Mesajlar</span><span class="chat-count count-badge hidden"></span>
-      </button>
       <button id="nav-admin" class="nav-btn hidden" data-act="admin" title="Kullanıcılar ve kullanım"><i class="nav-ic" data-ic="key"></i><span>Admin</span><small>Kullanıcılar</small></button>
       <div class="side-label">Desteler</div>
       <nav id="deck-list"></nav>
@@ -74,9 +64,32 @@
         </div>
       </div>
     </aside>
+    <!-- Çubuğun dışında durur: çubuk taşanı kırpar. Masaüstünde sağa, telefonda sekme çubuğunun üstüne açılır. -->
+    <div id="ielts-pop" class="hidden" role="group" aria-label="IELTS bölümleri">
+      <button id="nav-reading" class="nav-btn" data-act="readings" title="IELTS Reading testlerin"><i class="nav-ic" data-ic="book"></i><span>Reading</span><small>Okuma</small></button>
+      <button id="nav-listening" class="nav-btn" data-act="listenings" title="IELTS Listening testlerin"><i class="nav-ic" data-ic="headphones"></i><span>Listening</span><small>Dinleme</small></button>
+      <button id="nav-speaking" class="nav-btn" data-act="speaking" title="IELTS Speaking sınav simülasyonu"><i class="nav-ic" data-ic="mic"></i><span>Speaking</span><small>Konuşma</small></button>
+      <button id="nav-essays" class="nav-btn" data-act="essays" title="IELTS Writing yazıların"><i class="nav-ic" data-ic="pen"></i><span>Writing</span><small>Yazılarım</small></button>
+      <button id="nav-mock" class="nav-btn" data-act="mocks" title="Listening, Reading ve Writing'i art arda, gerçek sürelerle çöz"><i class="nav-ic" data-ic="target"></i><span>Deneme</span><small>Tam test</small></button>
+    </div>
     <div id="scrim" data-act="menu-close"></div>
     <main id="main"></main>
   </div>
+  <!-- Mesajlar: sağ altta yüzen balon ve üstüne açılan sohbet penceresi (app.js) -->
+  <section id="chat-panel" class="hidden" role="dialog" aria-label="Mesajlar">
+    <header class="chat-head chat-top">
+      <b>Mesajlar</b>
+      <button type="button" class="icon-btn chat-x" data-act="chat-close" title="Kapat (Esc)" aria-label="Mesajları kapat" data-ic="x"></button>
+    </header>
+    <div class="chat" id="chat">
+      <div class="chat-list" id="chat-list"></div>
+      <div class="chat-thread" id="chat-thread"></div>
+    </div>
+  </section>
+  <button type="button" id="chat-fab" class="hidden" data-act="chat" title="Mesajlar" aria-label="Mesajlar" aria-expanded="false" aria-controls="chat-panel">
+    <i class="fab-ic fab-chat" data-ic="chat"></i><i class="fab-ic fab-x" data-ic="x"></i>
+    <span class="chat-count count-badge hidden"></span>
+  </button>
   <div id="modal-root"></div>
   <div id="toast-root"></div>
   <div id="drop-overlay"><div>JSON dosyasını buraya bırak</div></div>
