@@ -1455,3 +1455,36 @@ body.reading-on #main { overflow: hidden; }
 .ls-ctrl .ls-part svg { width: 14px; height: 14px; vertical-align: -2px; }
 .ls-prog { flex: 1; min-width: 160px; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
 .ls-prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s linear; }
+
+/* ---------- Task 2 essay şemaları ---------- */
+.esx-pill { margin-bottom: var(--sp-4); }
+.esx-pill h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-lg); }
+.esx-pill h3 span { font-size: var(--fs-sm); font-weight: 400; }
+.esx-key { margin: 0 0 var(--sp-2); font-weight: 650; line-height: 1.5; }
+.esx-key svg { width: 16px; height: 16px; vertical-align: -3px; }
+.esx-cues { font-size: var(--fs-sm); line-height: 1.6; }
+.esx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.esx-bar button { margin-left: auto; font-size: var(--fs-sm); }
+.esx-tag { padding: var(--sp-1) var(--sp-3); border-radius: var(--r-full); font-size: var(--fs-sm); font-weight: 650; }
+.esx-q { margin: 0 0 var(--sp-3); padding: var(--sp-3); border-radius: var(--r-md); background: var(--hover); line-height: 1.5; }
+.esx-q b { display: block; font-size: var(--fs-sm); }
+.esx-flow, .esx-rows { list-style: none; margin: 0; padding: 0; }
+.esx-block { --esx: var(--border-strong); display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--sp-3); position: relative; padding-bottom: var(--sp-6); }
+.esx-block:last-child { padding-bottom: 0; }
+.esx-block:not(:last-child)::after { content: "↓"; position: absolute; left: 85px; bottom: 0; transform: translateX(-50%); line-height: var(--sp-6); color: var(--muted); }
+.esx-block.i1, .esx-row.i1, .esx-tag.i1 { --esx: var(--accent); }
+.esx-block.i2, .esx-row.i2, .esx-tag.i2 { --esx: var(--sage); }
+.esx-para { display: flex; flex-direction: column; justify-content: center; text-align: center; padding: var(--sp-3); border-radius: var(--r-md); border: 1px solid var(--esx); background: color-mix(in srgb, var(--esx) 22%, var(--panel)); }
+.esx-para span { font-size: var(--fs-sm); }
+.esx-rows { display: flex; flex-direction: column; gap: var(--sp-1); }
+.esx-row { --esx: var(--border); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); border-left: 4px solid var(--esx); background: var(--panel); font-size: var(--fs-md); line-height: 1.5; }
+.esx-row.i1, .esx-row.i2, .esx-tag { background: color-mix(in srgb, var(--esx) 22%, var(--panel)); }
+.esx-row em { grid-column: 1 / -1; font-size: var(--fs-sm); }
+.esx-note { font-size: var(--fs-sm); margin: var(--sp-4) 0; }
+.structures-page details li { line-height: 1.7; }
+@media (max-width: 640px) {
+  .esx-block { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
+  .esx-block:not(:last-child)::after { left: 50%; }
+  .esx-para { flex-direction: row; gap: var(--sp-2); align-items: baseline; padding: var(--sp-2); }
+  .esx-row { grid-template-columns: minmax(0, 1fr); }
+}

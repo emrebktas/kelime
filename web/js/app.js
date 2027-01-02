@@ -395,7 +395,7 @@ function renderSidebar() {
   document.body.classList.toggle('focus-view', ['study', 'reading', 'essay', 'fsp-run', 'speaking-run', 'mock-writing'].includes(state.view));
   document.body.classList.toggle('mock-on', mockActive()); // deneme sürerken kenar çubuğu ve menü gizli
   $('#nav-mock')?.classList.toggle('active', String(state.view).startsWith('mock'));
-  $('#nav-essays')?.classList.toggle('active', ['essays', 'essay', 'phrases', 'criteria'].includes(state.view));
+  $('#nav-essays')?.classList.toggle('active', ['essays', 'essay', 'phrases', 'criteria', 'structures'].includes(state.view));
   const onListening = state.view === 'listenings' || (state.view === 'reading' && isListening(store.getReading(state.readingId)));
   $('#nav-reading')?.classList.toggle('active', !onListening && ['readings', 'reading'].includes(state.view));
   $('#nav-listening')?.classList.toggle('active', onListening);
@@ -3900,10 +3900,11 @@ function phrSearchHtml(d, q) {
   return sections ? `<div class="phr-groups">${sections}</div>` : `<p class="muted">“${esc(q)}” için ifade bulunamadı.</p>`;
 }
 
-/** Yazılarım bölümünün sekmeleri: yazılar ve Task 1 ifadeleri. */
+/** Yazılarım bölümünün sekmeleri: yazılar, essay şemaları, Task 1 ifadeleri ve değerlendirme. */
 function essaysTabs(active) {
   return `<div class="seg essays-tabs" role="tablist">
     <button type="button" role="tab" data-act="essays" class="${active === 'essays' ? 'on' : ''}" aria-selected="${active === 'essays'}">${ic('pen')} Yazılarım</button>
+    <button type="button" role="tab" data-act="structures" class="${active === 'structures' ? 'on' : ''}" aria-selected="${active === 'structures'}">${ic('layers')} Essay şemaları</button>
     <button type="button" role="tab" data-act="phrases" class="${active === 'phrases' ? 'on' : ''}" aria-selected="${active === 'phrases'}">${ic('book')} Task 1 ifadeleri</button>
     <button type="button" role="tab" data-act="criteria" class="${active === 'criteria' ? 'on' : ''}" aria-selected="${active === 'criteria'}">${ic('clipboard')} Değerlendirme</button>
   </div>`;
@@ -3977,6 +3978,85 @@ function renderCriteria() {
     prefs.criteriaOpen = { ...(prefs.criteriaOpen || {}), [el.dataset.cr]: el.open };
     savePrefs();
   }));
+}
+
+/* ---- Task 2 essay şemaları: her essay tipi için paragraf paragraf hap bilgi */
+
+let structuresData = null;
+async function showStructures() {
+  leaveStudy();
+  state.view = 'structures';
+  document.body.classList.remove('menu-open');
+  renderSidebar();
+  setTitle('Essay şemaları');
+  main.innerHTML = `
+    <div class="page structures-page">
+      <header class="deck-head">
+        <button class="icon-btn head-btn" data-act="home" title="Ana sayfaya dön (Esc)" aria-label="Ana sayfaya dön">${ICON.home}</button>
+        <div class="deck-title">
+          <h1>Yazılarım</h1>
+          <div class="sub">IELTS Writing Task 2 · essay tiplerine göre yazım şemaları</div>
+        </div>
+        <button class="primary" data-act="essay-new">+ Yeni yazı</button>
+      </header>
+      ${essaysTabs('structures')}
+      <div id="esx-root"><div class="muted">Yükleniyor…</div></div>
+    </div>`;
+  try {
+    structuresData ||= await fetch('content/essay-structures.json').then((r) => { if (!r.ok) throw new Error(); return r.json(); });
+  } catch {
+    const box = $('#esx-root');
+    if (box) box.innerHTML = '<p class="muted">Şemalar yüklenemedi.</p>';
+    return;
+  }
+  renderStructures();
+}
+
+function renderStructures() {
+  const box = $('#esx-root');
+  const d = structuresData;
+  if (!box || !d) return;
+  const t = d.types.find((x) => x.key === prefs.esxType) || d.types[0];
+  const showEx = !!prefs.esxExample;
+  const idea = (n) => (n ? `i${n}` : '');
+  const list = (tag, xs) => `<${tag}>${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</${tag}>`;
+  box.innerHTML = `
+    <div class="phr-tabs" role="group" aria-label="Essay tipi">${d.types.map((x) => `
+      <button type="button" data-esx-type="${x.key}" class="${x === t ? 'on' : ''}" aria-pressed="${x === t}">${esc(x.name)}</button>`).join('')}
+    </div>
+    <section class="panel esx-pill">
+      <h3>${esc(t.name)} <span class="muted">${esc(t.tr)}</span></h3>
+      <p class="esx-key">${ic('bulb')} ${esc(t.pill)}</p>
+      <div class="esx-cues"><span class="muted">Soruda bunu görürsen:</span> ${t.cues.map((c) => `<q>${esc(c)}</q>`).join(' ')}</div>
+    </section>
+    <div class="esx-bar">
+      <span class="esx-tag i1">${esc(t.ideas[0])}</span><span class="esx-tag i2">${esc(t.ideas[1])}</span>
+      <button type="button" data-esx-ex aria-pressed="${showEx}">${showEx ? 'Örneği gizle' : 'Örnekle göster'}</button>
+    </div>
+    ${showEx ? `<p class="esx-q"><b>Örnek soru</b> ${esc(t.question)}</p>` : ''}
+    <ol class="esx-flow">${t.blocks.map((b) => `
+      <li class="esx-block ${idea(b.idea)}">
+        <div class="esx-para"><b>${esc(b.name)}</b><span>${esc(b.tr)}</span></div>
+        <ol class="esx-rows">${b.rows.map((r) => `
+          <li class="esx-row ${idea(r.idea)}"><b>${esc(r.en)}</b><span>${esc(r.tr)}</span>${showEx ? `<em>${esc(r.ex)}</em>` : ''}</li>`).join('')}
+        </ol>
+      </li>`).join('')}
+    </ol>
+    <p class="muted esx-note">${esc(d.note)}</p>
+    <details class="panel cr-crit"><summary><b>Yazma sırası</b></summary>${list('ol', [...t.plan, ...d.common.write])}</details>
+    <details class="panel cr-crit"><summary><b>Bitirince kontrol et</b></summary>${list('ul', [...t.check, ...d.common.check])}</details>`;
+  box.querySelectorAll('[data-esx-type]').forEach((b) => b.addEventListener('click', () => {
+    prefs.esxType = b.dataset.esxType;
+    savePrefs();
+    renderStructures();
+    $(`[data-esx-type="${prefs.esxType}"]`)?.focus({ preventScroll: true });
+  }));
+  $('[data-esx-ex]', box).addEventListener('click', () => {
+    prefs.esxExample = !showEx;
+    savePrefs();
+    renderStructures();
+    $('[data-esx-ex]')?.focus({ preventScroll: true });
+  });
 }
 
 function showPhrases() {
@@ -5010,6 +5090,7 @@ document.addEventListener('click', (e) => {
         break;
       case 'phrases': showPhrases(); break;
       case 'criteria': showCriteria(); break;
+      case 'structures': showStructures(); break;
       case 'chat': if (chat.open) closeChat(); else showChat(); break;
       case 'chat-close': closeChat(); break;
       case 'json-help': jsonHelpModal(); break;
@@ -5217,7 +5298,7 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (typing) document.activeElement.blur(); else { flushReading(); showTestList(); } }
   } else if (state.view === 'readings' || state.view === 'listenings' || state.view === 'decks') {
     if (e.key === 'Escape' && !typing) showHome();
-  } else if (state.view === 'essays' || state.view === 'phrases' || state.view === 'criteria') {
+  } else if (state.view === 'essays' || state.view === 'phrases' || state.view === 'criteria' || state.view === 'structures') {
     if (e.key === 'Escape' && !typing) { if (state.view === 'essays') showHome(); else showEssays(); }
   } else if (state.view === 'deck') {
     if (e.ctrlKey && key === 'f') { e.preventDefault(); $('#card-search')?.focus(); $('#card-search')?.select(); return; }
@@ -5328,7 +5409,7 @@ async function init() {
       else if (mockNavBack()) { /* deneme sayfalarında bir üst ekran */ }
       else if (document.body.classList.contains('menu-open')) document.body.classList.remove('menu-open');
       else if (state.view === 'study') backToDeck();
-      else if (state.view === 'essay' || state.view === 'phrases' || state.view === 'criteria') showEssays();
+      else if (state.view === 'essay' || state.view === 'phrases' || state.view === 'criteria' || state.view === 'structures') showEssays();
       else if (state.view === 'reading') { flushReading(); showTestList(); }
       else if (state.view === 'readings' || state.view === 'listenings') showHome();
       else if (state.view === 'deck') showDecks();

@@ -1,0 +1,187 @@
+{
+  "title": "Task 2 essay şemaları",
+  "note": "Renkleri takip et: girişte söylediğin fikir, aynı renkle gelişme paragrafında açılır ve sonuçta özetlenir.",
+  "common": {
+    "write": ["Önce girişi, sonra iki gelişme paragrafını yaz.", "Sonucu yazmadan önce girişine dön: aynı fikirleri farklı kelimelerle söyle.", "Tekrar eden kelimeleri çeşitlendir, basit kelimeleri daha güçlüleriyle değiştir.", "Gramer ve yazım hatalarını düzelt, sonra Task 1'e geç."],
+    "check": ["İlk cümlem soruyla aynı anlamda ama farklı kelimelerle mi?", "Her topic sentence girişteki fikirle eşleşiyor mu?", "Her ana fikri açıkladım mı?", "Sonuç girişle tutarlı mı, yeni fikir eklemedim mi?", "Gramer, yazım ve kelime tekrarını kontrol ettim mi?"]
+  },
+  "types": [
+    {
+      "key": "opinion",
+      "name": "Opinion",
+      "tr": "Görüş",
+      "cues": ["Do you agree or disagree?", "To what extent do you agree?"],
+      "pill": "Tek taraf seç, 2 nedenle savun. Her paragraf 1 neden.",
+      "ideas": ["Fikir 1", "Fikir 2"],
+      "question": "Schools should teach children how to manage money. Do you agree or disagree?",
+      "blocks": [
+        { "name": "Introduction", "tr": "Giriş", "rows": [
+          { "en": "Paraphrase", "tr": "Soruyu kendi kelimelerinle yaz", "ex": "It is sometimes argued that personal finance belongs on the school curriculum." },
+          { "en": "Clear opinion", "tr": "Görüşünü net söyle", "ex": "I completely agree." },
+          { "en": "Main idea 1", "tr": "1. nedeni kısaca söyle", "idea": 1, "ex": "prevents debt" },
+          { "en": "Main idea 2", "tr": "2. nedeni kısaca söyle", "idea": 2, "ex": "builds independence" }
+        ] },
+        { "name": "Body 1", "tr": "1. gelişme", "idea": 1, "rows": [
+          { "en": "Topic sentence", "tr": "1. nedeni cümle olarak kur", "idea": 1, "ex": "Money lessons help young people avoid debt." },
+          { "en": "Explain", "tr": "Ne demek istediğini açıkla", "ex": "They learn how interest works." },
+          { "en": "Explain further", "tr": "Bir adım ileri götür: sonucu ne?", "ex": "So they borrow only what they can repay." },
+          { "en": "Example", "tr": "Somut örnek ver", "ex": "first-year students with credit cards" }
+        ] },
+        { "name": "Body 2", "tr": "2. gelişme", "idea": 2, "rows": [
+          { "en": "Topic sentence", "tr": "2. nedeni cümle olarak kur", "idea": 2, "ex": "Budgeting skills make teenagers more independent." },
+          { "en": "Explain", "tr": "Ne demek istediğini açıkla", "ex": "They can plan their own spending." },
+          { "en": "Explain further", "tr": "Bir adım ileri götür: sonucu ne?", "ex": "They rely less on their parents as adults." },
+          { "en": "Example", "tr": "Somut örnek ver", "ex": "saving from a part-time job for a laptop" }
+        ] },
+        { "name": "Conclusion", "tr": "Sonuç", "rows": [
+          { "en": "Restate opinion", "tr": "Görüşünü tekrar söyle", "ex": "In conclusion, I firmly support this idea because…" },
+          { "en": "Summarise idea 1", "tr": "1. nedeni özetle", "idea": 1, "ex": "fewer people fall into debt" },
+          { "en": "Summarise idea 2", "tr": "2. nedeni özetle", "idea": 2, "ex": "young adults can stand on their own feet" }
+        ] }
+      ],
+      "plan": ["Soruyu anla.", "Tarafını seç.", "Onu destekleyen 2 neden ve 2 örnek bul.", "Şemayı doldur."],
+      "check": ["Görüşüm girişte açık mı, sonuçta aynı mı?"]
+    },
+    {
+      "key": "discuss",
+      "name": "Discuss both views",
+      "tr": "İki görüş",
+      "cues": ["Discuss both views and give your own opinion."],
+      "pill": "Önce katılmadığın görüş, sonra katıldığın görüş. Her paragrafın sonunda tarafını belli et.",
+      "ideas": ["Görüş 1 · katılmıyorum", "Görüş 2 · katılıyorum"],
+      "question": "Some people prefer to work from home, while others think the office is better. Discuss both views and give your own opinion.",
+      "blocks": [
+        { "name": "Introduction", "tr": "Giriş", "rows": [
+          { "en": "Paraphrase", "tr": "Soruyu kendi kelimelerinle yaz", "ex": "While some favour remote work, others believe employees belong in an office." },
+          { "en": "Outline view 1", "tr": "Katılmadığın görüşü kısaca söyle", "idea": 1, "ex": "office: easier teamwork" },
+          { "en": "Outline view 2", "tr": "Katıldığın görüşü kısaca söyle", "idea": 2, "ex": "home: no commuting" },
+          { "en": "Your opinion", "tr": "Hangi taraftasın, söyle", "ex": "I believe working from home is the better option." }
+        ] },
+        { "name": "Body 1", "tr": "1. gelişme · katılmadığın", "idea": 1, "rows": [
+          { "en": "Topic sentence", "tr": "1. görüşü savunanların nedenini yaz", "idea": 1, "ex": "Some feel that teams cooperate better face to face." },
+          { "en": "Explain", "tr": "Neden böyle düşünüyorlar?", "ex": "Questions are answered immediately." },
+          { "en": "Example", "tr": "Somut örnek ver", "ex": "design teams sharing one room" },
+          { "en": "Say you disagree", "tr": "Katılmadığını ve nedenini söyle", "ex": "However, video calls now do the same job." }
+        ] },
+        { "name": "Body 2", "tr": "2. gelişme · katıldığın", "idea": 2, "rows": [
+          { "en": "Topic sentence", "tr": "2. görüşü savunanların nedenini yaz", "idea": 2, "ex": "Others point out that remote work removes the daily commute." },
+          { "en": "Explain", "tr": "Neden böyle düşünüyorlar?", "ex": "The hours saved can go to rest or family." },
+          { "en": "Example", "tr": "Somut örnek ver", "ex": "workers in Istanbul who spend two hours in traffic" },
+          { "en": "Say you agree", "tr": "Katıldığını ve nedenini söyle", "ex": "I agree, as rested staff perform better." }
+        ] },
+        { "name": "Conclusion", "tr": "Sonuç", "rows": [
+          { "en": "In conclusion, although…", "tr": "Tek cümlede iki görüşü bağla", "ex": "In conclusion, although…" },
+          { "en": "View 1 + your opinion of it", "tr": "1. görüş ve neden zayıf bulduğun", "idea": 1, "ex": "offices help teamwork, technology can replace this," },
+          { "en": "Why you agree with view 2", "tr": "2. görüşe neden katıldığın", "idea": 2, "ex": "and the time saved at home benefits everyone." }
+        ] }
+      ],
+      "plan": ["İnsanlar 1. görüşe neden inanıyor? (1 neden)", "İnsanlar 2. görüşe neden inanıyor? (1 neden)", "Hangisine katılıyorsun?", "Her görüşe açıklama ve örnek bul, şemayı doldur."],
+      "check": ["İki görüş de girişte var mı?", "Görüşüm girişte, her gelişme paragrafının sonunda ve sonuçta belli mi?"]
+    },
+    {
+      "key": "advdis",
+      "name": "Advantages & disadvantages",
+      "tr": "Avantaj ve dezavantaj",
+      "cues": ["What are the advantages and disadvantages of this?"],
+      "pill": "2 avantaj + 2 dezavantaj. Her paragrafta yalnızca 2. fikre örnek ver.",
+      "ideas": ["Avantajlar", "Dezavantajlar"],
+      "question": "Many students now take university courses online. What are the advantages and disadvantages of this?",
+      "blocks": [
+        { "name": "Introduction", "tr": "Giriş", "rows": [
+          { "en": "Paraphrase", "tr": "Soruyu kendi kelimelerinle yaz", "ex": "A growing number of degree programmes are studied over the internet." },
+          { "en": "State 2 advantages", "tr": "2 avantajı kısaca söyle", "idea": 1, "ex": "flexible hours + lower cost" },
+          { "en": "State 2 disadvantages", "tr": "2 dezavantajı kısaca söyle", "idea": 2, "ex": "isolation + weak motivation" }
+        ] },
+        { "name": "Body 1", "tr": "1. gelişme · avantajlar", "idea": 1, "rows": [
+          { "en": "Topic sentence: advantage 1", "tr": "1. avantajı söyle", "idea": 1, "ex": "Learners can study whenever it suits them." },
+          { "en": "Explain", "tr": "1. avantajı açıkla", "ex": "Recorded lessons fit around a job." },
+          { "en": "Topic sentence: advantage 2", "tr": "2. avantajı söyle", "idea": 1, "ex": "Online courses are also cheaper." },
+          { "en": "Explain + example", "tr": "2. avantajı açıkla ve örnek ver", "ex": "No need to move, e.g. no rent in a big city." }
+        ] },
+        { "name": "Body 2", "tr": "2. gelişme · dezavantajlar", "idea": 2, "rows": [
+          { "en": "Topic sentence: disadvantage 1", "tr": "1. dezavantajı söyle", "idea": 2, "ex": "Students may feel isolated." },
+          { "en": "Explain", "tr": "1. dezavantajı açıkla", "ex": "They rarely meet their classmates." },
+          { "en": "Topic sentence: disadvantage 2", "tr": "2. dezavantajı söyle", "idea": 2, "ex": "It is also harder to stay motivated." },
+          { "en": "Explain + example", "tr": "2. dezavantajı açıkla ve örnek ver", "ex": "Nobody checks attendance, e.g. free courses left unfinished." }
+        ] },
+        { "name": "Conclusion", "tr": "Sonuç", "rows": [
+          { "en": "In conclusion,", "tr": "Sonucu başlat", "ex": "In conclusion," },
+          { "en": "Summarise both advantages", "tr": "2 avantajı özetle", "idea": 1, "ex": "online study is convenient and affordable," },
+          { "en": "Summarise both disadvantages", "tr": "2 dezavantajı özetle", "idea": 2, "ex": "but it can be lonely and demands self-discipline." }
+        ] }
+      ],
+      "plan": ["2 avantaj bul.", "2 dezavantaj bul.", "Hepsine açıklama, her paragrafa 1 örnek ekle.", "Şemayı doldur."],
+      "check": ["2 avantaj ve 2 dezavantaj girişte var mı?", "Her gelişme paragrafında 1 örnek var mı?"]
+    },
+    {
+      "key": "problem",
+      "name": "Problem & solution",
+      "tr": "Sorun ve çözüm",
+      "cues": ["What problems does this cause and how can they be solved?"],
+      "pill": "2 sorun + 2 çözüm. Çözümler, yazdığın sorunları çözmeli.",
+      "ideas": ["Sorunlar", "Çözümler"],
+      "question": "City centres are becoming more crowded with cars. What problems does this cause, and how can they be solved?",
+      "blocks": [
+        { "name": "Introduction", "tr": "Giriş", "rows": [
+          { "en": "Paraphrase", "tr": "Soruyu kendi kelimelerinle yaz", "ex": "The number of vehicles in urban areas is rising steadily." },
+          { "en": "State 2 problems", "tr": "2 sorunu kısaca söyle", "idea": 1, "ex": "air pollution + long delays" },
+          { "en": "State 2 solutions", "tr": "2 çözümü kısaca söyle", "idea": 2, "ex": "low-emission zones + better public transport" }
+        ] },
+        { "name": "Body 1", "tr": "1. gelişme · sorunlar", "idea": 1, "rows": [
+          { "en": "Topic sentence: problem 1", "tr": "1. sorunu söyle", "idea": 1, "ex": "Heavy traffic makes the air unhealthy." },
+          { "en": "Explain", "tr": "1. sorunu açıkla", "ex": "Exhaust fumes cause breathing problems." },
+          { "en": "Topic sentence: problem 2", "tr": "2. sorunu söyle", "idea": 1, "ex": "Congestion also wastes time." },
+          { "en": "Explain + example", "tr": "2. sorunu açıkla ve örnek ver", "ex": "Short trips take far longer, e.g. ambulances stuck at rush hour." }
+        ] },
+        { "name": "Body 2", "tr": "2. gelişme · çözümler", "idea": 2, "rows": [
+          { "en": "Topic sentence: solution 1", "tr": "1. çözümü söyle", "idea": 2, "ex": "Councils could create low-emission zones." },
+          { "en": "Explain", "tr": "1. çözümü açıkla", "ex": "The dirtiest cars would pay or stay out." },
+          { "en": "Topic sentence: solution 2", "tr": "2. çözümü söyle", "idea": 2, "ex": "Public transport should be improved as well." },
+          { "en": "Explain + example", "tr": "2. çözümü açıkla ve örnek ver", "ex": "Drivers switch if it is faster, e.g. separate bus lanes." }
+        ] },
+        { "name": "Conclusion", "tr": "Sonuç", "rows": [
+          { "en": "In conclusion,", "tr": "Sonucu başlat", "ex": "In conclusion," },
+          { "en": "Summarise both problems", "tr": "2 sorunu özetle", "idea": 1, "ex": "traffic harms health and causes delays," },
+          { "en": "Summarise both solutions", "tr": "2 çözümü özetle", "idea": 2, "ex": "but cleaner zones and reliable buses can ease both." }
+        ] }
+      ],
+      "plan": ["2 sorun bul.", "2 çözüm bul.", "Hepsine açıklama, her paragrafa 1 örnek ekle.", "Şemayı doldur."],
+      "check": ["2 sorun ve 2 çözüm girişte var mı?", "Her gelişme paragrafında 1 örnek var mı?"]
+    },
+    {
+      "key": "twopart",
+      "name": "Two-part question",
+      "tr": "Çift soru",
+      "cues": ["Why is this happening? Is it a positive or negative development?", "Görev kısmında iki ayrı soru işareti"],
+      "pill": "Her soruya doğrudan cevap ver. 1 soru = 1 paragraf.",
+      "ideas": ["Soru 1", "Soru 2"],
+      "question": "More adults are learning a new language in their free time. Why is this? Is it a positive or negative trend?",
+      "blocks": [
+        { "name": "Introduction", "tr": "Giriş", "rows": [
+          { "en": "Paraphrase", "tr": "Soruyu kendi kelimelerinle yaz", "ex": "Language learning is becoming a popular hobby among adults." },
+          { "en": "Answer question 1", "tr": "1. soruya doğrudan cevap ver", "idea": 1, "ex": "better job prospects" },
+          { "en": "Answer question 2", "tr": "2. soruya doğrudan cevap ver", "idea": 2, "ex": "positive: keeps the mind active" }
+        ] },
+        { "name": "Body 1", "tr": "1. gelişme · soru 1", "idea": 1, "rows": [
+          { "en": "Topic sentence", "tr": "1. sorunun cevabını cümle yap", "idea": 1, "ex": "The main reason is that languages open up careers." },
+          { "en": "Explain", "tr": "Ne demek istediğini açıkla", "ex": "Many companies work across borders." },
+          { "en": "Explain further", "tr": "Bir adım ileri götür: sonucu ne?", "ex": "Bilingual staff are therefore promoted sooner." },
+          { "en": "Example", "tr": "Somut örnek ver", "ex": "nurses learning German to work abroad" }
+        ] },
+        { "name": "Body 2", "tr": "2. gelişme · soru 2", "idea": 2, "rows": [
+          { "en": "Topic sentence", "tr": "2. sorunun cevabını cümle yap", "idea": 2, "ex": "I see this as positive because it keeps the brain active." },
+          { "en": "Explain", "tr": "Ne demek istediğini açıkla", "ex": "Learning words exercises the memory." },
+          { "en": "Explain further", "tr": "Bir adım ileri götür: sonucu ne?", "ex": "This mental effort stays useful in later life." },
+          { "en": "Example", "tr": "Somut örnek ver", "ex": "retired people joining evening classes" }
+        ] },
+        { "name": "Conclusion", "tr": "Sonuç", "rows": [
+          { "en": "In conclusion,", "tr": "Sonucu başlat", "ex": "In conclusion," },
+          { "en": "Summarise answer 1", "tr": "1. cevabı özetle", "idea": 1, "ex": "adults study languages mainly for work," },
+          { "en": "Summarise answer 2", "tr": "2. cevabı özetle", "idea": 2, "ex": "and the habit is welcome as it keeps them mentally fit." }
+        ] }
+      ],
+      "plan": ["1. soruyu cevapla.", "2. soruyu cevapla.", "Her cevaba açıklama ve örnek bul.", "Şemayı doldur."],
+      "check": ["İki sorunun da doğrudan cevabı girişte var mı?", "Her cevap için örnek verdim mi?"]
+    }
+  ]
+}

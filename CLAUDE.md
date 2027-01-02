@@ -29,7 +29,7 @@ There is no build step, bundler, linter or test suite. `web/` is plain HTML/CSS/
 - `sync.js`: Supabase auth, push of dirty rows, pull, RPC helpers. Tables in `OPTIONAL_TABLES` are wrapped in `optionalTable(...)`, so the app keeps working when a migration hasn't been run yet. New server features should degrade the same way.
 - `srs.js`: scheduling. `config.js`: Supabase URL and the public anon key (safe; RLS protects data).
 - `app.js`: the entire UI, a single large file.
-  - The view is in `state.view` (home, decks, deck, study, essays, essay, phrases, criteria, readings, reading). Each view has a `showX()` that renders into `main.innerHTML` and calls `renderSidebar()`.
+  - The view is in `state.view` (home, decks, deck, study, essays, essay, phrases, criteria, structures, readings, reading). Each view has a `showX()` that renders into `main.innerHTML` and calls `renderSidebar()`.
   - Clicks go through one delegated `data-act="..."` switch. To add an action, add a `case` there.
   - Messages are not a view: `#chat-fab` (bottom-right bubble) toggles `#chat-panel`, which floats over any view (`chat.open`, `showChat`, `closeChat`).
   - Esc/keyboard handling and the Android back button each have per-view branches. Update them when adding a view.
@@ -40,7 +40,7 @@ There is no build step, bundler, linter or test suite. `web/` is plain HTML/CSS/
 - `admin.js` (+ `admin.css`): admin panel, same `initX(ctx)` pattern. Views `admin`, `admin-user`, `admin-log`. The server enforces access: every `admin_*` RPC calls `admin_check()` first; hiding the menu is not a security boundary. Admins live in `public.admins` (added by hand with SQL, never in the repo). RPCs return counts only, never message/essay/FSP text. Tests: `tests/admin-rpc.test.mjs` (needs local Supabase and `KELIME_TEST_ANON`).
 - Styling: `app.css` holds the base styles. `ds.css` (loaded after it) is the design system: tokens on `:root` and `:root[data-theme="dark"]`, Inter/Fraunces fonts vendored in `web/vendor/fonts`. Use the tokens; don't hard-code colors.
 - CSP in `index.html` is strict (`script-src 'self'`). External libraries must be vendored into `web/vendor/` (e.g. pdf.js), and new network hosts must be added to `connect-src`.
-- `web/content/*.json` holds static content (writing criteria summary, sample reading test, Task 1 collocations).
+- `web/content/*.json` holds static content (writing criteria summary, Task 2 essay structures, sample reading test, Task 1 collocations).
 
 **Backend (`supabase/`)**
 - `migrations/`: tables, RLS, RPCs (sharing codes, history triggers, study board, messages, activity feed, user stats, reading tests). New migrations go in date-named files (`YYYYMMDD000000_name.sql`) and must be idempotent enough to run by hand.
