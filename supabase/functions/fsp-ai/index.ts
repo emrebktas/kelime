@@ -3,7 +3,8 @@
 // Gemini anahtarı sadece burada, Supabase'in gizli değişkenlerinde (GEMINI_API_KEY) durur;
 // uygulamaya, depoya ya da APK'ya hiç inmez. Sadece giriş yapmış kullanıcılar çağırabilir.
 // Model GEMINI_MODEL, yedek model GEMINI_FALLBACK_MODEL gizli değişkeniyle değiştirilebilir.
-// Yalnızca değerlendirme (evaluate) OpenAI kullanır: OPENAI_API_KEY tanımlıysa FSP_EVAL_MODEL, olmazsa Gemini.
+// Yalnızca değerlendirme (evaluate) OpenAI (FSP_EVAL_MODEL) kullanabilir; o da admin panelinden GPT izni verilen kişide.
+// Diğer herkes Gemini ile değerlendirilir. İzin ve günlük hak: fsp_eval_take (20270102000000_yz_izinleri.sql).
 //
 // İstek: POST { action, ... }
 //   patient   { case, history, level }          → { reply }           Teil 1: simüle hasta
@@ -31,7 +32,7 @@ const OPENAI_BASE = Deno.env.get('OPENAI_BASE_URL') ?? 'https://api.openai.com';
 const EVAL_TOTAL_MS = 140_000; // OpenAI + Gemini yedeği toplamı (Edge Function süre sınırı)
 const EVAL_OPENAI_MS = 95_000; // kalan süre Gemini yedeğine ayrılır
 const DAILY_LIMIT = Number(Deno.env.get('FSP_DAILY_LIMIT') ?? 600); // kişi başı, son 24 saatte birim
-const COST = { turn: 1, evaluate: 8, muster: 4, case: 6, answer: 2, translate: 1 };
+const COST = { turn: 1, muster: 4, case: 6, answer: 2, translate: 1 };
 const MAX_TURNS = 80;
 const MAX_MSG = 3000;
 
@@ -499,16 +500,42 @@ function cleanCase(r: Record<string, unknown>) {
   return c;
 }
 
+/* ------------------------------------------------------------------ değerlendirme hakkı */
+
+const AI_OFF = 'Yapay zekâ erişimin kapalı. Açılması için yöneticiye yaz.';
+type Take = { provider?: 'gpt' | 'gemini'; id?: number; error?: string; status?: number };
+
+/** Kişinin iznine göre sağlayıcıyı seçer ve bir hak düşer (karar ve sayım veritabanında, tek işlemde). */
+async function takeEval(admin: SupabaseClient, userId: string, skipGpt: boolean): Promise<Take> {
+  const { data, error } = await admin.rpc('fsp_eval_take', { p_user: userId, p_skip_gpt: skipGpt });
+  if (error) {
+    console.error('fsp_eval_take', error);
+    return { error: 'Değerlendirme hakkı okunamadı (yapay zekâ izinleri SQL dosyası çalıştırıldı mı?).', status: 500 };
+  }
+  if (data?.provider) return { provider: data.provider, id: data.id };
+  if (data?.reason === 'limit') return { error: `Günlük değerlendirme hakkın (${data.limit}) doldu. Yarın tekrar dene.`, status: 429 };
+  if (data?.reason === 'none') return { error: 'FSP değerlendirme iznin kapalı. Açılması için yöneticiye yaz.', status: 403 };
+  return { error: AI_OFF, status: 403 };
+}
+
+/** Sonuç üretilemediyse düşülen hakkı geri verir. */
+async function returnEval(admin: SupabaseClient, id?: number) {
+  const { error } = await admin.from('fsp_usage').delete().eq('id', id ?? 0);
+  if (error) console.error('Hak geri verilemedi', id, error);
+}
+
 /* ------------------------------------------------------------------ sunucu */
 
-/** Kişiye özel günlük sınır (admin panelinden): satır yoksa ya da SQL henüz çalışmadıysa genel sınır; okunamazsa null. */
+/** Kişiye özel günlük sınır (admin panelinden): satır yoksa ya da SQL henüz çalışmadıysa genel sınır; izin kapalıysa 0; okunamazsa null. */
 async function dailyLimit(admin: SupabaseClient, userId: string): Promise<number | null> {
-  const { data, error } = await admin.from('ai_limits').select('fsp_daily').eq('user_id', userId).maybeSingle();
+  // '*': izin sütunları (ai_on) henüz eklenmemişse de çalışır
+  const { data, error } = await admin.from('ai_limits').select('*').eq('user_id', userId).maybeSingle();
   if (error) {
     if (['PGRST205', '42P01'].includes(error.code)) return DAILY_LIMIT; // tablo yok
     console.error('ai_limits', error);
     return null;
   }
+  if (data?.ai_on === false) return 0;
   return (data?.fsp_daily as number | null | undefined) ?? DAILY_LIMIT;
 }
 
@@ -537,14 +564,16 @@ Deno.serve(async (req) => {
   // Kişi başı günlük sınır (Gemini kotasını korur)
   const useQuota = async (units: number): Promise<Response | null> => {
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-    const { data: usage, error } = await admin.from('fsp_usage').select('units').eq('user_id', user.id).gte('at', since);
+    const { data: usage, error } = await admin.from('fsp_usage').select('*').eq('user_id', user.id).gte('at', since);
     if (error) {
       console.error('fsp_usage', error);
       return reply({ error: 'Kullanım bilgisi okunamadı (FSP SQL dosyası çalıştırıldı mı?).' }, 500);
     }
-    const used = (usage ?? []).reduce((a, r) => a + (r.units as number), 0);
+    // Değerlendirmelerin (eval dolu) kendi hakkı var, birim sınırına sayılmaz
+    const used = (usage ?? []).reduce((a, r) => a + (r.eval ? 0 : r.units as number), 0);
     const limit = await dailyLimit(admin, user.id);
     if (limit === null) return reply({ error: 'Kullanım bilgisi okunamadı.' }, 500);
+    if (limit === 0) return reply({ error: AI_OFF }, 403);
     if (used + units > limit) return reply({ error: 'Günlük FSP yapay zekâ sınırına ulaştın. Yarın tekrar dene.' }, 429);
     await admin.from('fsp_usage').insert({ user_id: user.id, units });
     return null;
@@ -592,20 +621,27 @@ Deno.serve(async (req) => {
         ? `Gesprächsprotokoll:\n${transcript(history, 'Zahnarzt/Zahnärztin', 'Patient')}`
         : `Gesprächsprotokoll:\n${transcript(history, 'Kandidat', 'Oberarzt')}`;
     }
-    const quota = await useQuota(COST.evaluate);
-    if (quota) return quota;
+    const openaiKey = Deno.env.get('OPENAI_API_KEY');
+    let take = await takeEval(admin, user.id, !openaiKey);
+    if (!take.provider) return fail(take);
     const system = evaluatePrompt(part, c, body.konjunktiv !== false);
     const deadline = Date.now() + EVAL_TOTAL_MS;
-    const openaiKey = Deno.env.get('OPENAI_API_KEY');
-    const best = openaiKey ? await callOpenAI(openaiKey, system, material, 24000, EVAL_OPENAI_MS) : null;
-    if (best) return reply({ report: { ...cleanReport(best, part), model: EVAL_MODEL, at: Math.floor(Date.now() / 1000) } });
+    if (take.provider === 'gpt') {
+      const best = await callOpenAI(openaiKey!, system, material, 24000, EVAL_OPENAI_MS);
+      if (best) return reply({ report: { ...cleanReport(best, part), model: EVAL_MODEL, at: Math.floor(Date.now() / 1000) } });
+      // GPT cevap vermedi: hak geri verilir, Gemini izni ve hakkı varsa onunla sürer
+      await returnEval(admin, take.id);
+      take = await takeEval(admin, user.id, true);
+      if (!take.provider) return reply({ error: 'GPT şu an cevap vermedi. Biraz sonra tekrar dene.' }, 502);
+    }
     const r = await callGemini(apiKey, {
       system,
       turns: [{ role: 'user', text: material }],
       json: true, maxTokens: 24000, temperature: 0.2, timeoutMs: deadline - Date.now(), think: 'medium',
     });
+    const raw = r.text ? parseJson(r.text) : null;
+    if (!raw) await returnEval(admin, take.id);
     if (!r.text) return fail(r);
-    const raw = parseJson(r.text);
     if (!raw) return reply({ error: 'Yapay zekâ geçerli bir değerlendirme döndürmedi. Tekrar dene.' }, 502);
     return reply({ report: { ...cleanReport(raw, part), model: r.model ?? MODEL, at: Math.floor(Date.now() / 1000) } });
   }

@@ -44,7 +44,8 @@ There is no build step, bundler, linter or test suite. `web/` is plain HTML/CSS/
 
 **Backend (`supabase/`)**
 - `migrations/`: tables, RLS, RPCs (sharing codes, history triggers, study board, messages, activity feed, user stats, reading tests). New migrations go in date-named files (`YYYYMMDD000000_name.sql`) and must be idempotent enough to run by hand.
-- `functions/kelime-ai/index.ts`: the only AI entry point. It calls Google Gemini first (`GEMINI_API_KEY`) and falls back to NVIDIA-hosted models (`NVIDIA_API_KEY`); both keys are Supabase secrets. It has a per-user daily limit. It switches on an `action` field: card generation by default, plus `essay`, `speaking`, `figure` (image reading), `ocr` and `reading-part`. The client never calls a model directly.
+- `functions/kelime-ai/index.ts`: the AI entry point for everything except FSP. It calls Google Gemini first (`GEMINI_API_KEY`) and falls back to NVIDIA-hosted models (`NVIDIA_API_KEY`); both keys are Supabase secrets. It has a per-user daily limit. It switches on an `action` field: card generation by default, plus `essay`, `speaking`, `figure` (image reading), `ocr` and `reading-part`. The client never calls a model directly.
+- `functions/fsp-ai/index.ts`: all FSP AI (patient, Oberarzt, evaluate, muster, case, answer, translate), on Gemini. Only `evaluate` can use OpenAI (`OPENAI_API_KEY`, `FSP_EVAL_MODEL`), and only for users with GPT permission. `fsp_eval_take` (SQL) picks the provider and counts the daily allowance (default: GPT off, Gemini 10); a failed evaluation gives the allowance back. Permissions live in `public.ai_limits` and are edited in the admin panel (`admin_access`, `admin_set_access`).
 
 **Legacy:** `app.py` and `ui/` are the old Windows-only pywebview app (no sync). Don't change them unless asked.
 

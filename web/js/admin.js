@@ -36,6 +36,10 @@ export function initAdmin(ctx) {
     renderRows();
   });
   C.main.addEventListener('change', (e) => {
+    if (e.target.name === 'ai_on' && e.target.form?.id === 'ad-access') {
+      e.target.form.querySelectorAll('fieldset').forEach((f) => { f.disabled = !e.target.checked; });
+      return;
+    }
     if (e.target.id !== 'ad-sort') return;
     A.sort = SORTS[e.target.value] ? e.target.value : 'seen';
     renderRows();
@@ -99,6 +103,7 @@ const head = (title, sub, extra = '') => `
   </header>`;
 
 const badges = (u) => `${u.is_admin ? '<span class="badge ad-b-admin">Admin</span>' : ''}${u.suspended ? '<span class="badge ad-b-off">Askıda</span>' : ''}`;
+const accessBadges = (a) => (!a ? '' : !a.ai_on ? '<span class="badge ad-b-off">YZ kapalı</span>' : a.gpt_on ? '<span class="badge ad-b-admin">GPT</span>' : '');
 const limitText = (n) => (n == null ? 'genel sınır' : n === 0 ? 'kapalı' : `günlük ${num(n)}`);
 
 /* ------------------------------------------------------------------ liste */
@@ -107,8 +112,11 @@ export async function showAdmin() {
   if (!A.ok) { C.showHome(); return; }
   A.user = null;
   setView('admin');
-  const users = await load(() => C.sync.adminUsers(DAYS));
-  if (!users) return;
+  const res = await load(() => Promise.all([C.sync.adminUsers(DAYS), C.sync.adminAccess()]));
+  if (!res) return;
+  const [users, access] = res;
+  const byId = new Map((access || []).map((a) => [a.id, a]));
+  for (const u of users) u.access = byId.get(u.id);
   A.users = users;
   const week = Date.now() - 7 * 86400_000;
   const tile = (name, value, sub) => `<div class="us-tile"><span class="muted">${name}</span><b>${value}</b><small>${sub}</small></div>`;
@@ -141,7 +149,7 @@ function renderRows() {
   box.innerHTML = list.map((u) => `
     <button class="ad-row ${u.suspended ? 'off' : ''}" data-ad="user" data-id="${esc(u.id)}">
       <span class="avatar">${initial(u)}</span>
-      <span class="ad-who"><b>${esc(label(u))}</b><small class="muted">${esc(u.email)}</small><span class="ad-badges">${badges(u)}</span></span>
+      <span class="ad-who"><b>${esc(label(u))}</b><small class="muted">${esc(u.email)}</small><span class="ad-badges">${badges(u)}${accessBadges(u.access)}</span></span>
       <span class="ad-cell"><small class="muted">Son görülme</small>${esc(ago(u.last_seen))}</span>
       <span class="ad-cell"><small class="muted">Son giriş</small>${esc(ago(u.last_sign_in_at))}</span>
       <span class="ad-cell"><small class="muted">Kayıt</small>${esc(ago(u.created_at))}</span>
@@ -158,9 +166,10 @@ async function showUser(id) {
   if (!A.ok) { C.showHome(); return; }
   A.user = id;
   setView('admin-user');
-  const res = await load(() => Promise.all([C.sync.adminUser(id, DAYS), C.sync.adminLog(id)]));
+  const res = await load(() => Promise.all([C.sync.adminUser(id, DAYS), C.sync.adminLog(id), C.sync.adminAccess(id)]));
   if (!res) return;
-  const [u, log] = res;
+  const [u, log, access] = res;
+  u.access = access?.[0];
   const days = u.days || [];
   const sum = (k) => days.reduce((a, d) => a + d[k], 0);
   const max = Math.max(...days.map((d) => d.seconds), 1);
@@ -190,15 +199,8 @@ async function showUser(id) {
           </ul>
         </section>
         <section class="panel">
-          <h3>Yapay zekâ sınırı</h3>
-          <p class="muted ad-note">Boş bırakırsan genel sınır geçerli olur. 0 yazarsan kapanır.</p>
-          <form class="ad-limits" id="ad-limits" novalidate>
-            <label>Kelime ve IELTS <input name="ai" type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="Genel sınır" value="${esc(u.ai_limit ?? '')}">
-              <small class="muted">24 saatte ${num(u.usage.ai_24h)} · 30 günde ${num(u.usage.ai_30d)} birim</small></label>
-            <label>FSP <input name="fsp" type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="Genel sınır" value="${esc(u.fsp_limit ?? '')}">
-              <small class="muted">24 saatte ${num(u.usage.fsp_24h)} · 30 günde ${num(u.usage.fsp_30d)} birim</small></label>
-            <button type="submit" class="primary">Sınırı kaydet</button>
-          </form>
+          <h3>Yapay zekâ izinleri</h3>
+          ${accessHtml(u)}
         </section>
         <section class="panel">
           <h3>Hesap durumu</h3>
@@ -224,8 +226,47 @@ async function showUser(id) {
   A.detail = u;
 }
 
+const EVAL_DEFAULT = 10; // fsp_eval_take'teki varsayılan günlük hak
+const ACCESS_NUMS = ['gpt', 'gemini', 'ai', 'fsp'];
+
+function accessHtml(u) {
+  const a = u.access;
+  if (!a) return '<p class="muted">Bu bölüm için 20270102000000_yz_izinleri.sql dosyasını Supabase SQL Editor’de çalıştır.</p>';
+  const sw = (name, on, title, sub) => `<label class="ad-switch"><input type="checkbox" role="switch" name="${name}" ${on ? 'checked' : ''}><span><b>${title}</b><small class="muted">${sub}</small></span></label>`;
+  const daily = (name, aria, ph) => `<input name="${name}" type="number" inputmode="numeric" min="0" max="100000" step="1" aria-label="${aria}" placeholder="${ph}" value="${esc(a[name] ?? '')}">`;
+  return `
+    <form class="ad-access" id="ad-access" novalidate>
+      ${sw('ai_on', a.ai_on, 'Yapay zekâ', 'Kapatırsan kelime, IELTS ve FSP yapay zekâsının tamamı kapanır.')}
+      <fieldset ${a.ai_on ? '' : 'disabled'}>
+        <legend>FSP değerlendirmesi <small class="muted">günlük hak</small></legend>
+        <div class="ad-perm">${sw('gpt_on', a.gpt_on, 'GPT', `ücretli · 24 saatte ${num(a.gpt_24h)} kullandı`)}${daily('gpt', 'GPT günlük değerlendirme hakkı', EVAL_DEFAULT)}</div>
+        <div class="ad-perm">${sw('gemini_on', a.gemini_on, 'Gemini', `24 saatte ${num(a.gemini_24h)} kullandı`)}${daily('gemini', 'Gemini günlük değerlendirme hakkı', EVAL_DEFAULT)}</div>
+        <p class="muted ad-note">İkisi de açıksa önce GPT hakkı kullanılır, bitince Gemini’ye geçilir.</p>
+      </fieldset>
+      <fieldset ${a.ai_on ? '' : 'disabled'}>
+        <legend>Diğer yapay zekâ <small class="muted">günlük birim</small></legend>
+        <label class="ad-perm"><span><b>Kelime ve IELTS</b><small class="muted">24 saatte ${num(u.usage.ai_24h)} · 30 günde ${num(u.usage.ai_30d)} birim</small></span>${daily('ai', 'Kelime ve IELTS günlük birim', 'Genel')}</label>
+        <label class="ad-perm"><span><b>FSP konuşma ve araçlar</b><small class="muted">24 saatte ${num(a.fsp_24h)} birim · 0 yazarsan değerlendirme de kapanır</small></span>${daily('fsp', 'FSP günlük birim', 'Genel')}</label>
+        <p class="muted ad-note">Boş bırakırsan varsayılan geçerli olur.</p>
+      </fieldset>
+      <button type="submit" class="primary">İzinleri kaydet</button>
+    </form>`;
+}
+
+const evalText = (on, n) => (on ? `günde ${num(n ?? EVAL_DEFAULT)}` : 'kapalı');
+/** Önceki duruma göre değişenleri yazar. */
+function accessDiff(n, o) {
+  const out = [];
+  if (n.ai_on !== o.ai_on) out.push(`yapay zekâ ${n.ai_on ? 'açık' : 'kapalı'}`);
+  if (n.gpt_on !== o.gpt_on || n.gpt !== o.gpt) out.push(`GPT değerlendirmesi ${evalText(n.gpt_on, n.gpt)}`);
+  if (n.gemini_on !== o.gemini_on || n.gemini !== o.gemini) out.push(`Gemini değerlendirmesi ${evalText(n.gemini_on, n.gemini)}`);
+  if (n.ai !== o.ai) out.push(`kelime ve IELTS ${limitText(n.ai)}`);
+  if (n.fsp !== o.fsp) out.push(`FSP konuşma ${limitText(n.fsp)}`);
+  return out.join(', ');
+}
+
 async function onSubmit(ev) {
-  const form = ev.target.closest('#ad-limits');
+  const form = ev.target.closest('#ad-access');
   if (!form || !inAdmin()) return;
   ev.preventDefault();
   const u = A.detail;
@@ -234,14 +275,17 @@ async function onSubmit(ev) {
     const s = el.value.trim();
     return s === '' ? null : Number(s);
   };
-  const ai = read(form.elements.ai), fsp = read(form.elements.fsp);
-  if ([ai, fsp].some((n) => n !== null && !(Number.isInteger(n) && n >= 0 && n <= 100000))) {
+  const next = {};
+  for (const k of ['ai_on', 'gpt_on', 'gemini_on']) next[k] = form.elements[k].checked;
+  for (const k of ACCESS_NUMS) next[k] = read(form.elements[k]);
+  if (ACCESS_NUMS.map((k) => next[k]).some((n) => n !== null && !(Number.isInteger(n) && n >= 0 && n <= 100000))) {
     C.toast('Sınır 0 ile 100000 arasında tam sayı olmalı.', 'error');
     return;
   }
-  if (ai === u.ai_limit && fsp === u.fsp_limit) { C.toast('Değişiklik yok.'); return; }
-  const yes = await C.confirmBox(`${label(u)} için yeni sınır: kelime ve IELTS ${limitText(ai)}, FSP ${limitText(fsp)}.`, { title: 'Sınır değişsin mi?', ok: 'Kaydet' });
-  if (yes) await act(() => C.sync.adminSetLimits(u.id, ai, fsp), 'Sınır kaydedildi.', u.id);
+  const diff = accessDiff(next, u.access);
+  if (!diff) { C.toast('Değişiklik yok.'); return; }
+  const yes = await C.confirmBox(`${label(u)}: ${diff}.`, { title: 'İzinler değişsin mi?', ok: 'Kaydet' });
+  if (yes) await act(() => C.sync.adminSetAccess(u.id, next), 'İzinler kaydedildi.', u.id);
 }
 
 function suspendBox(u) {
@@ -273,6 +317,7 @@ async function act(fn, done, id) {
 function logText(x) {
   if (x.action === 'suspend') return `askıya aldı${x.detail.reason ? `: “${esc(x.detail.reason)}”` : ''}`;
   if (x.action === 'unsuspend') return 'hesabını geri açtı';
+  if (x.action === 'access') return `yapay zekâ izinlerini değiştirdi: ${esc(accessDiff(x.detail.new, x.detail.old))}`;
   return `yapay zekâ sınırını değiştirdi: kelime ve IELTS ${limitText(x.detail.ai)}, FSP ${limitText(x.detail.fsp)}`;
 }
 const logHtml = (log, withTarget = true) => (log.length

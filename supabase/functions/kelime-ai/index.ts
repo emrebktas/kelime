@@ -107,14 +107,16 @@ function parseModelJson(text: string): Record<string, unknown>[] {
   return data.cards;
 }
 
-/** Kişiye özel günlük sınır (admin panelinden): satır yoksa ya da SQL henüz çalışmadıysa genel sınır; okunamazsa null. */
+/** Kişiye özel günlük sınır (admin panelinden): satır yoksa ya da SQL henüz çalışmadıysa genel sınır; izin kapalıysa 0; okunamazsa null. */
 async function dailyLimit(admin: SupabaseClient, userId: string): Promise<number | null> {
-  const { data, error } = await admin.from('ai_limits').select('ai_daily').eq('user_id', userId).maybeSingle();
+  // '*': izin sütunları (ai_on) henüz eklenmemişse de çalışır
+  const { data, error } = await admin.from('ai_limits').select('*').eq('user_id', userId).maybeSingle();
   if (error) {
     if (['PGRST205', '42P01'].includes(error.code)) return DAILY_LIMIT; // tablo yok
     console.error('ai_limits', error);
     return null;
   }
+  if (data?.ai_on === false) return 0;
   return (data?.ai_daily as number | null | undefined) ?? DAILY_LIMIT;
 }
 
@@ -150,6 +152,7 @@ Deno.serve(async (req) => {
     const used = (usage ?? []).reduce((a, r) => a + (r.words as number), 0);
     const limit = await dailyLimit(admin, userId);
     if (limit === null) return reply({ error: 'Kullanım bilgisi okunamadı.' }, 500);
+    if (limit === 0) return reply({ error: 'Yapay zekâ erişimin kapalı. Açılması için yöneticiye yaz.' }, 403);
     if (used + units > limit) {
       return reply({ error: 'Günlük yapay zekâ sınırına ulaştın. Yarın tekrar dene.' }, 429);
     }

@@ -28,9 +28,24 @@
 .ad-counts li:last-child, .ad-list li:last-child { border-bottom: none; }
 .ad-counts b { font-variant-numeric: tabular-nums; }
 .ad-list li .muted { font-size: var(--fs-sm); }
-.ad-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }
-.ad-limits label { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-sm); }
-.ad-limits button { justify-self: start; grid-column: 1 / -1; }
+.ad-access { display: flex; flex-direction: column; gap: var(--sp-3); align-items: stretch; }
+.ad-access fieldset { border: none; border-top: 1px solid var(--border); margin: 0; padding: var(--sp-3) 0 0; min-width: 0; }
+.ad-access fieldset:disabled { opacity: .5; }
+.ad-access legend { float: left; width: 100%; padding: 0; margin-bottom: var(--sp-2); font-weight: 600; font-size: var(--fs-sm); }
+.ad-access legend small { font-weight: 400; }
+.ad-access .ad-note { clear: both; margin: var(--sp-2) 0 0; }
+.ad-perm { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; font-size: var(--fs-sm); }
+.ad-perm input[type=number] { width: 100%; margin: 0; }
+.ad-perm span, .ad-switch span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ad-perm b, .ad-switch b { font-weight: 500; }
+.ad-switch { display: flex; align-items: center; gap: var(--sp-3); margin: 0; font-size: var(--fs-sm); cursor: pointer; }
+.ad-switch input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 36px; height: 20px; min-height: 0; margin: 0; padding: 0; border: none;
+  border-radius: var(--r-full); background: var(--border-strong); cursor: pointer; transition: background .15s; }
+.ad-switch input[type=checkbox]::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: var(--r-full); background: var(--panel); transition: transform .15s; }
+.ad-switch input[type=checkbox]:checked { background: var(--sage); }
+.ad-switch input[type=checkbox]:checked::after { transform: translateX(16px); }
+.ad-switch input[type=checkbox]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ad-access button { align-self: flex-start; }
 
 @media (max-width: 900px) {
   .ad-row { grid-template-columns: 36px repeat(3, minmax(0, 1fr)); }

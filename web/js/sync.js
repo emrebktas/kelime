@@ -637,7 +637,16 @@ export const adminUser = (id, days) => adminRpc('admin_user', {
 });
 export const adminLog = (id = null) => adminRpc('admin_log_list', { p_user: id });
 export const adminSuspend = (id, suspend, reason = '') => adminRpc('admin_suspend', { p_user: id, p_suspend: suspend, p_reason: reason });
-export const adminSetLimits = (id, ai, fsp) => adminRpc('admin_set_limits', { p_user: id, p_ai: ai, p_fsp: fsp });
+/** Yapay zekâ izinleri (id boşsa herkes). İzin SQL'i henüz çalıştırılmadıysa null. */
+export async function adminAccess(id = null) {
+  try { return await adminRpc('admin_access', { p_user: id }); } catch (e) {
+    if (e.missing) return null;
+    throw e;
+  }
+}
+export const adminSetAccess = (id, a) => adminRpc('admin_set_access', {
+  p_user: id, p_ai_on: a.ai_on, p_ai: a.ai, p_fsp: a.fsp, p_gpt_on: a.gpt_on, p_gpt: a.gpt, p_gemini_on: a.gemini_on, p_gemini: a.gemini,
+});
 
 /* ------------------------------------------------------------------ paylaşım ve geçmiş */
 
