@@ -1,7 +1,7 @@
 {
   "level": "C1",
   "title": "İleri",
-  "intro": "Akademik ve mesleki metinlerin dili: <b>isimleştirme (Nominalstil), genişletilmiş sıfat-fiiller, öznel modal fiiller, ileri bağlaçlar, değişken önekli fiiller</b> ve “es”in görevleri. Goethe-Zertifikat C1, TestDaF ve DSH’de beklenen yapılar.",
+  "intro": "Akademik ve mesleki metinlerin dili: <b>isimleştirme (Nominalstil) ve dönüştürmeler, genişletilmiş sıfat-fiiller, öznel modal fiiller, modal yerine geçen yapılar, ileri bağlaçlar, gönderme araçları, değişken önekli fiiller</b> ve bilimsel üslup.",
   "sources": [
     { "n": "Goethe-Institut – Goethe-Zertifikat C1", "u": "https://www.goethe.de/ins/de/de/prf/gzc1.cfm" },
     { "n": "Schubert-Verlag – Erkundungen C1 Online-Übungen", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_erkund_uebungen_index.htm" },
@@ -10,6 +10,7 @@
   "topics": [
     {
       "id": "c1-nominal",
+      "group": "Yoğun isim öbeği",
       "title": "İsimleştirme ve fiilleştirme",
       "de": "Nominalisierung ↔ Verbalisierung: Nominalstil und Verbalstil",
       "summary": "Bilimsel ve resmî metinler <b>isim</b> ağırlıklıdır (<i>nach der Ankunft des Zuges</i>), konuşma dili <b>fiil</b> ağırlıklı (<i>nachdem der Zug angekommen war</i>). C1’de iki yönde dönüşüm beklenir.",
@@ -38,7 +39,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["<b>Bei</b> Nichtbeachtung der Vorschriften droht ein Bußgeld.", "Kurallara uyulmaması hâlinde para cezası uygulanır."],
           ["<b>Nach</b> Abschluss des Studiums ging sie ins Ausland.", "Okulu bitirdikten sonra yurt dışına gitti."],
-          ["<b>Aufgrund</b> der gestiegenen Nachfrage wurden die Preise erhöht.", "Artan talep nedeniyle fiyatlar yükseltildi."]
+          ["<b>Aufgrund</b> der gestiegenen Nachfrage wurden die Preise erhöht.", "Artan talep nedeniyle fiyatlar yükseltildi."],
+          ["<b>Vor der Abreise</b> müssen alle Rechnungen bezahlt werden.", "Ayrılıştan önce tüm faturalar ödenmelidir."],
+          ["<b>Trotz intensiver Suche</b> blieb das Kind verschwunden.", "Yoğun aramaya rağmen çocuk bulunamadı."],
+          ["<b>Durch die Senkung</b> der Steuern soll die Wirtschaft wachsen.", "Vergilerin düşürülmesiyle ekonominin büyümesi bekleniyor."],
+          ["<b>Seit ihrem Umzug</b> arbeitet sie von zu Hause.", "Taşındığından beri evden çalışıyor."],
+          ["<b>Zur Lösung</b> des Problems wurde eine Kommission gegründet.", "Sorunun çözümü için bir komisyon kuruldu."],
+          ["<b>Im Falle einer Absage</b> wird das Geld erstattet.", "İptal durumunda para iade edilir."],
+          ["<b>Die Zunahme</b> des Verkehrs belastet die Anwohner.", "Trafiğin artması sakinleri yoruyor."],
+          ["<b>Ohne Kenntnis</b> der Sprache ist es schwer.", "Dili bilmeden zor."]
         ] }
       ],
       "mistakes": [
@@ -48,7 +57,7 @@
       ],
       "exercises": [
         { "t": "choice", "q": "Nachdem er das Studium beendet hatte, … → ___ Beendigung des Studiums …", "o": ["Nach", "Nachdem", "Seit"], "a": "Nach", "x": "nachdem → nach + Dativ." },
-        { "t": "choice", "q": "Weil die Kosten steigen, … → Wegen ___ Kosten …", "o": ["steigender", "der steigenden", "den steigenden"], "a": "der steigenden", "x": "wegen + Gen. çoğul: der steigenden Kosten." },
+        { "t": "choice", "q": "Weil die Kosten steigen, … → Wegen ___ Kosten …", "o": ["die steigenden", "der steigenden", "den steigenden"], "a": "der steigenden", "x": "wegen + Gen. çoğul: der steigenden Kosten." },
         { "t": "gap", "q": "Obwohl er sich bemühte, … → ___ seiner Bemühungen …", "a": ["Trotz"], "x": "obwohl → trotz + Gen." },
         { "t": "choice", "q": "Wenn man das Gerät richtig benutzt, … → ___ richtiger Benutzung …", "o": ["Bei", "Mit", "Wenn"], "a": "Bei", "x": "Koşul → bei." },
         { "t": "choice", "q": "Indem man regelmäßig trainiert, … → ___ regelmäßiges Training …", "o": ["Durch", "Mit", "Bei"], "a": "Durch", "x": "Yöntem → durch + Akk." },
@@ -56,7 +65,14 @@
         { "t": "choice", "q": "die Firma entwickelt ein Produkt → die ___ eines Produkts durch die Firma", "o": ["Entwicklung", "Entwickeln", "Entwicklungs"], "a": "Entwicklung", "x": "entwickeln → die Entwicklung." },
         { "t": "choice", "q": "Während der Verhandlungen … → Verbalstil:", "o": ["Während verhandelt wurde, …", "Während der verhandelt, …", "Während dass man verhandelte, …"], "a": "Während verhandelt wurde, …", "x": "Öznesiz pasif yan cümle." },
         { "t": "gap", "q": "Um die Umwelt zu schützen, … → Zum ___ der Umwelt …", "a": ["Schutz"], "x": "schützen → der Schutz; zu + dem = zum." },
-        { "t": "choice", "q": "Die Preise stiegen stark. → der ___ Anstieg der Preise", "o": ["starke", "stark", "starken"], "a": "starke", "x": "Zarf → sıfat: der starke Anstieg." }
+        { "t": "choice", "q": "Die Preise stiegen stark. → der ___ Anstieg der Preise", "o": ["starke", "stark", "starken"], "a": "starke", "x": "Zarf → sıfat: der starke Anstieg." },
+        { "t": "choice", "q": "Weil er krank war, … → ___ seiner Krankheit …", "o": ["Trotz", "Bei", "Durch", "Wegen"], "a": "Wegen", "x": "Neden (weil) → wegen + Genitiv." },
+        { "t": "gap", "q": "Seitdem er angekommen ist, … → Seit seiner ___ …", "a": ["Ankunft"], "x": "ankommen → die Ankunft." },
+        { "t": "choice", "q": "Als sie geboren wurde, … → ___ ihrer Geburt …", "o": ["Seit", "Durch", "Bei", "Trotz"], "a": "Bei", "x": "als (tek an) → bei + Dativ." },
+        { "t": "choice", "q": "Der Umsatz ist gesunken. → ___", "o": ["das Gesunkene des Umsatz", "das Sinken des Umsatzes", "die Senkung vom Umsatz durch sinken", "der Umsatz der Sinkung"], "a": "das Sinken des Umsatzes", "x": "sinken (geçişsiz) → das Sinken; die Senkung geçişli senken’den gelir." },
+        { "t": "gap", "q": "Das Parlament beschließt das Gesetz. → der ___ des Gesetzes durch das Parlament", "a": ["Beschluss"], "x": "beschließen → der Beschluss." },
+        { "t": "choice", "q": "Nominal → verbal: „Nach langer Diskussion einigten sie sich.“", "o": ["Nachdem sie lange diskutiert hatten, einigten sie sich.", "Bevor sie lange diskutierten, einigten sie sich.", "Obwohl sie lange diskutierten, einigten sie sich.", "Indem sie lange diskutierten, einigten sie sich."], "a": "Nachdem sie lange diskutiert hatten, einigten sie sich.", "x": "nach → nachdem + Plusquamperfekt." },
+        { "t": "order", "q": "Obwohl es regnete, … → (“Trotz” ile isimleştir)", "w": ["trotz", "des", "Regens"], "a": "Trotz des Regens", "x": "trotz + Genitiv." }
       ],
       "links": [
         { "n": "Schubert – Nominalisierungen 1", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_nominalisierung1.htm" },
@@ -64,7 +80,76 @@
       ]
     },
     {
+      "id": "c1-umformung",
+      "group": "Yoğun isim öbeği",
+      "title": "Aynı ilişki, üç yol",
+      "de": "Umformungen: verbal (Nebensatz) – adverbial – nominal (Präposition)",
+      "summary": "C1’de aynı mantıksal ilişkiyi <b>bağlaç + cümle</b>, <b>zarf</b> ve <b>edat + isim</b> ile kurabilmen beklenir.",
+      "blocks": [
+        { "type": "table", "h": "Dönüşüm tablosu", "head": ["İlişki", "Yan cümle", "Zarf", "Edat + isim"], "rows": [
+          ["neden", "weil, da", "deshalb, daher", "<b>wegen, aufgrund</b> + Gen."],
+          ["karşıtlık", "obwohl", "trotzdem, dennoch", "<b>trotz, ungeachtet</b> + Gen."],
+          ["amaç", "damit, um … zu", "dafür, dazu", "<b>zu</b> + Dat., <b>zwecks</b> + Gen."],
+          ["koşul", "wenn, falls", "sonst, andernfalls", "<b>bei</b> + Dat., <b>im Falle</b> + Gen."],
+          ["zaman: önce", "bevor", "vorher, zuvor", "<b>vor</b> + Dat."],
+          ["zaman: sonra", "nachdem", "danach, anschließend", "<b>nach</b> + Dat."],
+          ["zaman: sırasında", "während", "währenddessen", "<b>während</b> + Gen., <b>bei</b> + Dat."],
+          ["araç", "indem", "dadurch, damit", "<b>durch</b> + Akk., <b>mittels</b> + Gen."],
+          ["sonuç", "sodass", "folglich, infolgedessen", "<b>infolge</b> + Gen."],
+          ["yerine", "(an)statt … zu", "stattdessen", "<b>statt</b> + Gen."]
+        ] },
+        { "type": "table", "h": "Bir örnek, üç biçim", "head": ["Yol", "Cümle"], "rows": [
+          ["verbal", "<b>Obwohl</b> es stark <b>regnete</b>, fand das Spiel statt."],
+          ["adverbial", "Es regnete stark. <b>Trotzdem</b> fand das Spiel statt."],
+          ["nominal", "<b>Trotz</b> des starken <b>Regens</b> fand das Spiel statt."]
+        ] },
+        { "type": "list", "h": "İsimleştirirken yapılacaklar", "items": [
+          "fiil → isim: ankommen → <b>die Ankunft</b>",
+          "özne/nesne → Genitiv: Der Zug kommt an → die Ankunft <b>des Zuges</b>",
+          "zarf → sıfat: es regnet <b>stark</b> → der <b>starke</b> Regen",
+          "zamir → iyelik: <b>er</b> reist ab → <b>seine</b> Abreise",
+          "edatlı tümleç kalır: er hofft <b>auf</b> … → seine Hoffnung <b>auf</b> …"
+        ] },
+        { "type": "tip", "h": "Hangi üslup nerede?", "text": "Konuşma ve mektup: cümleli yol. Rapor, bilimsel metin, başlık: isimli yol. Her cümleyi isimleştirme; metin ağırlaşır." },
+        { "type": "tr", "text": "Türkçede de aynı yollar var: “Yağmur yağ<b>dığı hâlde</b>” – “Yağmur yağıyordu, <b>yine de</b>” – “Yağmur<b>a rağmen</b>”. Dönüştürürken önce Türkçede yapıp ilişkiyi adlandırman işe yarar." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["<b>Nach der Ankunft</b> des Zuges stiegen alle aus.", "Tren vardıktan sonra herkes indi."],
+          ["<b>Nachdem</b> der Zug <b>angekommen war</b>, stiegen alle aus.", "Tren varınca herkes indi."],
+          ["<b>Zur Verbesserung</b> der Qualität wurden neue Geräte gekauft.", "Kaliteyi artırmak için yeni cihazlar alındı."],
+          ["<b>Durch regelmäßiges Üben</b> wird man sicherer.", "Düzenli alıştırmayla insan daha emin olur."],
+          ["<b>Infolge</b> des Unfalls kam es zu Staus.", "Kaza sonucunda trafik sıkıştı."],
+          ["<b>Bei genauerer Betrachtung</b> fallen Fehler auf.", "Daha yakından bakınca hatalar göze çarpıyor."],
+          ["<b>Vor seiner Abreise</b> verabschiedete er sich.", "Gitmeden önce vedalaştı."],
+          ["<b>Aufgrund</b> fehlender Daten ist kein Urteil möglich.", "Veri eksikliğinden ötürü bir yargıya varılamaz."]
+        ] }
+      ],
+      "mistakes": [
+        ["Trotz es regnete, …", "Obwohl es regnete, … / Trotz des Regens …", "Edat + isim; bağlaç + cümle."],
+        ["Nach er ankam, …", "Nachdem er angekommen war, … / Nach seiner Ankunft …", "nach edattır."],
+        ["Während dem Essen (yazı dili)", "Während des Essens", "während + Genitiv."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "„Weil die Kosten stiegen, …“ =", "o": ["Wegen der gestiegenen Kosten …", "Trotz der gestiegenen Kosten …", "Statt der gestiegenen Kosten …", "Bei den gestiegenen Kosten …"], "a": "Wegen der gestiegenen Kosten …", "x": "Neden → wegen." },
+        { "t": "choice", "q": "„Obwohl er krank war, …“ =", "o": ["Nach seiner Krankheit …", "Wegen seiner Krankheit …", "Infolge seiner Krankheit …", "Trotz seiner Krankheit …"], "a": "Trotz seiner Krankheit …", "x": "Karşıtlık → trotz." },
+        { "t": "choice", "q": "„Wenn es brennt, …“ =", "o": ["Trotz eines Brandes …", "Vor einem Brand …", "Bei einem Brand …", "Durch einen Brand …"], "a": "Bei einem Brand …", "x": "Koşul → bei." },
+        { "t": "choice", "q": "„Um die Umwelt zu schützen, …“ =", "o": ["Durch den Schutz der Umwelt …", "Zum Schutz der Umwelt …", "Beim Schutz der Umwelt …", "Nach dem Schutz der Umwelt …"], "a": "Zum Schutz der Umwelt …", "x": "Amaç → zu + Dativ." },
+        { "t": "choice", "q": "„Bevor sie heiratete, …“ =", "o": ["Seit ihrer Heirat …", "Vor ihrer Heirat …", "Nach ihrer Heirat …", "Während ihrer Heirat …"], "a": "Vor ihrer Heirat …", "x": "bevor → vor." },
+        { "t": "choice", "q": "„Indem man Energie spart, …“ =", "o": ["Durch das Sparen von Energie …", "Statt des Sparens von Energie …", "Vor dem Sparen von Energie …", "Trotz des Sparens von Energie …"], "a": "Durch das Sparen von Energie …", "x": "Araç → durch." },
+        { "t": "gap", "q": "Nachdem das Spiel beendet war, … = ___ dem Ende des Spiels …", "a": ["Nach"], "x": "nachdem → nach + Dativ." },
+        { "t": "gap", "q": "Er war müde. Trotzdem arbeitete er. = ___ er müde war, arbeitete er.", "a": ["Obwohl", "Obgleich", "Obschon", "Wenngleich"], "x": "trotzdem → obwohl." },
+        { "t": "choice", "q": "„weil er plötzlich abreiste“ → wegen ___", "o": ["seiner plötzlich Abreise", "plötzlich seiner Abreise", "ihm plötzlicher Abreise", "seiner plötzlichen Abreise"], "a": "seiner plötzlichen Abreise", "x": "Zamir → iyelik, zarf → sıfat." },
+        { "t": "choice", "q": "Hangi isim „entscheiden“ fiilinin karşılığıdır?", "o": ["der Unterschied", "die Scheidung", "die Entscheidung", "der Bescheid"], "a": "die Entscheidung", "x": "entscheiden → die Entscheidung." },
+        { "t": "order", "q": "“Trotz” ile başla:", "w": ["trotz", "aller", "Warnungen", "fuhr", "er", "los"], "a": "Trotz aller Warnungen fuhr er los.", "x": "trotz + Genitiv: aller Warnungen." }
+      ],
+      "links": [
+        { "n": "grammis – Nebensätze", "u": "https://grammis.ids-mannheim.de/systematische-grammatik/1943" },
+        { "n": "grammis – Nominalphrasen", "u": "https://grammis.ids-mannheim.de/systematische-grammatik/1469" },
+        { "n": "Schubert – Satzbau (ileri)", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_satzbau1.htm" }
+      ]
+    },
+    {
       "id": "c1-partizipattr",
+      "group": "Yoğun isim öbeği",
       "title": "Genişletilmiş sıfat-fiil yapıları",
       "de": "Erweiterte Partizipialattribute · Gerundivum (zu + Partizip I)",
       "summary": "Bir ilgi cümlesini isim öbeğine sıkıştırmak: <i>die <b>von der Regierung geplante</b> Reform</i> (hükümetin planladığı reform). Gazete ve bilim dilinin temel yapısıdır.",
@@ -87,7 +172,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["Die <b>im letzten Jahr deutlich gestiegenen</b> Mieten belasten viele Familien.", "Geçen yıl belirgin şekilde artan kiralar birçok aileye yük oluyor."],
           ["Das ist ein <b>nicht zu unterschätzendes</b> Risiko.", "Bu, hafife alınmaması gereken bir risk."],
-          ["Die <b>auf dem Bahnsteig wartenden</b> Fahrgäste wurden informiert.", "Perondaki bekleyen yolcular bilgilendirildi."]
+          ["Die <b>auf dem Bahnsteig wartenden</b> Fahrgäste wurden informiert.", "Perondaki bekleyen yolcular bilgilendirildi."],
+          ["Der <b>gestern von der Polizei festgenommene</b> Mann schweigt.", "Dün polisçe gözaltına alınan adam susuyor."],
+          ["Die <b>in diesem Kapitel behandelten</b> Themen sind prüfungsrelevant.", "Bu bölümde işlenen konular sınava dahil."],
+          ["Ein <b>laut bellender</b> Hund weckte uns.", "Yüksek sesle havlayan bir köpek bizi uyandırdı."],
+          ["Die <b>zu erledigenden</b> Aufgaben stehen auf der Liste.", "Yapılacak işler listede."],
+          ["Das <b>seit Jahren leer stehende</b> Gebäude wird abgerissen.", "Yıllardır boş duran bina yıkılıyor."],
+          ["Die <b>aus Syrien stammende</b> Ärztin leitet die Klinik.", "Suriye kökenli doktor kliniği yönetiyor."],
+          ["Ein <b>schwer zu lösender</b> Konflikt.", "Çözülmesi zor bir çatışma."],
+          ["Die <b>auf Kredit gekaufte</b> Ware muss bezahlt werden.", "Krediyle alınan malın ödenmesi gerekiyor."]
         ] }
       ],
       "mistakes": [
@@ -104,7 +197,13 @@
         { "t": "choice", "q": "Das ist eine kaum ___ Behauptung. (kanıtlanabilir)", "o": ["zu beweisende", "bewiesene", "beweisende"], "a": "zu beweisende", "x": "-abilir → zu + PI." },
         { "t": "choice", "q": "die seit langem geforderte Reform = die Reform, …", "o": ["die seit langem fordert", "die seit langem gefordert wird", "die seit langem zu fordern ist"], "a": "die seit langem gefordert wird", "x": "PII → pasif ilgi cümlesi." },
         { "t": "gap", "q": "Die ständig ___ Zahl der Touristen ist ein Problem. (wachsen, PI)", "a": ["wachsende"], "x": "Süren süreç → PI + -e." },
-        { "t": "choice", "q": "die Frau, die eingeschlafen ist → die ___ Frau", "o": ["eingeschlafene", "einschlafende", "geschlafene"], "a": "eingeschlafene", "x": "einschlafen (sein) → PII sıfat olur." }
+        { "t": "choice", "q": "die Frau, die eingeschlafen ist → die ___ Frau", "o": ["eingeschlafene", "einschlafende", "geschlafene"], "a": "eingeschlafene", "x": "einschlafen (sein) → PII sıfat olur." },
+        { "t": "choice", "q": "die Zahl, die ständig steigt → die ständig ___ Zahl", "o": ["steigenden", "zu steigende", "gestiegene", "steigende"], "a": "steigende", "x": "Sürüyor → Partizip I." },
+        { "t": "gap", "q": "die Regeln, die beachtet werden müssen → die zu ___ Regeln", "a": ["beachtenden"], "x": "Gerundivum: zu + Partizip I + -en." },
+        { "t": "choice", "q": "das Haus, das im Krieg zerstört wurde → ___", "o": ["das im Krieg zerstörende Haus", "das zerstörte im Krieg Haus", "das im Krieg zerstörte Haus", "das Haus im Krieg zerstörte"], "a": "das im Krieg zerstörte Haus", "x": "Ekler artikel ile Partizip arasına girer." },
+        { "t": "choice", "q": "„die anzuwendende Methode“ =", "o": ["die Methode, die angewendet hat", "die Methode, die angewendet werden muss", "die Methode, die etwas anwendet", "die Methode, die angewendet wurde"], "a": "die Methode, die angewendet werden muss", "x": "Gerundivum = gereklilik/olanak." },
+        { "t": "gap", "q": "Eltern, die arbeiten → ___ Eltern", "a": ["arbeitende"], "x": "Partizip I, artikelsiz çoğul → -e." },
+        { "t": "order", "q": "die Studie, die in Bonn durchgeführt wurde →", "w": ["die", "in", "Bonn", "durchgeführte", "Studie"], "a": "die in Bonn durchgeführte Studie", "x": "Artikel + yer + Partizip II + isim." }
       ],
       "links": [
         { "n": "Schubert – Partizipialattribute", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_attribute1.htm" },
@@ -112,7 +211,134 @@
       ]
     },
     {
+      "id": "c1-apposition",
+      "group": "Yoğun isim öbeği",
+      "title": "Ek açıklama ve Genitiv zinciri",
+      "de": "Apposition, lockerer Zusatz, Genitivketten und ihre Auflösung",
+      "summary": "İsmin yanına virgülle eklenen açıklama (<b>Apposition</b>) normalde ismiyle <b>aynı hâl</b>de durur.",
+      "blocks": [
+        { "type": "table", "h": "Hâl uyumu", "head": ["Hâl", "Örnek"], "rows": [
+          ["Nom.", "Herr Kaya, <b>der neue Direktor</b>, begrüßt uns."],
+          ["Akk.", "Ich kenne Herrn Kaya, <b>den neuen Direktor</b>."],
+          ["Dat.", "mit Herrn Kaya, <b>dem neuen Direktor</b>"],
+          ["Gen.", "die Rede Herrn Kayas, <b>des neuen Direktors</b>"]
+        ], "note": "Açıklama iki yandan virgüllenir." },
+        { "type": "table", "h": "als-öbeği ve unvan", "head": ["Yapı", "Örnek"], "rows": [
+          ["<b>als</b> + aynı hâl", "Ihm <b>als erfahrenem Arzt</b> vertraue ich."],
+          ["<b>wie</b> + aynı hâl", "mit Kollegen <b>wie dir</b>"],
+          ["unvan + ad (virgülsüz)", "<b>Professor</b> Yıldız, <b>Bundeskanzler</b> Brandt"],
+          ["ölçü + madde", "ein Glas <b>Wasser</b>, zwei Kilo <b>Äpfel</b>"],
+          ["tarih", "am Montag, <b>dem / den</b> 5. Mai"]
+        ] },
+        { "type": "table", "h": "Genitiv zincirini çöz", "head": ["Ağır", "Okunur"], "rows": [
+          ["die Kosten <b>der</b> Renovierung <b>des</b> Daches <b>des</b> Hauses", "die Kosten <b>für</b> die Renovierung des Hausdaches"],
+          ["das Ergebnis <b>der</b> Prüfung <b>der</b> Unterlagen", "was die Prüfung der Unterlagen ergab"]
+        ] },
+        { "type": "tip", "h": "En çok iki Genitiv", "text": "Üst üste iki Genitiv’den sonra cümle zor okunur. Çözümler: bileşik isim (Hausdach), edat (für, von, an), ilgi cümlesi." },
+        { "type": "tip", "h": "Özel adların Genitiv’i", "text": "Artikelsiz ad -s alır ve öne gelebilir: <b>Goethes</b> Werke. Ad s/ß/x/z ile biterse kesme: <b>Hans’</b> Auto, <b>Grass’</b> Romane. Artikel varsa çoğu kez eksiz: die Werke <b>des jungen Goethe</b>." },
+        { "type": "tr", "text": "Türkçede açıklamaya hâl eki <b>gelmez</b>: “yeni müdür Kaya <b>Bey’le</b>”. Almancada açıklama da hâl taşır: <i>mit Herrn Kaya, <b>dem</b> neuen Direktor</i>. Türkçe tamlama zinciri (“evin çatısının tadilatının masrafları”) Almancada bölünmelidir." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Wien, <b>die Hauptstadt Österreichs</b>, liegt an der Donau.", "Avusturya’nın başkenti Viyana, Tuna kıyısındadır."],
+          ["Wir treffen uns mit Frau Berger, <b>der Leiterin</b> der Abteilung.", "Bölüm başkanı Bayan Berger ile buluşuyoruz."],
+          ["Er sprach über seinen Bruder, <b>einen bekannten Maler</b>.", "Ünlü bir ressam olan kardeşinden söz etti."],
+          ["Das ist das Haus meines Onkels, <b>eines Architekten</b>.", "Bu, mimar olan dayımın evi."],
+          ["<b>Als Kind</b> wohnte ich auf dem Land.", "Çocukken köyde yaşardım."],
+          ["Für mich <b>als Anfänger</b> ist das zu schwer.", "Yeni başlayan biri olarak benim için çok zor."],
+          ["Die Sitzung findet am Freitag, <b>dem 12. Juni</b>, statt.", "Toplantı 12 Haziran Cuma günü yapılacak."],
+          ["Ich habe <b>Julias</b> Nummer verloren.", "Julia’nın numarasını kaybettim."]
+        ] }
+      ],
+      "mistakes": [
+        ["mit Herrn Kaya, der neue Direktor", "mit Herrn Kaya, dem neuen Direktor", "Aynı hâl."],
+        ["Julia’s Auto", "Julias Auto", "Genitiv -s’den önce kural olarak kesme yok."],
+        ["zwei Kilo von Äpfeln", "zwei Kilo Äpfel", "Ölçüden sonra von yok."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Ich danke Herrn Wolf, ___ Trainer.", "o": ["mein", "meinem", "meinen", "meines"], "a": "meinem", "x": "danken + Dativ → aynı hâl." },
+        { "t": "choice", "q": "Kennst du Ayşe, ___ Cousine?", "o": ["meine", "meiner", "meinen", "mein"], "a": "meine", "x": "Akk. dişil → meine." },
+        { "t": "choice", "q": "das Werk Goethes, ___ großen Dichters", "o": ["den", "der", "dem", "des"], "a": "des", "x": "Genitiv → des." },
+        { "t": "choice", "q": "Das Auto gehört Herrn Lang, ___.", "o": ["unser Nachbar", "unseres Nachbarn", "unserem Nachbarn", "unseren Nachbarn"], "a": "unserem Nachbarn", "x": "gehören + Dativ; der Nachbar N-çekimi." },
+        { "t": "gap", "q": "Wir besuchten Graz, d___ zweitgrößte Stadt Österreichs. (ek)", "a": ["ie"], "x": "Akk. dişil → die." },
+        { "t": "gap", "q": "Er redet mit Tom, ein___ alten Freund. (ek)", "a": ["em"], "x": "mit + Dativ eril → einem." },
+        { "t": "choice", "q": "Hangisi doğru yazılmış?", "o": ["Anna sein Bruder", "Anna ’s Bruder", "Annas Bruder", "Annas’ Bruder"], "a": "Annas Bruder", "x": "Ad + s, kesmesiz." },
+        { "t": "choice", "q": "„das Auto von Hans“ =", "o": ["Hans Auto", "Hans’ Auto", "Hans’s Auto", "Hanses Auto"], "a": "Hans’ Auto", "x": "-s ile biten ad → yalnız kesme." },
+        { "t": "choice", "q": "Hangisi en okunur?", "o": ["die Kosten für die Reparatur der Heizung", "der Reparatur der Heizung die Kosten", "die Kosten der Reparatur der Heizung des Hauses der Eltern", "die Kosten von der Reparatur von der Heizung"], "a": "die Kosten für die Reparatur der Heizung", "x": "Edatla zinciri kır." },
+        { "t": "choice", "q": "zwei Flaschen ___", "o": ["des Wassers", "vom Wasser", "von Wasser", "Wasser"], "a": "Wasser", "x": "Ölçü + yalın isim." },
+        { "t": "order", "q": "“Bern” ile başla:", "w": ["Bern,", "die", "Hauptstadt", "der", "Schweiz,", "ist", "klein"], "a": "Bern, die Hauptstadt der Schweiz, ist klein.", "x": "Açıklama iki virgül arasında." }
+      ],
+      "links": [
+        { "n": "grammis – Nominalphrasen", "u": "https://grammis.ids-mannheim.de/systematische-grammatik/1469" },
+        { "n": "mein-deutschbuch – Attribute", "u": "https://mein-deutschbuch.de/attribute/" },
+        { "n": "mein-deutschbuch – Adjektivgruppen", "u": "https://mein-deutschbuch.de/adjektivgruppen/" }
+      ]
+    },
+    {
+      "id": "c1-adj-quantor",
+      "group": "Yoğun isim öbeği",
+      "title": "alle, viele, einige, beide … sonrası sıfat",
+      "de": "Adjektivdeklination nach Zahlwörtern und Quantoren; Adjektivreihen",
+      "summary": "Çoğulda sıfat eki, önündeki sözcüğün <b>artikel gibi mi, sıfat gibi mi</b> davrandığına bağlıdır.",
+      "blocks": [
+        { "type": "table", "h": "Çoğul: iki grup", "head": ["Öndeki sözcük", "Sıfat eki (Nom./Akk.)", "Genitiv"], "rows": [
+          ["<b>alle, diese, jene, keine, meine …</b> (artikel gibi)", "<b>-en</b>: alle neu<b>en</b> Bücher", "aller neu<b>en</b> Bücher"],
+          ["<b>viele, einige, wenige, andere, zwei, drei …</b> (sıfat gibi)", "<b>-e</b>: viele neu<b>e</b> Bücher", "vieler neu<b>er</b> Bücher"]
+        ] },
+        { "type": "table", "h": "Tekil nötr / madde", "head": ["Yapı", "Örnek"], "rows": [
+          ["<b>viel, wenig, etwas, mehr</b> (eksiz) + güçlü ek", "mit <b>viel</b> frisch<b>em</b> Obst"],
+          ["<b>alles</b> + isimleşmiş -e", "alles Gut<b>e</b>"],
+          ["<b>nichts / etwas</b> + -es", "nichts Neu<b>es</b>"]
+        ] },
+        { "type": "table", "h": "Art arda sıfatlar", "head": ["Kural", "Örnek"], "rows": [
+          ["aynı eki alırlar", "ein klein<b>er</b>, rund<b>er</b> Tisch · mit gut<b>em</b>, alt<b>em</b> Wein"],
+          ["eş değerse virgül (“ve” konabilir)", "ein langer<b>,</b> schwieriger Weg"],
+          ["eş değer değilse virgülsüz", "ein neues <b>deutsches</b> Gesetz"]
+        ] },
+        { "type": "list", "h": "Özel durumlar", "items": [
+          "-er ile biten kent sıfatı çekilmez: der <b>Kölner</b> Dom, in der <b>Berliner</b> Innenstadt",
+          "lila, rosa, prima, super çekilmez: ein <b>lila</b> Kleid",
+          "hoch → <b>hoh</b>-: ein <b>hohes</b> Haus; dunkel → <b>dunkl</b>-: ein <b>dunkles</b> Zimmer; teuer → <b>teur</b>-: ein <b>teures</b> Auto",
+          "<b>manche, solche, sämtliche, beide</b>: kullanımda dalgalanma vardır; “die beiden <b>…en</b>” her zaman güvenlidir."
+        ] },
+        { "type": "tip", "h": "Kolay sınama", "text": "Sözcüğün önüne die gelebiliyor mu? die <b>vielen</b> Bücher ✓ → sıfat gibi → artikelsizken viele neu<b>e</b>. “die alle Bücher” ✗ → artikel gibi → alle neu<b>en</b>." },
+        { "type": "tr", "text": "Türkçede “bütün yeni kitaplar” ile “birçok yeni kitap” arasında sıfat değişmez. Almancada alle → <i>neu<b>en</b></i>, viele → <i>neu<b>e</b></i>. Ayrıca Almancada sayıdan sonra isim çoğuldur: <i>viele Büch<b>er</b></i>." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["<b>Alle alten</b> Häuser stehen unter Schutz.", "Bütün eski evler koruma altında."],
+          ["<b>Viele alte</b> Häuser stehen leer.", "Birçok eski ev boş duruyor."],
+          ["<b>Einige wichtige</b> Fragen sind noch offen.", "Bazı önemli sorular hâlâ açık."],
+          ["Die Meinung <b>vieler junger</b> Leute hat sich geändert.", "Birçok gencin görüşü değişti."],
+          ["Es gab <b>keine freien</b> Plätze mehr.", "Boş yer kalmamıştı."],
+          ["Mit <b>wenig gutem</b> Willen geht das nicht.", "Pek az iyi niyetle bu olmaz."],
+          ["Die <b>beiden kleinen</b> Kinder schlafen schon.", "İki küçük çocuk uyudu bile."],
+          ["Wir besuchten den <b>Wiener</b> Prater.", "Viyana’nın Prater’ini gezdik."]
+        ] }
+      ],
+      "mistakes": [
+        ["alle neue Bücher", "alle neuen Bücher", "alle artikel gibi → -en."],
+        ["viele neuen Bücher", "viele neue Bücher", "viele sıfat gibi → -e."],
+        ["ein hoches Haus", "ein hohes Haus", "hoch → hoh-."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Alle ___ Teilnehmer bekommen ein Zertifikat.", "o": ["neuer", "neues", "neuen", "neue"], "a": "neuen", "x": "alle → -en." },
+        { "t": "choice", "q": "Viele ___ Firmen suchen Personal.", "o": ["kleinen", "kleine", "kleiner", "kleines"], "a": "kleine", "x": "viele → -e." },
+        { "t": "gap", "q": "Das Ergebnis vieler wissenschaftlich___ Studien. (ek)", "a": ["er"], "x": "viele sıfat gibi; Gen. çoğul → -er." },
+        { "t": "gap", "q": "Ich habe keine gut___ Ideen. (ek)", "a": ["en"], "x": "keine → -en." },
+        { "t": "gap", "q": "Drei groß___ Koffer standen im Flur. (ek)", "a": ["e"], "x": "Sayı → -e." },
+        { "t": "choice", "q": "der ___ Dom", "o": ["Kölner", "Kölne", "Kölneren", "Kölnere"], "a": "Kölner", "x": "Kent + -er çekilmez." },
+        { "t": "choice", "q": "Ein ___ Berg liegt vor uns.", "o": ["hohes", "hocher", "hoch", "hoher"], "a": "hoher", "x": "hoch → hoh-; der Berg." },
+        { "t": "choice", "q": "Mit etwas ___ Käse schmeckt es besser.", "o": ["geriebenen", "geriebene", "geriebener", "geriebenem"], "a": "geriebenem", "x": "Artikelsiz Dativ eril → -em." },
+        { "t": "choice", "q": "Er hat ein ___ Hemd gekauft.", "o": ["rosaner", "rosanen", "rosa", "rosaes"], "a": "rosa", "x": "rosa çekilmez." },
+        { "t": "choice", "q": "Trotz einiger ___ Fehler war der Test gut.", "o": ["kleine", "kleiner", "kleinen", "kleinem"], "a": "kleiner", "x": "einige sıfat gibi; Gen. çoğul → -er." },
+        { "t": "order", "q": "“Alle” ile başla:", "w": ["alle", "deutschen", "Schulen", "sind", "heute", "geschlossen"], "a": "Alle deutschen Schulen sind heute geschlossen.", "x": "alle + deutschen." }
+      ],
+      "links": [
+        { "n": "Lingolia – Adjektivdeklination", "u": "https://deutsch.lingolia.com/de/grammatik/adjektive/deklination" },
+        { "n": "mein-deutschbuch – Indefinitartikel", "u": "https://mein-deutschbuch.de/indefinitartikel/" },
+        { "n": "Schubert – Adjektive (ileri)", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_adjektive1.htm" }
+      ]
+    },
+    {
       "id": "c1-modal-subjektiv",
+      "group": "Fiil, kip ve çatı",
       "title": "Öznel modal fiiller: iddia ve aktarım",
       "de": "Subjektiver Gebrauch: sollen (Fremdbehauptung), wollen (Eigenbehauptung), mögen · im Vergleich zu müssen, dürfte, kann",
       "summary": "<b>sollen</b> = “söylendiğine göre”: <i>Er <b>soll</b> reich sein.</i> (Zenginmiş.) <b>wollen</b> = “kendi iddiasına göre”: <i>Er <b>will</b> das nicht gewusst haben.</i> (Bilmediğini iddia ediyor.)",
@@ -134,7 +360,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["Das Restaurant <b>soll</b> ausgezeichnet <b>sein</b>.", "Restoran mükemmelmiş."],
           ["Er <b>will</b> von nichts <b>gewusst haben</b>.", "Hiçbir şeyden haberi olmadığını iddia ediyor."],
-          ["Laut Zeugen <b>soll</b> der Fahrer zu schnell <b>gefahren sein</b>.", "Tanıklara göre sürücü çok hızlı gidiyormuş."]
+          ["Laut Zeugen <b>soll</b> der Fahrer zu schnell <b>gefahren sein</b>.", "Tanıklara göre sürücü çok hızlı gidiyormuş."],
+          ["Sie <b>soll</b> sehr reich <b>sein</b>.", "Çok zenginmiş (öyle diyorlar)."],
+          ["Er <b>will</b> den Brief nie <b>bekommen haben</b>.", "Mektubu hiç almadığını iddia ediyor."],
+          ["Der neue Film <b>soll</b> langweilig <b>sein</b>.", "Yeni film sıkıcıymış."],
+          ["Das <b>mag</b> ein Zufall <b>sein</b>.", "Bu bir tesadüf olabilir."],
+          ["Die Firma <b>soll</b> Steuern <b>hinterzogen haben</b>.", "Firmanın vergi kaçırdığı söyleniyor."],
+          ["Sie <b>will</b> Expertin <b>sein</b>?", "Uzman olduğunu mu iddia ediyor?"],
+          ["Er <b>mag</b> um die fünfzig <b>sein</b>.", "Elli yaşlarında olsa gerek."],
+          ["Bei dem Unfall <b>sollen</b> zwei Menschen <b>verletzt worden sein</b>.", "Kazada iki kişinin yaralandığı bildiriliyor."]
         ] }
       ],
       "mistakes": [
@@ -151,7 +385,13 @@
         { "t": "choice", "q": "Hangisi “söylentiye göre” anlamında?", "o": ["Du sollst pünktlich sein.", "Das Hotel soll sehr schön sein.", "Ich soll morgen anrufen."], "a": "Das Hotel soll sehr schön sein.", "x": "Bilgi aktarımı → öznel sollen." },
         { "t": "order", "w": ["der", "Zeuge", "will", "alles", "gesehen", "haben"], "a": "Der Zeuge will alles gesehen haben.", "x": "wollen + PII + haben." },
         { "t": "choice", "q": "Angeblich war sie früher Schauspielerin. → Sie ___ früher Schauspielerin gewesen sein.", "o": ["soll", "sollte", "hat sollen"], "a": "soll", "x": "angeblich → soll + gewesen sein." },
-        { "t": "choice", "q": "Das ___ sein, aber ich glaube es trotzdem nicht.", "o": ["mag", "will", "soll"], "a": "mag", "x": "Kabul: Das mag sein." }
+        { "t": "choice", "q": "Das ___ sein, aber ich glaube es trotzdem nicht.", "o": ["mag", "will", "soll"], "a": "mag", "x": "Kabul: Das mag sein." },
+        { "t": "choice", "q": "„Er will dich gesehen haben.“ =", "o": ["Er hat dich sicher gesehen.", "Er möchte dich sehen.", "Man sagt, er habe dich gesehen.", "Er behauptet, dich gesehen zu haben."], "a": "Er behauptet, dich gesehen zu haben.", "x": "wollen + Infinitiv Perfekt = kendi iddiası." },
+        { "t": "choice", "q": "„Sie soll umgezogen sein.“ =", "o": ["Sie behauptet, umgezogen zu sein.", "Sie möchte umziehen.", "Ich habe gehört, dass sie umgezogen ist.", "Sie muss bald umziehen."], "a": "Ich habe gehört, dass sie umgezogen ist.", "x": "sollen = başkalarından duyum." },
+        { "t": "gap", "q": "Angeblich hat er gelogen. → Er soll gelogen ___.", "a": ["haben"], "x": "Geçmiş → Partizip II + haben." },
+        { "t": "choice", "q": "Der Zeuge ___ den Täter erkannt haben, aber ich glaube ihm nicht. (kendi iddiası)", "o": ["soll", "will", "darf", "mag"], "a": "will", "x": "Eigenbehauptung → wollen." },
+        { "t": "choice", "q": "Hangisi nesnel (gerçek istek/görev) kullanım?", "o": ["Du sollst deine Mutter anrufen.", "Sie will nichts gewusst haben.", "Das Haus soll 1700 gebaut worden sein.", "Er soll reich sein."], "a": "Du sollst deine Mutter anrufen.", "x": "Görev iletme = nesnel sollen." },
+        { "t": "order", "q": "“Das Buch” ile başla (söylenti):", "w": ["das", "Buch", "soll", "spannend", "sein"], "a": "Das Buch soll spannend sein.", "x": "sollen + Infinitiv." }
       ],
       "links": [
         { "n": "Schubert – Modalverben (subjektiv/objektiv) 1", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_modalverben1.htm" },
@@ -159,55 +399,64 @@
       ]
     },
     {
-      "id": "c1-konnektoren",
-      "title": "C1 bağlaçları",
-      "de": "zumal, insofern (als), es sei denn, geschweige denn, wenngleich, zu …, als dass, als dass, anstatt dass, wie … auch",
-      "summary": "Nüanslı gerekçelendirme ve sınırlama için: <i>Ich komme nicht, <b>zumal</b> ich ohnehin müde bin.</i> · <i>Er ist <b>zu</b> jung, <b>als dass</b> er das verstehen <b>könnte</b>.</i>",
+      "id": "c1-modalersatz",
+      "group": "Fiil, kip ve çatı",
+      "title": "sein zu, haben zu, pflegen zu, drohen zu …",
+      "de": "Modalitätsverben: modal gebrauchte Verben mit zu + Infinitiv",
+      "summary": "Bazı fiiller <b>zu + mastar</b> ile modal fiil gibi davranır: kendi anlamını bırakır; zorunluluk, olanak, tahmin ya da alışkanlık bildirir.",
       "blocks": [
-        { "type": "table", "h": "Bağlaçlar", "head": ["Bağlaç", "Anlam", "Örnek"], "rows": [
-          ["zumal", "hele ki, üstelik (ek sebep)", "Wir bleiben hier, <b>zumal</b> es regnet."],
-          ["insofern (als) / insoweit", "-dığı ölçüde", "Das stimmt, <b>insofern als</b> die Daten korrekt sind."],
-          ["es sei denn", "… olmadıkça", "Ich komme, <b>es sei denn</b>, ich werde krank."],
-          ["geschweige denn", "nerede kaldı ki", "Er kann kaum laufen, <b>geschweige denn</b> rennen."],
-          ["wenngleich / obgleich", "-sa da (resmî obwohl)", "<b>Wenngleich</b> das Ergebnis gut ist, bleiben Fragen."],
-          ["zu …, als dass", "… -emeyecek kadar (Konj. II)", "Es ist <b>zu</b> spät, <b>als dass</b> wir noch etwas ändern <b>könnten</b>."],
-          ["(nicht) so …, als dass", "… kadar değil", "Es ist <b>nicht so</b> schwer, <b>als dass</b> man es nicht schaffen <b>könnte</b>."],
-          ["wie / was / wer … auch (immer)", "her ne kadar / ne olursa olsun", "<b>Wie</b> sehr er sich <b>auch</b> bemüht, er schafft es nicht."],
-          ["sofern / soweit", "-dığı takdirde / bildiğim kadarıyla", "<b>Soweit</b> ich weiß, ist er im Urlaub."]
+        { "type": "table", "h": "Anlam tablosu", "head": ["Yapı", "Anlam", "Örnek"], "rows": [
+          ["<b>haben zu</b>", "zorunluluk (etken)", "Ich <b>habe</b> noch viel <b>zu tun</b>."],
+          ["<b>sein zu</b>", "-meli / -ilebilir (edilgen)", "Die Regeln <b>sind zu beachten</b>. Das <b>ist</b> leicht <b>zu lösen</b>."],
+          ["<b>scheinen zu</b>", "görünmek (tahmin)", "Er <b>scheint</b> müde <b>zu sein</b>."],
+          ["<b>drohen zu</b>", "tehlike: -mek üzere", "Das Haus <b>droht einzustürzen</b>."],
+          ["<b>versprechen zu</b>", "olumlu beklenti", "Es <b>verspricht</b> ein schöner Tag <b>zu werden</b>."],
+          ["<b>pflegen zu</b>", "alışkanlık (resmî)", "Er <b>pflegt</b> früh <b>aufzustehen</b>."],
+          ["<b>wissen zu</b>", "-meyi bilmek, becermek", "Sie <b>weiß</b> sich <b>zu helfen</b>."],
+          ["<b>vermögen zu</b>", "-ebilmek (resmî)", "Das <b>vermag</b> niemand <b>zu erklären</b>."],
+          ["<b>brauchen nicht zu</b>", "gerek olmamak", "Du <b>brauchst</b> nicht <b>zu warten</b>."]
         ] },
-        { "type": "tip", "h": "zu … als dass + Konjunktiv II", "text": "Olumsuz sonuç ima eder, cümlede “nicht” olmaz: <i>Das Wasser ist zu kalt, als dass man darin schwimmen könnte.</i> = so kalt, dass man <b>nicht</b> darin schwimmen kann." },
-        { "type": "tip", "h": "auch immer söz dizimi", "text": "Bu yan cümle ana cümlenin söz dizimini etkilemez; ana cümle özneyle başlayabilir: <i>Was er auch sagt, ich glaube ihm nicht.</i>" },
-        { "type": "tr", "text": "“Hele ki” = zumal, “… olmadıkça” = es sei denn, “nerede kaldı ki” = geschweige denn, “… -emeyecek kadar” = zu … als dass. Bu kalıplar yazma sınavında üst bant ölçütü olan “çeşitli bağlaç kullanımı”nı karşılar." },
+        { "type": "tip", "h": "haben zu ↔ sein zu", "text": "<b>haben zu</b> özneyi eyleme zorlar: Ich habe den Brief zu schreiben. <b>sein zu</b> edilgendir: Der Brief ist (von mir) zu schreiben. Her ikisi müssen / können ile açılabilir." },
+        { "type": "tip", "h": "Virgül konmaz", "text": "Bu fiiller mastarla tek yüklem oluşturduğu için araya virgül girmez: Er scheint zu schlafen. Ama gerçek anlamda: Er drohte<b>,</b> die Polizei zu rufen. (tehdit etti)" },
+        { "type": "tip", "h": "sein zu → sıfat biçimi", "text": "die <b>zu beachtenden</b> Regeln = die Regeln, die zu beachten sind (Gerundivum)." },
+        { "type": "tr", "text": "“Çökmek üzere” → <i>droht einzustürzen</i>. “Erken kalkma alışkanlığı vardır” → <i>pflegt früh aufzustehen</i>. “Anlaşılır gibi değil” → <i>ist nicht zu verstehen</i>. “Yapacak çok işim var” → <i>Ich habe viel zu tun</i>." },
         { "type": "examples", "h": "Örnekler", "items": [
-          ["Ich habe keine Zeit, <b>geschweige denn</b> Lust.", "Vaktim yok, hevesim nerede kaldı."],
-          ["Wir fahren morgen los, <b>es sei denn</b>, das Wetter spielt nicht mit.", "Hava bozmazsa yarın yola çıkıyoruz."],
-          ["Er spricht <b>zu</b> leise, <b>als dass</b> man ihn verstehen <b>könnte</b>.", "Anlaşılamayacak kadar alçak sesle konuşuyor."]
+          ["Das Problem <b>ist</b> nicht so einfach <b>zu lösen</b>.", "Sorun o kadar kolay çözülecek gibi değil."],
+          ["Alle Mitarbeiter <b>haben</b> sich <b>anzumelden</b>.", "Bütün çalışanlar kayıt yaptırmak zorundadır."],
+          ["Die Lage <b>droht</b> zu eskalieren.", "Durum tırmanma tehlikesi gösteriyor."],
+          ["Mein Großvater <b>pflegte</b> nach dem Essen zu schlafen.", "Dedem yemekten sonra uyurdu."],
+          ["Sie <b>weiß</b> ihre Gäste <b>zu unterhalten</b>.", "Misafirlerini eğlendirmeyi bilir."],
+          ["Er <b>scheint</b> uns vergessen <b>zu haben</b>.", "Bizi unutmuş görünüyor."],
+          ["Worte <b>vermögen</b> das nicht <b>auszudrücken</b>.", "Bunu sözler ifade edemez."],
+          ["Vom Turm <b>ist</b> die ganze Stadt <b>zu sehen</b>.", "Kuleden bütün şehir görülebiliyor."]
         ] }
       ],
       "mistakes": [
-        ["Es ist zu spät, als dass wir nicht kommen können.", "Es ist zu spät, als dass wir kommen könnten.", "Olumsuzluk zaten yapıda; Konj. II."],
-        ["…, es sei denn ich werde krank. (virgülsüz)", "…, es sei denn, ich werde krank.", "es sei denn’den sonra virgül; ana cümle sırası."],
-        ["Was er auch sagt, glaube ich ihm nicht.", "Was er auch sagt, ich glaube ihm nicht.", "auch immer cümlesi ana cümleyi etkilemez."]
+        ["Die Regeln haben zu beachten.", "Die Regeln sind zu beachten.", "Edilgen anlam → sein zu."],
+        ["Er scheint, zu schlafen.", "Er scheint zu schlafen.", "Modal kullanım → virgül yok."],
+        ["Ich bin viel zu tun.", "Ich habe viel zu tun.", "Etken → haben zu."]
       ],
       "exercises": [
-        { "t": "choice", "q": "Ich gehe nicht mit, ___ ich morgen früh aufstehen muss.", "o": ["zumal", "geschweige denn", "es sei denn"], "a": "zumal", "x": "Ek sebep → zumal." },
-        { "t": "choice", "q": "Er kann kaum Englisch, ___ Chinesisch.", "o": ["geschweige denn", "zumal", "insofern"], "a": "geschweige denn", "x": "nerede kaldı → geschweige denn." },
-        { "t": "choice", "q": "Wir treffen uns im Park, ___, es regnet.", "o": ["es sei denn", "zumal", "sofern"], "a": "es sei denn", "x": "… olmadıkça → es sei denn." },
-        { "t": "gap", "q": "Der Koffer ist zu schwer, ___ dass ich ihn tragen könnte.", "a": ["als"], "x": "zu …, als dass." },
-        { "t": "choice", "q": "Die Aufgabe ist zu komplex, als dass man sie in einer Stunde lösen ___.", "o": ["kann", "könnte", "konnte"], "a": "könnte", "x": "als dass → Konj. II." },
-        { "t": "choice", "q": "___ ich weiß, hat die Sitzung schon begonnen.", "o": ["Soweit", "Zumal", "Insofern"], "a": "Soweit", "x": "Bildiğim kadarıyla → soweit." },
-        { "t": "choice", "q": "___ die Ergebnisse positiv sind, bleiben Zweifel.", "o": ["Wenngleich", "Zumal", "Es sei denn"], "a": "Wenngleich", "x": "-sa da → wenngleich." },
-        { "t": "gap", "q": "Wie sehr er sich ___ anstrengt, er wird nie fertig.", "a": ["auch"], "x": "wie … auch (immer)." },
-        { "t": "choice", "q": "Die Theorie ist richtig, ___ sie nur für Erwachsene gilt.", "o": ["insofern als", "geschweige denn", "es sei denn"], "a": "insofern als", "x": "-dığı ölçüde → insofern als." },
-        { "t": "order", "w": ["was", "du", "auch", "sagst,", "ich", "bleibe", "hier"], "a": "Was du auch sagst, ich bleibe hier.", "x": "auch-cümlesi + ana cümle özneyle." }
+        { "t": "choice", "q": "Die Rechnung ___ innerhalb von 14 Tagen zu bezahlen.", "o": ["pflegt", "hat", "ist", "scheint"], "a": "ist", "x": "Ödenmelidir → sein zu." },
+        { "t": "choice", "q": "Der Mieter ___ die Kosten zu tragen.", "o": ["droht", "hat", "wird", "ist"], "a": "hat", "x": "Kiracı zorunlu → haben zu." },
+        { "t": "choice", "q": "Nach dem Regen ___ der Fluss über die Ufer zu treten.", "o": ["droht", "weiß", "lässt", "hat"], "a": "droht", "x": "Tehlike → drohen zu." },
+        { "t": "choice", "q": "Sie ___ jeden Morgen eine Stunde zu lesen.", "o": ["ist", "lässt", "droht", "pflegt"], "a": "pflegt", "x": "Alışkanlık → pflegen zu." },
+        { "t": "choice", "q": "„Der Text ist kaum zu verstehen.“ =", "o": ["Man darf den Text nicht verstehen.", "Man will den Text kaum verstehen.", "Man muss den Text kaum verstehen.", "Man kann den Text kaum verstehen."], "a": "Man kann den Text kaum verstehen.", "x": "kaum → olanak anlamı." },
+        { "t": "choice", "q": "„Die Tür ist stets geschlossen zu halten.“ =", "o": ["Die Tür scheint geschlossen zu sein.", "Die Tür war geschlossen.", "Die Tür muss geschlossen gehalten werden.", "Die Tür kann geschlossen gehalten werden."], "a": "Die Tür muss geschlossen gehalten werden.", "x": "Kural → zorunluluk." },
+        { "t": "choice", "q": "Er weiß sich in jeder Lage ___.", "o": ["zu geholfen", "zu helfen", "helfen zu", "geholfen"], "a": "zu helfen", "x": "wissen zu + mastar." },
+        { "t": "gap", "q": "Er scheint den Termin vergessen zu ___. (geçmiş olay)", "a": ["haben"], "x": "Partizip II + zu haben." },
+        { "t": "gap", "q": "Das Wetter verspricht besser zu ___.", "a": ["werden"], "x": "versprechen zu werden." },
+        { "t": "choice", "q": "Hangisinde drohen gerçek “tehdit etmek” anlamındadır?", "o": ["Er drohte, die Polizei zu rufen.", "Das Dach droht einzustürzen.", "Das Projekt droht zu scheitern.", "Die Stimmung droht zu kippen."], "a": "Er drohte, die Polizei zu rufen.", "x": "İstemli kişi + virgül." },
+        { "t": "order", "q": "“Die” ile başla:", "w": ["die", "Folgen", "sind", "noch", "nicht", "abzusehen"], "a": "Die Folgen sind noch nicht abzusehen.", "x": "sein + ab|zu|sehen." }
       ],
       "links": [
-        { "n": "Schubert – C1 Online-Übungen (Satzverbindungen)", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_uebungen_index.htm" },
-        { "n": "Schubert – Satzbildung 1", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_satzbau1.htm" }
+        { "n": "grammis – Verbalkomplex", "u": "https://grammis.ids-mannheim.de/systematische-grammatik/1522" },
+        { "n": "mein-deutschbuch – Infinitivkonstruktionen", "u": "https://mein-deutschbuch.de/infinitivkonstruktionen/" }
       ]
     },
     {
       "id": "c1-passiv-komplex",
+      "group": "Fiil, kip ve çatı",
       "title": "Karmaşık edilgen yapılar",
       "de": "Passiv mit Modalverben in allen Zeiten · Passiv im Konjunktiv II · Passiv in Nebensätzen",
       "summary": "Modal fiil + pasif + geçmiş + Konjunktiv bir araya gelince fiil grubu uzar: <i>Das <b>hätte</b> früher <b>erledigt werden müssen</b>.</i> (Bunun daha önce halledilmesi gerekirdi.)",
@@ -228,7 +477,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["Die Patienten <b>hätten</b> früher informiert <b>werden müssen</b>.", "Hastaların daha önce bilgilendirilmesi gerekirdi."],
           ["Es ist unklar, ob das Problem gelöst werden <b>kann</b>.", "Sorunun çözülüp çözülemeyeceği belirsiz."],
-          ["Ohne Spenden <b>hätte</b> das Projekt nicht durchgeführt <b>werden können</b>.", "Bağışlar olmasaydı proje yürütülemezdi."]
+          ["Ohne Spenden <b>hätte</b> das Projekt nicht durchgeführt <b>werden können</b>.", "Bağışlar olmasaydı proje yürütülemezdi."],
+          ["Der Fehler <b>hätte bemerkt werden müssen</b>.", "Hata fark edilmeliydi."],
+          ["Das Gesetz <b>soll geändert werden</b>.", "Yasanın değiştirilmesi planlanıyor."],
+          ["Es <b>könnte</b> morgen <b>entschieden werden</b>.", "Yarın karara bağlanabilir."],
+          ["Die Brücke <b>hat gesperrt werden müssen</b>.", "Köprünün kapatılması gerekti."],
+          ["Ich weiß nicht, ob das <b>repariert werden kann</b>.", "Tamir edilebilir mi bilmiyorum."],
+          ["Der Brief <b>muss</b> gestern <b>abgeschickt worden sein</b>.", "Mektup dün gönderilmiş olmalı."],
+          ["Wenn mehr <b>investiert würde</b>, gäbe es mehr Arbeitsplätze.", "Daha çok yatırım yapılsa daha çok iş olurdu."],
+          ["Das Kind <b>durfte</b> nicht <b>allein gelassen werden</b>.", "Çocuk yalnız bırakılamazdı."]
         ] }
       ],
       "mistakes": [
@@ -245,7 +502,13 @@
         { "t": "gap", "q": "Die Straße müsste dringend repariert ___.", "a": ["werden"], "x": "Konj. II modal + PII + werden." },
         { "t": "choice", "q": "Die Unterlagen müssen gestohlen worden ___. (eminim)", "o": ["haben", "sein", "werden"], "a": "sein", "x": "Öznel modal + pasif mastar perfekt: worden sein." },
         { "t": "choice", "q": "Hangisi doğru?", "o": ["Die Frage konnte nicht beantwortet werden.", "Die Frage konnte nicht beantwortet worden.", "Die Frage konnte nicht werden beantwortet."], "a": "Die Frage konnte nicht beantwortet werden.", "x": "Modal Präteritum + PII + werden." },
-        { "t": "gap", "q": "Ohne Hilfe hätte das Feuer nicht gelöscht werden ___.", "a": ["können", "koennen"], "x": "hätte … werden können." }
+        { "t": "gap", "q": "Ohne Hilfe hätte das Feuer nicht gelöscht werden ___.", "a": ["können", "koennen"], "x": "hätte … werden können." },
+        { "t": "gap", "q": "Das Problem hätte vermieden ___ können.", "a": ["werden"], "x": "Partizip II + werden + Modal." },
+        { "t": "choice", "q": "Man hätte ihn warnen müssen. → Er ___.", "o": ["hätte gewarnt worden müssen", "wäre gewarnt müssen werden", "hätte gewarnt werden müssen", "hätte warnen worden müssen"], "a": "hätte gewarnt werden müssen", "x": "hätte + Partizip II + werden + Modal." },
+        { "t": "choice", "q": "Ich glaube, dass das Haus ___.", "o": ["verkauft soll werden", "verkauft werden soll", "soll verkauft werden", "werden verkauft soll"], "a": "verkauft werden soll", "x": "Yan cümlede çekimli modal en sonda." },
+        { "t": "choice", "q": "„Die Akte muss vernichtet worden sein.“ =", "o": ["Ich bin sicher, dass die Akte vernichtet wurde.", "Die Akte wird vernichtet.", "Man muss die Akte vernichten.", "Die Akte musste vernichtet werden."], "a": "Ich bin sicher, dass die Akte vernichtet wurde.", "x": "Modal + worden sein = geçmişe tahmin." },
+        { "t": "gap", "q": "Wenn das Dach repariert worden ___, hätten wir keinen Wasserschaden.", "a": ["wäre"], "x": "Passiv Konj. II geçmiş: worden wäre." },
+        { "t": "order", "q": "“Die Daten” ile başla:", "w": ["die", "Daten", "müssten", "noch", "geprüft", "werden"], "a": "Die Daten müssten noch geprüft werden.", "x": "müssten + Partizip II + werden." }
       ],
       "links": [
         { "n": "Schubert – Passiv im Konjunktiv II", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_passiv1.htm" },
@@ -254,6 +517,7 @@
     },
     {
       "id": "c1-praefixverben",
+      "group": "Fiil, kip ve çatı",
       "title": "Hem ayrılan hem ayrılmayan önekler",
       "de": "Variable Präfixe: durch-, über-, um-, unter-, wieder-, hinter-, voll-",
       "summary": "Bazı önekler hem ayrılabilir hem ayrılmaz olabilir; <b>anlam ve vurgu</b> değişir: <i>Er <b>setzt</b> mit der Fähre <b>über</b></i> (karşıya geçer) ↔ <i>Er <b>übersetzt</b> den Text</i> (çevirir).",
@@ -283,7 +547,15 @@
           ["Sie hat den Roman ins Türkische <b>übersetzt</b>.", "Romanı Türkçeye çevirdi."],
           ["Wir sind letzten Monat <b>umgezogen</b>.", "Geçen ay taşındık."],
           ["Die Polizei <b>durchsuchte</b> die Wohnung.", "Polis daireyi aradı."],
-          ["Ich habe den Text zweimal <b>durchgelesen</b>.", "Metni iki kez baştan sona okudum."]
+          ["Ich habe den Text zweimal <b>durchgelesen</b>.", "Metni iki kez baştan sona okudum."],
+          ["Er <b>umfuhr</b> die Baustelle.", "Şantiyenin etrafından dolaştı."],
+          ["Er hat das Schild <b>umgefahren</b>.", "Levhayı devirdi."],
+          ["Der Fährmann <b>setzte</b> uns ans andere Ufer <b>über</b>.", "Kayıkçı bizi karşı kıyıya geçirdi."],
+          ["Ich <b>wiederhole</b> die Frage.", "Soruyu tekrarlıyorum."],
+          ["Der Hund <b>holt</b> den Ball <b>wieder</b>.", "Köpek topu geri getiriyor."],
+          ["Sie hat ihren Plan <b>vollendet</b>.", "Planını tamamladı."],
+          ["Die Sonne geht <b>unter</b>.", "Güneş batıyor."],
+          ["Er <b>überrascht</b> mich immer wieder.", "Beni hep şaşırtıyor."]
         ] }
       ],
       "mistakes": [
@@ -301,7 +573,14 @@
         { "t": "gap", "q": "Hast du dir das gut ___? (überlegen, PII)", "a": ["überlegt", "ueberlegt"], "x": "Düşünmek → ayrılmaz: überlegt." },
         { "t": "choice", "q": "Die Polizei hat das Haus ___.", "o": ["durchsucht", "durchgesucht"], "a": "durchsucht", "x": "Aramak → ayrılmaz." },
         { "t": "choice", "q": "Bitte lies den Vertrag genau ___!", "o": ["durch", "durchlesen", "zu durchlesen"], "a": "durch", "x": "durchlesen ayrılabilen: Lies … durch!" },
-        { "t": "choice", "q": "Er ___ die Firma seines Vaters.", "o": ["übernimmt", "nimmt … über", "übergenommen"], "a": "übernimmt", "x": "Devralmak → ayrılmaz." }
+        { "t": "choice", "q": "Er ___ die Firma seines Vaters.", "o": ["übernimmt", "nimmt … über", "übergenommen"], "a": "übernimmt", "x": "Devralmak → ayrılmaz." },
+        { "t": "choice", "q": "Der Autofahrer hat den Poller ___. (devirdi)", "o": ["geumfahren", "umzufahren", "umgefahren", "umfahren"], "a": "umgefahren", "x": "Vurgulu um- = devirmek, ayrılır." },
+        { "t": "gap", "q": "Der Lehrer hat die Regel dreimal ___. (wiederholen, PII)", "a": ["wiederholt"], "x": "wiederhólen ayrılmaz → ge- yok." },
+        { "t": "choice", "q": "Das Schiff ist ___.", "o": ["unterging", "untergegangen", "ungegangen", "untergangen"], "a": "untergegangen", "x": "únter|gehen ayrılır → untergegangen." },
+        { "t": "choice", "q": "Ich habe mich mit ihm gut ___.", "o": ["unterhalten", "untergehaltet", "untergehalten", "unterhaltet"], "a": "unterhalten", "x": "sich unterhálten ayrılmaz." },
+        { "t": "gap", "q": "Der Arzt hat den Patienten ___. (untersuchen, PII)", "a": ["untersucht"], "x": "Ayrılmaz → ge- yok." },
+        { "t": "choice", "q": "Du darfst nichts ___! (gözden kaçırmak)", "o": ["übergesehen", "überzusehen", "über sehen", "übersehen"], "a": "übersehen", "x": "überséhen = gözden kaçırmak." },
+        { "t": "order", "q": "Özneyle başla:", "w": ["wir", "ziehen", "nächsten", "Monat", "um"], "a": "Wir ziehen nächsten Monat um.", "x": "úm|ziehen ayrılır." }
       ],
       "links": [
         { "n": "Schubert – Verben mit über-", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_praefixe1.htm" },
@@ -311,6 +590,7 @@
     },
     {
       "id": "c1-es",
+      "group": "Fiil, kip ve çatı",
       "title": "“es” sözcüğünün görevleri",
       "de": "Die Funktionen von „es“: Pronomen, formales Subjekt/Objekt, Platzhalter im Vorfeld, Korrelat",
       "summary": "“es” bazen bir şeyi işaret eder, bazen sadece <b>dilbilgisel boşluk doldurur</b>. Ne zaman düşebildiğini bilmek C1 yazımında önemlidir.",
@@ -333,7 +613,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["<b>Es</b> handelt sich um ein Missverständnis.", "Bir yanlış anlaşılma söz konusu."],
           ["<b>Es</b> wurde lange diskutiert. = Lange wurde diskutiert.", "Uzun uzun tartışıldı."],
-          ["Ich halte <b>es</b> für wichtig, dass alle informiert werden.", "Herkesin bilgilendirilmesini önemli buluyorum."]
+          ["Ich halte <b>es</b> für wichtig, dass alle informiert werden.", "Herkesin bilgilendirilmesini önemli buluyorum."],
+          ["<b>Es</b> schneit seit Stunden.", "Saatlerdir kar yağıyor."],
+          ["Ich finde <b>es</b> schade, dass du gehst.", "Gitmene üzülüyorum."],
+          ["Mir gefällt <b>es</b> hier.", "Burası hoşuma gidiyor."],
+          ["<b>Es</b> kamen nur wenige Gäste.", "Az misafir geldi."],
+          ["Er hat <b>es</b> eilig.", "Acelesi var."],
+          ["<b>Es</b> liegt an dir, das zu ändern.", "Bunu değiştirmek sana bağlı."],
+          ["Ich habe <b>es</b> aufgegeben, ihn zu überzeugen.", "Onu ikna etmekten vazgeçtim."],
+          ["In dem Film geht <b>es</b> um Liebe.", "Film aşk hakkında."]
         ] }
       ],
       "mistakes": [
@@ -350,7 +638,13 @@
         { "t": "choice", "q": "Ich habe ___ satt, immer zu warten.", "o": ["es", "ihm", "—"], "a": "es", "x": "Zorunlu korrelat: es satt haben." },
         { "t": "order", "w": ["es", "klingelte", "an", "der", "Tür"], "a": "Es klingelte an der Tür.", "x": "Biçimsel özne." },
         { "t": "choice", "q": "Es fehlen noch zwei Unterschriften. → Ohne es:", "o": ["Noch fehlen zwei Unterschriften.", "Noch fehlt zwei Unterschriften.", "Noch es fehlen zwei Unterschriften."], "a": "Noch fehlen zwei Unterschriften.", "x": "Platzhalter-es düşer, fiil çoğul kalır." },
-        { "t": "gap", "q": "Wie geht ___ dir?", "a": ["es"], "x": "Biçimsel özne: es geht." }
+        { "t": "gap", "q": "Wie geht ___ dir?", "a": ["es"], "x": "Biçimsel özne: es geht." },
+        { "t": "choice", "q": "Es ___ noch drei Plätze frei.", "o": ["sind", "seid", "ist", "war"], "a": "sind", "x": "Platzhalter-es: fiil gerçek özneye uyar." },
+        { "t": "choice", "q": "Hangisinde „es“ zorunludur?", "o": ["Heute wird (es) getanzt.", "Dass du kommst, freut (es) mich.", "Gestern kam (es) ein Brief.", "Heute regnet es."], "a": "Heute regnet es.", "x": "Hava fiillerinde es asla düşmez." },
+        { "t": "gap", "q": "Ich finde ___ wichtig, dass alle mitmachen.", "a": ["es"], "x": "Korrelat-es nesne yerinde." },
+        { "t": "choice", "q": "Ihm wurde geholfen. → “Es” ile:", "o": ["Es ihm wurde geholfen.", "Ihm wurde es geholfen.", "Es wurde ihm geholfen.", "Es wurde er geholfen."], "a": "Es wurde ihm geholfen.", "x": "Vorfeld-es; Dativ kalır." },
+        { "t": "choice", "q": "Ich habe ___ heute eilig.", "o": ["–", "es", "ihn", "das"], "a": "es", "x": "Kalıp: es eilig haben." },
+        { "t": "order", "q": "“Hier” ile başla:", "w": ["hier", "gibt", "es", "keinen", "Bahnhof"], "a": "Hier gibt es keinen Bahnhof.", "x": "es gibt’te es düşmez." }
       ],
       "links": [
         { "n": "Lingolia – Pronomen", "u": "https://deutsch.lingolia.com/de/grammatik/pronomen" },
@@ -359,6 +653,7 @@
     },
     {
       "id": "c1-rektion",
+      "group": "Fiil, kip ve çatı",
       "title": "Edat bağlantılı fiil, sıfat ve isimler",
       "de": "Rektion: Verben, Adjektive und Nomen mit festen Präpositionen (Wiederholung und Ausbau)",
       "summary": "C1’de edat bağlantıları (Rektion) yalnızca fiillerde değil <b>sıfat ve isimlerde</b> de doğru kullanılmalı: <i>abhängig <b>von</b>, stolz <b>auf</b>, der Einfluss <b>auf</b>, die Angst <b>vor</b></i>.",
@@ -387,7 +682,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["Die Nachfrage <b>nach</b> E-Autos steigt.", "Elektrikli araçlara talep artıyor."],
           ["Er hat großen Einfluss <b>auf</b> die Entscheidung.", "Karar üzerinde büyük etkisi var."],
-          ["Wir sind <b>auf</b> Ihre Unterstützung <b>angewiesen</b>.", "Desteğinize muhtacız."]
+          ["Wir sind <b>auf</b> Ihre Unterstützung <b>angewiesen</b>.", "Desteğinize muhtacız."],
+          ["Er ist <b>für</b> seine Geduld bekannt.", "Sabrıyla tanınır."],
+          ["Die Kritik <b>an</b> dem Plan ist berechtigt.", "Plana yönelik eleştiri haklı."],
+          ["Sie ist <b>in</b> Mathematik sehr gut.", "Matematikte çok iyi."],
+          ["Das ist typisch <b>für</b> ihn.", "Bu ona özgü."],
+          ["Es besteht ein Mangel <b>an</b> Fachkräften.", "Nitelikli eleman eksikliği var."],
+          ["Wir sind <b>von</b> deinem Erfolg überzeugt.", "Başarına inanıyoruz."],
+          ["Sein Interesse <b>an</b> Kunst ist groß.", "Sanata ilgisi büyük."],
+          ["Er ist eifersüchtig <b>auf</b> seinen Bruder.", "Kardeşini kıskanıyor."]
         ] }
       ],
       "mistakes": [
@@ -405,7 +708,14 @@
         { "t": "gap", "q": "Wer ist ___ diesen Fehler verantwortlich?", "a": ["für"], "x": "verantwortlich für + Akk." },
         { "t": "choice", "q": "Viele Menschen haben Angst ___ der Zukunft.", "o": ["vor", "für", "um"], "a": "vor", "x": "Angst vor + Dat." },
         { "t": "choice", "q": "Sie ist ___ ihrer Arbeit sehr zufrieden.", "o": ["über", "mit", "von"], "a": "mit", "x": "zufrieden mit." },
-        { "t": "gap", "q": "Der Verzicht ___ Zucker fällt mir schwer.", "a": ["auf"], "x": "der Verzicht auf." }
+        { "t": "gap", "q": "Der Verzicht ___ Zucker fällt mir schwer.", "a": ["auf"], "x": "der Verzicht auf." },
+        { "t": "choice", "q": "Es herrscht ein Mangel ___ Wohnraum.", "o": ["auf", "an", "für", "von"], "a": "an", "x": "der Mangel an + Dativ." },
+        { "t": "choice", "q": "sich interessieren für → das Interesse ___", "o": ["an", "zu", "auf", "über"], "a": "an", "x": "İsimde edat değişir: Interesse an + Dativ." },
+        { "t": "gap", "q": "Bist du ___ meinem Vorschlag einverstanden?", "a": ["mit"], "x": "einverstanden mit + Dativ." },
+        { "t": "choice", "q": "Die Stadt ist reich ___ Sehenswürdigkeiten.", "o": ["von", "mit", "auf", "an"], "a": "an", "x": "reich an + Dativ." },
+        { "t": "gap", "q": "Ich bin ___ deine Hilfe angewiesen.", "a": ["auf"], "x": "angewiesen auf + Akk." },
+        { "t": "choice", "q": "Ich bin neugierig ___ die Reise.", "o": ["über", "an", "auf", "für"], "a": "auf", "x": "neugierig auf + Akk." },
+        { "t": "choice", "q": "Ich bin überzeugt ___, dass du recht hast.", "o": ["dafür", "daran", "davon", "darauf"], "a": "davon", "x": "überzeugt von → davon, dass." }
       ],
       "links": [
         { "n": "Schubert – Verben mit präpositionalem Objekt", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_objekt1.htm" },
@@ -413,7 +723,131 @@
       ]
     },
     {
+      "id": "c1-konnektoren",
+      "group": "Metin ve üslup",
+      "title": "C1 bağlaçları",
+      "de": "zumal, insofern (als), es sei denn, geschweige denn, wenngleich, zu …, als dass, als dass, anstatt dass, wie … auch",
+      "summary": "Nüanslı gerekçelendirme ve sınırlama için: <i>Ich komme nicht, <b>zumal</b> ich ohnehin müde bin.</i> · <i>Er ist <b>zu</b> jung, <b>als dass</b> er das verstehen <b>könnte</b>.</i>",
+      "blocks": [
+        { "type": "table", "h": "Bağlaçlar", "head": ["Bağlaç", "Anlam", "Örnek"], "rows": [
+          ["zumal", "hele ki, üstelik (ek sebep)", "Wir bleiben hier, <b>zumal</b> es regnet."],
+          ["insofern (als) / insoweit", "-dığı ölçüde", "Das stimmt, <b>insofern als</b> die Daten korrekt sind."],
+          ["es sei denn", "… olmadıkça", "Ich komme, <b>es sei denn</b>, ich werde krank."],
+          ["geschweige denn", "nerede kaldı ki", "Er kann kaum laufen, <b>geschweige denn</b> rennen."],
+          ["wenngleich / obgleich", "-sa da (resmî obwohl)", "<b>Wenngleich</b> das Ergebnis gut ist, bleiben Fragen."],
+          ["zu …, als dass", "… -emeyecek kadar (Konj. II)", "Es ist <b>zu</b> spät, <b>als dass</b> wir noch etwas ändern <b>könnten</b>."],
+          ["(nicht) so …, als dass", "… kadar değil", "Es ist <b>nicht so</b> schwer, <b>als dass</b> man es nicht schaffen <b>könnte</b>."],
+          ["wie / was / wer … auch (immer)", "her ne kadar / ne olursa olsun", "<b>Wie</b> sehr er sich <b>auch</b> bemüht, er schafft es nicht."],
+          ["sofern / soweit", "-dığı takdirde / bildiğim kadarıyla", "<b>Soweit</b> ich weiß, ist er im Urlaub."]
+        ] },
+        { "type": "tip", "h": "zu … als dass + Konjunktiv II", "text": "Olumsuz sonuç ima eder, cümlede “nicht” olmaz: <i>Das Wasser ist zu kalt, als dass man darin schwimmen könnte.</i> = so kalt, dass man <b>nicht</b> darin schwimmen kann." },
+        { "type": "tip", "h": "auch immer söz dizimi", "text": "Bu yan cümle ana cümlenin söz dizimini etkilemez; ana cümle özneyle başlayabilir: <i>Was er auch sagt, ich glaube ihm nicht.</i>" },
+        { "type": "tr", "text": "“Hele ki” = zumal, “… olmadıkça” = es sei denn, “nerede kaldı ki” = geschweige denn, “… -emeyecek kadar” = zu … als dass. Bu kalıplar yazma sınavında üst bant ölçütü olan “çeşitli bağlaç kullanımı”nı karşılar." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Ich habe keine Zeit, <b>geschweige denn</b> Lust.", "Vaktim yok, hevesim nerede kaldı."],
+          ["Wir fahren morgen los, <b>es sei denn</b>, das Wetter spielt nicht mit.", "Hava bozmazsa yarın yola çıkıyoruz."],
+          ["Er spricht <b>zu</b> leise, <b>als dass</b> man ihn verstehen <b>könnte</b>.", "Anlaşılamayacak kadar alçak sesle konuşuyor."],
+          ["Er kam nicht, <b>zumal</b> er gar nicht eingeladen war.", "Gelmedi, zaten davetli de değildi."],
+          ["Sie spricht kein Englisch, <b>geschweige denn</b> Russisch.", "Bırak Rusçayı, İngilizce bile bilmiyor."],
+          ["<b>Wie</b> schwierig es <b>auch</b> sein mag, wir machen weiter.", "Ne kadar zor olursa olsun devam ediyoruz."],
+          ["<b>Soviel</b> ich weiß, ist er verreist.", "Bildiğim kadarıyla seyahatte."],
+          ["Der Vorschlag ist <b>insofern</b> gut, <b>als</b> er Geld spart.", "Öneri, para tasarrufu sağlaması bakımından iyi."],
+          ["Es ist zu spät, <b>als dass</b> wir noch anrufen könnten.", "Artık arayamayacağımız kadar geç."],
+          ["<b>Wenngleich</b> er jung ist, hat er viel Erfahrung.", "Genç olmasına karşın çok deneyimli."],
+          ["Ich komme, <b>es sei denn</b>, ich werde krank.", "Hasta olmazsam gelirim."]
+        ] }
+      ],
+      "mistakes": [
+        ["Es ist zu spät, als dass wir nicht kommen können.", "Es ist zu spät, als dass wir kommen könnten.", "Olumsuzluk zaten yapıda; Konj. II."],
+        ["…, es sei denn ich werde krank. (virgülsüz)", "…, es sei denn, ich werde krank.", "es sei denn’den sonra virgül; ana cümle sırası."],
+        ["Was er auch sagt, glaube ich ihm nicht.", "Was er auch sagt, ich glaube ihm nicht.", "auch immer cümlesi ana cümleyi etkilemez."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Ich gehe nicht mit, ___ ich morgen früh aufstehen muss.", "o": ["zumal", "geschweige denn", "es sei denn"], "a": "zumal", "x": "Ek sebep → zumal." },
+        { "t": "choice", "q": "Er kann kaum Englisch, ___ Chinesisch.", "o": ["geschweige denn", "zumal", "insofern"], "a": "geschweige denn", "x": "nerede kaldı → geschweige denn." },
+        { "t": "choice", "q": "Wir treffen uns im Park, ___, es regnet.", "o": ["es sei denn", "zumal", "sofern"], "a": "es sei denn", "x": "… olmadıkça → es sei denn." },
+        { "t": "gap", "q": "Der Koffer ist zu schwer, ___ dass ich ihn tragen könnte.", "a": ["als"], "x": "zu …, als dass." },
+        { "t": "choice", "q": "Die Aufgabe ist zu komplex, als dass man sie in einer Stunde lösen ___.", "o": ["kann", "könnte", "konnte"], "a": "könnte", "x": "als dass → Konj. II." },
+        { "t": "choice", "q": "___ ich weiß, hat die Sitzung schon begonnen.", "o": ["Soweit", "Zumal", "Insofern"], "a": "Soweit", "x": "Bildiğim kadarıyla → soweit." },
+        { "t": "choice", "q": "___ die Ergebnisse positiv sind, bleiben Zweifel.", "o": ["Wenngleich", "Zumal", "Es sei denn"], "a": "Wenngleich", "x": "-sa da → wenngleich." },
+        { "t": "gap", "q": "Wie sehr er sich ___ anstrengt, er wird nie fertig.", "a": ["auch"], "x": "wie … auch (immer)." },
+        { "t": "choice", "q": "Die Theorie ist richtig, ___ sie nur für Erwachsene gilt.", "o": ["insofern als", "geschweige denn", "es sei denn"], "a": "insofern als", "x": "-dığı ölçüde → insofern als." },
+        { "t": "order", "w": ["was", "du", "auch", "sagst,", "ich", "bleibe", "hier"], "a": "Was du auch sagst, ich bleibe hier.", "x": "auch-cümlesi + ana cümle özneyle." },
+        { "t": "choice", "q": "___ du auch gehst, ich folge dir. (nereye)", "o": ["Woher", "Wann", "Wohin", "Wo"], "a": "Wohin", "x": "W-sözcüğü + auch = her nereye." },
+        { "t": "choice", "q": "Er hat nicht einmal Zeit zum Essen, ___ für ein Hobby.", "o": ["zumal", "geschweige denn", "wenngleich", "es sei denn"], "a": "geschweige denn", "x": "nicht einmal …, geschweige denn." },
+        { "t": "gap", "q": "Ich bleibe, es ___ denn, du brauchst mich.", "a": ["sei"], "x": "Kalıp: es sei denn." },
+        { "t": "choice", "q": "Die Wohnung gefällt uns, ___ sie auch noch günstig ist.", "o": ["zumal", "geschweige denn", "als dass", "es sei denn"], "a": "zumal", "x": "Ek gerekçe → zumal." },
+        { "t": "choice", "q": "„Ich gehe, es sei denn, es regnet.“ =", "o": ["Ich gehe, obwohl es regnet.", "Ich gehe nur, wenn es regnet.", "Ich gehe, weil es regnet.", "Ich gehe nur dann nicht, wenn es regnet."], "a": "Ich gehe nur dann nicht, wenn es regnet.", "x": "es sei denn = -medikçe/… hariç." },
+        { "t": "gap", "q": "Das Angebot ist insofern interessant, ___ es keine Kosten verursacht.", "a": ["als"], "x": "insofern …, als." },
+        { "t": "order", "q": "Özneyle başla:", "w": ["er", "ist", "zu", "stolz,", "als", "dass", "er", "um", "Hilfe", "bitten", "würde"], "a": "Er ist zu stolz, als dass er um Hilfe bitten würde.", "x": "zu … als dass + Konjunktiv II." }
+      ],
+      "links": [
+        { "n": "Schubert – C1 Online-Übungen (Satzverbindungen)", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_uebungen_index.htm" },
+        { "n": "Schubert – Satzbildung 1", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_satzbau1.htm" }
+      ]
+    },
+    {
+      "id": "c1-verweis",
+      "group": "Metin ve üslup",
+      "title": "Metinde gönderme yapmak",
+      "de": "Verweismittel: derjenige, dessen, letzterer, derartig, Letzteres, Pronominaladverbien",
+      "summary": "İyi metin aynı ismi tekrarlamaz; <b>gönderme sözcükleri</b>yle bağ kurar: dieser, jener, derjenige, dessen, Letzterer, dies, damit …",
+      "blocks": [
+        { "type": "table", "h": "Gönderme araçları", "head": ["Araç", "İşlev", "Örnek"], "rows": [
+          ["<b>derjenige, der …</b>", "“… olan kişi”", "<b>Diejenigen</b>, <b>die</b> zustimmen, heben die Hand."],
+          ["<b>Ersterer … Letzterer</b>", "ilki … sonuncusu", "Ali und Can sind da; <b>Letzterer</b> bleibt länger."],
+          ["<b>dessen / deren</b>", "onun (belirsizliği önler)", "Er traf Paul und <b>dessen</b> Bruder."],
+          ["<b>dies / das</b>", "önceki cümlenin tümü", "Die Preise steigen. <b>Dies</b> trifft vor allem Familien."],
+          ["<b>derartig / solch</b>", "böylesi", "<b>Derartige</b> Fehler sind selten."],
+          ["<b>der (die, das) Obige; Folgendes</b>", "yukarıdaki; şu", "Beachten Sie <b>Folgendes</b>: …"],
+          ["<b>jener</b>", "o (uzak, resmî)", "in <b>jenen</b> Jahren"]
+        ] },
+        { "type": "table", "h": "derjenige: iki parça da çekilir", "head": ["", "mask.", "fem.", "neutr.", "Plural"], "rows": [
+          ["Nom.", "<b>der</b>jenig<b>e</b>", "<b>die</b>jenig<b>e</b>", "<b>das</b>jenig<b>e</b>", "<b>die</b>jenig<b>en</b>"],
+          ["Akk.", "<b>den</b>jenig<b>en</b>", "<b>die</b>jenig<b>e</b>", "<b>das</b>jenig<b>e</b>", "<b>die</b>jenig<b>en</b>"],
+          ["Dat.", "<b>dem</b>jenig<b>en</b>", "<b>der</b>jenig<b>en</b>", "<b>dem</b>jenig<b>en</b>", "<b>den</b>jenig<b>en</b>"],
+          ["Gen.", "<b>des</b>jenig<b>en</b>", "<b>der</b>jenig<b>en</b>", "<b>des</b>jenig<b>en</b>", "<b>der</b>jenig<b>en</b>"]
+        ] },
+        { "type": "tip", "h": "sein mi, dessen mi?", "text": "Paul traf Jan und <b>seinen</b> Bruder. (Paul’un mu, Jan’ın mı?) → … und <b>dessen</b> Bruder = kesinlikle Jan’ın. dessen/deren kendisi çekilmez, ardından gelen sıfat artikelsizmiş gibi ek alır: mit <b>dessen</b> neu<b>em</b> Auto." },
+        { "type": "tip", "h": "da(r)- ile geriye bakış", "text": "Edat + şey/cümle → <b>daran, damit, dadurch, hierzu, hiermit</b>: Die Zinsen steigen. <b>Dadurch</b> werden Kredite teurer. Aynı sözcüğü yinelemek yerine üst kavram da kullan: das Auto → <b>das Fahrzeug</b>." },
+        { "type": "tr", "text": "Türkçede “ikincisi, bunu, bu tür” ile yapılır. “… olanlar” → <i>diejenigen, die …</i>. “Şuna dikkat edin:” → <i>Beachten Sie <b>Folgendes</b>:</i> (büyük harf)." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["<b>Derjenige, der</b> das getan hat, soll sich melden.", "Bunu yapan kimse çıksın."],
+          ["Wir suchen <b>diejenigen, denen</b> das Projekt am Herzen liegt.", "Projeye gönülden bağlı olanları arıyoruz."],
+          ["Es gibt Bus und Bahn; <b>Letztere</b> ist schneller.", "Otobüs ve tren var; ikincisi daha hızlı."],
+          ["Sie sprach mit Frau Koch und <b>deren</b> Tochter.", "Bayan Koch ve (onun) kızıyla konuştu."],
+          ["Viele Betriebe schließen. <b>Dies</b> hat mehrere Gründe.", "Birçok işletme kapanıyor. Bunun birkaç nedeni var."],
+          ["Ein <b>derartiges</b> Verhalten ist inakzeptabel.", "Böylesi bir davranış kabul edilemez."],
+          ["Die Mieten steigen, <b>wodurch</b> viele umziehen müssen.", "Kiralar artıyor, bu yüzden birçok kişi taşınmak zorunda."],
+          ["Dabei ist <b>Folgendes</b> zu beachten.", "Bu sırada şuna dikkat edilmelidir."]
+        ] }
+      ],
+      "mistakes": [
+        ["derjenige, wer das sagt", "derjenige, der das sagt", "derjenige + der/die/das."],
+        ["mit dessem Bruder", "mit dessen Bruder", "dessen çekilmez."],
+        ["Beachten Sie folgendes:", "Beachten Sie Folgendes:", "İsimleşti → büyük harf."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "___, die zu spät kommen, müssen warten.", "o": ["Diejenigen", "Dasjenige", "Denjenigen", "Derjenige"], "a": "Diejenigen", "x": "Çoğul Nom." },
+        { "t": "gap", "q": "Ich danke ___, der mir geholfen hat. (derjenige, Dativ)", "a": ["demjenigen"], "x": "danken + Dativ eril." },
+        { "t": "choice", "q": "Anna besuchte Lena und ___ Mann (Lena’nın kocası, kesin).", "o": ["derer", "ihre", "dessen", "deren"], "a": "deren", "x": "Dişil → deren." },
+        { "t": "choice", "q": "Er kam mit seinem Chef und ___ Frau. (Chef’in eşi)", "o": ["desser", "dessem", "dessen", "deren"], "a": "dessen", "x": "Eril → dessen, çekilmez." },
+        { "t": "choice", "q": "Wir haben Tee und Kaffee. ___ ist leider kalt. (Kaffee)", "o": ["Letztere", "Letzterer", "Letzteres", "Ersterer"], "a": "Letzterer", "x": "der Kaffee → Letzterer." },
+        { "t": "choice", "q": "Der Umsatz sinkt. ___ liegt an der neuen Konkurrenz.", "o": ["Dieser", "Dies", "Derjenige", "Jener"], "a": "Dies", "x": "Cümlenin tümü → dies." },
+        { "t": "choice", "q": "Wegen ___ Vorfälle wurde die Regel geändert.", "o": ["derartiger", "derartigem", "derartigen", "derartige"], "a": "derartiger", "x": "Gen. çoğul artikelsiz → -er." },
+        { "t": "choice", "q": "Die Firma wuchs schnell. ___ entstanden neue Stellen.", "o": ["Daran", "Darauf", "Dafür", "Dadurch"], "a": "Dadurch", "x": "Araç/neden → dadurch." },
+        { "t": "choice", "q": "mit dessen ___ Auto", "o": ["neues", "neuen", "neuem", "neue"], "a": "neuem", "x": "dessen’den sonra artikelsiz gibi: Dativ -em." },
+        { "t": "gap", "q": "In ___ Zeit gab es noch kein Internet. (jener, Dativ fem.)", "a": ["jener"], "x": "die Zeit → in jener Zeit." },
+        { "t": "order", "q": "“Ich” ile başla:", "w": ["ich", "möchte", "Folgendes", "klarstellen"], "a": "Ich möchte Folgendes klarstellen.", "x": "Folgendes = şunu." }
+      ],
+      "links": [
+        { "n": "Lingolia – Demonstrativpronomen", "u": "https://deutsch.lingolia.com/de/grammatik/pronomen/demonstrativpronomen" },
+        { "n": "mein-deutschbuch – Demonstrativartikel", "u": "https://mein-deutschbuch.de/demonstrativartikel/" }
+      ]
+    },
+    {
       "id": "c1-praep-gehoben",
+      "group": "Metin ve üslup",
       "title": "Resmî ve kurumsal edatlar",
       "de": "Gehobene Präpositionen: zufolge, gemäß, entsprechend, entgegen, mangels, zwecks, seitens, kraft, unbeschadet",
       "summary": "Hukuk, idare ve basın dilinde sık görülen edatlar. Bazıları ismin <b>arkasına</b> gelebilir: <i>dem Bericht <b>zufolge</b></i>.",
@@ -435,7 +869,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["<b>Laut</b> Polizei / Der Polizei <b>zufolge</b> gab es keine Verletzten.", "Polise göre yaralı yok."],
           ["Der Angeklagte wurde <b>mangels</b> Beweisen freigesprochen.", "Sanık delil yetersizliğinden beraat etti."],
-          ["<b>Entgegen</b> allen Prognosen stieg die Arbeitslosigkeit nicht.", "Tüm tahminlerin aksine işsizlik artmadı."]
+          ["<b>Entgegen</b> allen Prognosen stieg die Arbeitslosigkeit nicht.", "Tüm tahminlerin aksine işsizlik artmadı."],
+          ["<b>Gemäß</b> den Vorschriften ist das verboten.", "Kurallara göre bu yasak."],
+          ["<b>Laut</b> dem Bericht gab es keine Mängel.", "Rapora göre kusur yokmuş."],
+          ["<b>Zwecks</b> Terminvereinbarung rufen Sie bitte an.", "Randevu için lütfen arayın."],
+          ["<b>Seitens</b> der Eltern gab es Protest.", "Veliler tarafından itiraz geldi."],
+          ["<b>Anlässlich</b> des Jubiläums fand ein Empfang statt.", "Yıl dönümü vesilesiyle resepsiyon verildi."],
+          ["<b>Angesichts</b> der Lage ist Vorsicht geboten.", "Durum karşısında dikkatli olunmalı."],
+          ["<b>Mittels</b> eines Codes öffnet sich die Tür.", "Kapı bir kodla açılıyor."],
+          ["Der Vertrag endet <b>vorbehaltlich</b> einer Verlängerung im Mai.", "Sözleşme, uzatma hakkı saklı kalmak kaydıyla mayısta biter."]
         ] }
       ],
       "mistakes": [
@@ -452,12 +894,218 @@
         { "t": "choice", "q": "Wir treffen uns ___ Besprechung des Projekts.", "o": ["zwecks", "mangels", "entgegen"], "a": "zwecks", "x": "amacıyla → zwecks." },
         { "t": "choice", "q": "___ des 100. Geburtstags gab es ein Fest.", "o": ["Anlässlich", "Entsprechend", "Zufolge"], "a": "Anlässlich", "x": "vesilesiyle → anlässlich." },
         { "t": "gap", "q": "Der Richter entschied kraft ___ Amtes. (sein)", "a": ["seines"], "x": "kraft + Gen.: seines Amtes." },
-        { "t": "choice", "q": "Ihrem Wunsch ___ haben wir den Termin verschoben.", "o": ["entsprechend", "entgegen", "mangels"], "a": "entsprechend", "x": "uygun olarak → entsprechend." }
+        { "t": "choice", "q": "Ihrem Wunsch ___ haben wir den Termin verschoben.", "o": ["entsprechend", "entgegen", "mangels"], "a": "entsprechend", "x": "uygun olarak → entsprechend." },
+        { "t": "choice", "q": "___ eines Schlüssels wurde die Tür geöffnet.", "o": ["Seitens", "Zwecks", "Mittels", "Mangels"], "a": "Mittels", "x": "Araç → mittels + Genitiv." },
+        { "t": "choice", "q": "„mangels Zeit“ =", "o": ["trotz wenig Zeit", "weil keine Zeit da ist", "während der Zeit", "um Zeit zu gewinnen"], "a": "weil keine Zeit da ist", "x": "mangels = yokluğundan dolayı." },
+        { "t": "gap", "q": "Dem Gesetz ___ ist das strafbar. (-e göre; edat isimden sonra)", "a": ["zufolge", "nach", "gemäß", "entsprechend"], "x": "Dativ + zufolge/gemäß/nach." },
+        { "t": "choice", "q": "entgegen + ?", "o": ["Dativ", "Nominativ", "Akkusativ", "Genitiv"], "a": "Dativ", "x": "entgegen dem Rat." },
+        { "t": "choice", "q": "___ ihres Amtes darf sie Verträge unterzeichnen.", "o": ["Mangels", "Entgegen", "Zwecks", "Kraft"], "a": "Kraft", "x": "kraft + Genitiv = yetkisine dayanarak." },
+        { "t": "choice", "q": "___ des hohen Preises verzichteten wir auf den Kauf.", "o": ["Zwecks", "Seitens", "Mittels", "Angesichts"], "a": "Angesichts", "x": "-i göz önüne alarak → angesichts + Genitiv." }
       ],
       "links": [
         { "n": "Schubert – Präpositionen (C1, Teil 4)", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_praepositionen4.htm" },
         { "n": "Schubert – Präpositionen (C1, Teil 5)", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_praepositionen5.htm" },
         { "n": "Lingolia – Präpositionen", "u": "https://deutsch.lingolia.com/de/grammatik/praepositionen" }
+      ]
+    },
+    {
+      "id": "c1-nvv2",
+      "group": "Metin ve üslup",
+      "title": "Fiil-isim kalıpları: üst düzey",
+      "de": "Nomen-Verb-Verbindungen für Studium und Beruf",
+      "summary": "Akademik ve resmî dilde tek fiil yerine <b>isim + fiil</b> kalıbı çok sıktır: <i>in Betracht ziehen, zur Verfügung stehen, Bezug nehmen auf</i>.",
+      "blocks": [
+        { "type": "table", "h": "Etken / edilgen eşler", "head": ["Etken anlam", "Edilgen anlam", "Türkçe"], "rows": [
+          ["zur Verfügung <b>stellen</b>", "zur Verfügung <b>stehen</b>", "hizmete sunmak / hazır bulunmak"],
+          ["zur Diskussion <b>stellen</b>", "zur Diskussion <b>stehen</b>", "tartışmaya açmak / tartışılmak"],
+          ["in Frage <b>stellen</b>", "in Frage <b>stehen</b>", "sorgulamak / tartışmalı olmak"],
+          ["in Gang <b>setzen</b>", "in Gang <b>kommen</b>", "başlatmak / başlamak"],
+          ["zum Ausdruck <b>bringen</b>", "zum Ausdruck <b>kommen</b>", "dile getirmek / dile gelmek"],
+          ["zur Anwendung <b>bringen</b>", "zur Anwendung <b>kommen</b>, Anwendung <b>finden</b>", "uygulamak / uygulanmak"]
+        ] },
+        { "type": "table", "h": "Fiiline göre kalıplar", "head": ["Fiil", "Kalıplar"], "rows": [
+          ["<b>nehmen</b>", "Bezug nehmen <b>auf</b> (atıfta bulunmak) · Rücksicht nehmen <b>auf</b> · Stellung nehmen <b>zu</b> · in Anspruch nehmen · in Kauf nehmen"],
+          ["<b>ziehen</b>", "in Betracht ziehen (göz önüne almak) · Konsequenzen ziehen <b>aus</b> · zur Rechenschaft ziehen"],
+          ["<b>leisten</b>", "einen Beitrag leisten <b>zu</b> · Widerstand leisten · Folge leisten"],
+          ["<b>treffen</b>", "eine Entscheidung / Maßnahmen / eine Vereinbarung treffen"],
+          ["<b>üben</b>", "Kritik üben <b>an</b> · Druck ausüben <b>auf</b>"],
+          ["<b>kommen</b>", "in Frage kommen (söz konusu olmak) · in Betracht kommen · zu Wort kommen"],
+          ["<b>stoßen</b>", "auf Ablehnung / Interesse stoßen"],
+          ["<b>erheben</b>", "Anspruch erheben <b>auf</b> · Einspruch erheben <b>gegen</b> · Daten erheben"]
+        ] },
+        { "type": "tip", "h": "Artikeli de öğren", "text": "Kalıp sabittir: <b>eine</b> Entscheidung treffen, ama Kritik üben (artikelsiz); <b>in</b> Betracht, ama <b>zur</b> Verfügung. İsim, artikel, edat ve fiili tek parça ezberle." },
+        { "type": "tip", "h": "infrage / in Frage", "text": "Hem <b>in Frage stellen</b> hem <b>infrage stellen</b> doğrudur." },
+        { "type": "tr", "text": "Türkçedeki “göz önünde bulundurmak”, “katkıda bulunmak”, “tedbir almak” da böyle kalıplardır ama fiil nadiren birebir örtüşür: tedbir <b>al</b>mak → Maßnahmen <b>treffen</b> / <b>ergreifen</b>, karar <b>ver</b>mek → eine Entscheidung <b>treffen</b>." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Ich <b>nehme Bezug auf</b> Ihr Schreiben vom 3. Mai.", "3 Mayıs tarihli yazınıza atıfta bulunuyorum."],
+          ["Der Vorschlag <b>stieß auf</b> breite <b>Ablehnung</b>.", "Öneri geniş çapta reddedildi."],
+          ["Wir müssen auch andere Lösungen <b>in Betracht ziehen</b>.", "Başka çözümleri de göz önüne almalıyız."],
+          ["Jeder kann <b>einen Beitrag</b> zum Klimaschutz <b>leisten</b>.", "Herkes iklimin korunmasına katkıda bulunabilir."],
+          ["Die Opposition <b>übte</b> scharfe <b>Kritik am</b> Gesetz.", "Muhalefet yasayı sert biçimde eleştirdi."],
+          ["Für die Reise mussten wir lange Wartezeiten <b>in Kauf nehmen</b>.", "Yolculuk için uzun beklemeleri göze almak zorunda kaldık."],
+          ["Diese Regel <b>findet</b> hier keine <b>Anwendung</b>.", "Bu kural burada uygulanmaz."],
+          ["Gegen den Bescheid kann man <b>Einspruch erheben</b>.", "Karara itiraz edilebilir."]
+        ] }
+      ],
+      "mistakes": [
+        ["eine Entscheidung machen", "eine Entscheidung treffen", "Sabit fiil: treffen."],
+        ["einen Beitrag für etwas leisten", "einen Beitrag zu etwas leisten", "Beitrag zu + Dativ."],
+        ["Kritik an das Gesetz üben", "Kritik an dem Gesetz üben", "Kritik an + Dativ."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Könnten Sie zu diesem Thema Stellung ___?", "o": ["stellen", "nehmen", "geben", "machen"], "a": "nehmen", "x": "Stellung nehmen zu." },
+        { "t": "choice", "q": "Die Stadt hat Maßnahmen gegen den Lärm ___.", "o": ["getroffen", "gemacht", "geleistet", "geübt"], "a": "getroffen", "x": "Maßnahmen treffen." },
+        { "t": "choice", "q": "Die Räume stehen Ihnen ab Montag ___.", "o": ["zu Verfügung", "auf Verfügung", "in Verfügung", "zur Verfügung"], "a": "zur Verfügung", "x": "zur Verfügung stehen." },
+        { "t": "choice", "q": "Diese Lösung kommt nicht ___.", "o": ["zur Frage", "auf Frage", "in Frage", "an Frage"], "a": "in Frage", "x": "in Frage kommen." },
+        { "t": "choice", "q": "Die Studie leistet einen wichtigen Beitrag ___ Debatte.", "o": ["für der", "auf die", "zur", "an der"], "a": "zur", "x": "Beitrag zu + Dativ." },
+        { "t": "gap", "q": "Wir müssen auf die Nachbarn Rücksicht ___.", "a": ["nehmen"], "x": "Rücksicht nehmen auf." },
+        { "t": "gap", "q": "Er hat Anspruch auf das Erbe ___. (Partizip II)", "a": ["erhoben"], "x": "Anspruch erheben auf." },
+        { "t": "choice", "q": "Seine Freude kam deutlich ___.", "o": ["in Ausdruck", "zum Ausdruck", "im Ausdruck", "auf den Ausdruck"], "a": "zum Ausdruck", "x": "zum Ausdruck kommen." },
+        { "t": "choice", "q": "„in Kauf nehmen“ =", "o": ["(istemese de) göze almak", "pazarlık etmek", "satın almak", "sepete atmak"], "a": "(istemese de) göze almak", "x": "Kalıplaşmış anlam." },
+        { "t": "choice", "q": "Die Idee stieß ___ großes Interesse.", "o": ["an", "zu", "gegen", "auf"], "a": "auf", "x": "stoßen auf + Akk." },
+        { "t": "order", "q": "“Wir” ile başla:", "w": ["wir", "ziehen", "daraus", "die", "nötigen", "Konsequenzen"], "a": "Wir ziehen daraus die nötigen Konsequenzen.", "alt": ["Wir ziehen die nötigen Konsequenzen daraus."], "x": "Konsequenzen ziehen aus → daraus." }
+      ],
+      "links": [
+        { "n": "Schubert – Nomen-Verb-Verbindungen", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_nomen-verb1.htm" },
+        { "n": "DWDS – sözlük ve eşdizimler", "u": "https://www.dwds.de" }
+      ]
+    },
+    {
+      "id": "c1-adjektivbildung",
+      "group": "Metin ve üslup",
+      "title": "Sıfat türetmek: -los, -frei, -wert, -mäßig …",
+      "de": "Adjektivbildung mit Suffixen und Suffixoiden; Präfixe un-, miss-, über-",
+      "summary": "Bir isim ya da fiilden tek ekle sıfat üretebilirsin. Ek, anlamı da belirler: <i>arbeits<b>los</b></i> (eksik), <i>alkohol<b>frei</b></i> (içermez, olumlu).",
+      "blocks": [
+        { "type": "table", "h": "Ekler", "head": ["Ek", "Anlam", "Örnekler"], "rows": [
+          ["<b>-los</b>", "-siz (eksiklik)", "arbeitslos, hoffnungslos, kostenlos"],
+          ["<b>-frei</b>", "-siz (çoğu kez iyi)", "zuckerfrei, barrierefrei, fehlerfrei"],
+          ["<b>-arm / -reich</b>", "az / çok", "fettarm, kalorienreich, erfolgreich"],
+          ["<b>-voll</b>", "dolu", "sinnvoll, wertvoll, liebevoll"],
+          ["<b>-wert / -würdig</b>", "-meye değer", "sehenswert, lesenswert, glaubwürdig"],
+          ["<b>-fähig / -bereit</b>", "-ebilir / hazır", "arbeitsfähig, hilfsbereit"],
+          ["<b>-bar</b>", "-ilebilir", "essbar, machbar, unbezahlbar"],
+          ["<b>-mäßig</b>", "-ce bakımından", "regelmäßig, zahlenmäßig"],
+          ["<b>-haft / -lich / -ig / -isch</b>", "gibi, -li", "traumhaft, freundlich, salzig, städtisch"]
+        ] },
+        { "type": "table", "h": "Kolay karışanlar", "head": ["Çift", "Fark"], "rows": [
+          ["<b>kindlich / kindisch</b>", "çocuksu (nötr) / çocukça (olumsuz)"],
+          ["<b>kostenlos / umsonst</b>", "ücretsiz / ücretsiz ya da boşuna"],
+          ["<b>sorglos / sorgenfrei</b>", "tasasız, ihmalkâr / dertsiz"],
+          ["<b>vierstündig / vierstündlich</b>", "dört saat süren / dört saatte bir"],
+          ["<b>verständlich / verständnisvoll</b>", "anlaşılır / anlayışlı"]
+        ] },
+        { "type": "table", "h": "Olumsuzluk ön ekleri", "head": ["Ön ek", "Örnek"], "rows": [
+          ["<b>un-</b>", "unmöglich, unklar"],
+          ["<b>in- / im- / ir- / il-</b> (yabancı kök)", "inkompetent, immobil, irregulär, illegal"],
+          ["<b>miss-</b>", "missverständlich"],
+          ["<b>nicht-</b> (nesnel ayrım)", "nicht öffentlich / nichtöffentlich"]
+        ] },
+        { "type": "tip", "h": "Bağlantı ses(ler)i", "text": "Ek önüne bazen -s-, -n- ya da -en- girer: hoffnung<b>s</b>los, sorge<b>n</b>frei. -ung, -heit, -keit, -schaft, -tät, -ion’dan sonra hep <b>-s-</b>." },
+        { "type": "tr", "text": "Türkçe “-siz” iki ayrı eke bölünür: eksiklik/olumsuz → <b>-los</b> (umutsuz: hoffnungslos), istenmeyenden arınmış → <b>-frei</b> (şekersiz: zuckerfrei). “-meye değer” → <b>-wert</b>, “-ebilir” → <b>-bar</b>." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Das Museum ist wirklich <b>sehenswert</b>.", "Müze gerçekten görülmeye değer."],
+          ["Der Eintritt ist <b>kostenlos</b>.", "Giriş ücretsiz."],
+          ["Ich suche <b>laktosefreie</b> Milch.", "Laktozsuz süt arıyorum."],
+          ["Der Zugang ist <b>barrierefrei</b>.", "Giriş engelsizdir."],
+          ["Diese Pilze sind nicht <b>essbar</b>.", "Bu mantarlar yenmez."],
+          ["Sei nicht so <b>kindisch</b>!", "Çocukluk etme!"],
+          ["Sie treibt <b>regelmäßig</b> Sport.", "Düzenli spor yapıyor."],
+          ["Die Kollegen sind sehr <b>hilfsbereit</b>.", "Meslektaşlar çok yardımsever."],
+          ["Der Zeuge wirkt <b>glaubwürdig</b>.", "Tanık güvenilir görünüyor."]
+        ] }
+      ],
+      "mistakes": [
+        ["alkohollos", "alkoholfrei", "İstenmeyen madde yok → -frei."],
+        ["ein zweistündlicher Film", "ein zweistündiger Film", "Süre → -ig; sıklık → -lich."],
+        ["hoffnunglos", "hoffnungslos", "-ung’dan sonra -s-."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Getränk ohne Alkohol: ein ___ Getränk", "o": ["alkoholwertes", "alkoholarmes", "alkoholfreies", "alkoholloses"], "a": "alkoholfreies", "x": "-frei = içermez." },
+        { "t": "choice", "q": "Ein Buch, das man lesen sollte, ist ___.", "o": ["leselos", "lesenswert", "lesefrei", "lesbar"], "a": "lesenswert", "x": "değer → -wert." },
+        { "t": "choice", "q": "Wenn man eine Schrift lesen kann, ist sie ___.", "o": ["lesbar", "lesenswert", "leserlos", "belesen"], "a": "lesbar", "x": "olanak → -bar." },
+        { "t": "choice", "q": "Ein Kurs, der drei Stunden dauert, ist ___.", "o": ["dreistündlich", "dreistundlich", "dreistundig", "dreistündig"], "a": "dreistündig", "x": "Süre → -ig." },
+        { "t": "choice", "q": "Ein Erwachsener, der sich albern benimmt, ist ___.", "o": ["kinderlos", "kindlich", "kinderreich", "kindisch"], "a": "kindisch", "x": "Olumsuz → kindisch." },
+        { "t": "gap", "q": "ohne Arbeit = ___", "a": ["arbeitslos"], "x": "Arbeit + s + los." },
+        { "t": "gap", "q": "reich an Vitaminen = vitamin___", "a": ["reich"], "x": "-reich." },
+        { "t": "choice", "q": "Milch mit wenig Fett ist ___.", "o": ["fettvoll", "fettlos", "fettarm", "fettreich"], "a": "fettarm", "x": "az → -arm." },
+        { "t": "choice", "q": "Wer gern hilft, ist ___.", "o": ["hilfsfrei", "hilfsbereit", "hilfbar", "hilflos"], "a": "hilfsbereit", "x": "hazır → -bereit." },
+        { "t": "choice", "q": "„unbezahlbar“ =", "o": ["parayla ölçülemez / ödenemez", "ucuz", "ücretsiz", "ödenmemiş"], "a": "parayla ölçülemez / ödenemez", "x": "un- + bezahl- + -bar." },
+        { "t": "choice", "q": "Der Chef hört zu und zeigt Mitgefühl. Er ist ___.", "o": ["verständnisvoll", "verständigt", "verstanden", "verständlich"], "a": "verständnisvoll", "x": "Anlayışlı → verständnisvoll." }
+      ],
+      "links": [
+        { "n": "Lingolia – Adjektive bilden", "u": "https://deutsch.lingolia.com/de/grammatik/adjektive/bildung" },
+        { "n": "grammis – Wortbildung", "u": "https://grammis.ids-mannheim.de/systematische-grammatik/484" }
+      ]
+    },
+    {
+      "id": "c1-wissenschaft",
+      "group": "Metin ve üslup",
+      "title": "Bilimsel ve nesnel üslup",
+      "de": "Wissenschaftssprache: unpersönlicher Stil, Hedging, Quellenverweise",
+      "summary": "Akademik Almanca “ben”i geri çeker, iddiayı <b>derecelendirir</b> ve kaynağa dayandırır.",
+      "blocks": [
+        { "type": "table", "h": "“ich / man” yerine", "head": ["Yol", "Örnek"], "rows": [
+          ["Edilgen", "Im Folgenden <b>wird untersucht</b>, ob …"],
+          ["sich lassen", "Daraus <b>lässt sich</b> schließen, dass …"],
+          ["sein + zu", "Hierbei <b>ist zu beachten</b>, dass …"],
+          ["Özne: çalışma", "<b>Die vorliegende Arbeit</b> befasst sich mit …"],
+          ["es-kalıbı", "<b>Es</b> zeigt sich, dass … / <b>Es</b> ist davon auszugehen, dass …"]
+        ] },
+        { "type": "table", "h": "İddiayı derecelendirmek (Hedging)", "head": ["Güç", "Kalıplar"], "rows": [
+          ["kesin", "zweifellos, nachweislich, es steht fest, dass …"],
+          ["güçlü tahmin", "vermutlich, aller Wahrscheinlichkeit nach, dürfte"],
+          ["temkinli", "möglicherweise, unter Umständen, könnte, es ist denkbar, dass …"],
+          ["sınırlama", "weitgehend, in der Regel, tendenziell, zumindest teilweise"],
+          ["görünüş", "es scheint, als …; die Daten deuten darauf hin, dass …"]
+        ] },
+        { "type": "table", "h": "Kaynak göstermek", "head": ["İşlev", "Kalıplar"], "rows": [
+          ["aktarma", "<b>laut</b> Meier (2020), <b>nach Ansicht von</b> …, <b>Meier zufolge</b>"],
+          ["kişi + fiil", "Meier <b>weist darauf hin</b>, dass … / <b>vertritt die Auffassung</b>, dass …"],
+          ["karşı görüş", "<b>Dem ist entgegenzuhalten</b>, dass … / <b>Dagegen spricht</b>, dass …"],
+          ["sonuç", "<b>Zusammenfassend</b> lässt sich festhalten, dass …"]
+        ] },
+        { "type": "list", "h": "Grafik betimleme", "items": [
+          "Die Grafik <b>gibt Auskunft über</b> …",
+          "Der Anteil <b>ist von</b> 20 <b>auf</b> 35 Prozent <b>gestiegen</b>. (-den -e)",
+          "Der Anteil <b>ist um</b> 15 Prozentpunkte <b>gestiegen</b>. (fark)",
+          "Im Vergleich zu … / Im Gegensatz zu … · rund, knapp (biraz altında), gut (biraz üstünde)"
+        ] },
+        { "type": "tip", "h": "Kaçınılacaklar", "text": "Konuşma sözcükleri (<i>ein bisschen, toll, kriegen, halt</i>), abartı (<i>immer, alle, total</i>), ünlem ve kanıtsız genelleme. “Ich finde” yerine: <i>Es erscheint plausibel, dass …</i>" },
+        { "type": "tr", "text": "Türkçe akademik dildeki “incelenmektedir”, “söylenebilir”, “göz önünde bulundurulmalıdır” kalıpları birebir eşleşir: <i>wird untersucht</i>, <i>lässt sich sagen</i>, <i>ist zu berücksichtigen</i>." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Die vorliegende Arbeit <b>geht der Frage nach</b>, warum so viele Menschen umziehen.", "Bu çalışma, neden bu kadar çok insanın taşındığı sorusunu ele almaktadır."],
+          ["<b>Es lässt sich feststellen</b>, dass die Zahl der Geburten sinkt.", "Doğum sayısının azaldığı saptanabilir."],
+          ["Die Ergebnisse <b>deuten darauf hin</b>, dass Schlaf das Lernen fördert.", "Sonuçlar, uykunun öğrenmeyi desteklediğine işaret ediyor."],
+          ["<b>Laut</b> einer Umfrage arbeitet jeder Dritte zu Hause.", "Bir ankete göre her üç kişiden biri evde çalışıyor."],
+          ["Der Anteil stieg <b>um</b> fünf Prozentpunkte.", "Oran beş puan arttı."],
+          ["Dies <b>dürfte</b> auf die Preise <b>zurückzuführen sein</b>.", "Bu, büyük olasılıkla fiyatlara bağlıdır."],
+          ["<b>Dem ist entgegenzuhalten</b>, dass die Stichprobe klein war.", "Buna karşı, örneklemin küçük olduğu söylenebilir."],
+          ["<b>Zusammenfassend</b> lässt sich sagen, dass das Verfahren wirkt.", "Özetle yöntemin işe yaradığı söylenebilir."]
+        ] }
+      ],
+      "mistakes": [
+        ["Ich finde, dass die Studie toll ist.", "Die Studie liefert aufschlussreiche Ergebnisse.", "Kişisel ve günlük dilden kaçın."],
+        ["Der Anteil stieg auf 5 Prozentpunkte. (fark)", "Der Anteil stieg um 5 Prozentpunkte.", "Fark → um, son değer → auf."],
+        ["Laut Meier sagt, dass …", "Laut Meier ist … / Meier sagt, dass …", "laut + isim; ayrıca “sagt” gerekmez."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Die Zahl stieg ___ 100 auf 150.", "o": ["von", "bei", "ab", "seit"], "a": "von", "x": "Başlangıç → von … auf." },
+        { "t": "choice", "q": "Die Zahl stieg von 100 auf 150, also ___ 50.", "o": ["auf", "von", "an", "um"], "a": "um", "x": "Fark → um." },
+        { "t": "choice", "q": "En temkinli ifade hangisi?", "o": ["Dies beweist einen Fehler.", "Dies ist immer ein Fehler.", "Dies könnte auf einen Fehler hindeuten.", "Dies ist zweifellos ein Fehler."], "a": "Dies könnte auf einen Fehler hindeuten.", "x": "könnte + hindeuten." },
+        { "t": "choice", "q": "Bilimsel metne en uygun olan:", "o": ["Jetzt sag ich mal, was das Wort heißt.", "Im Folgenden wird der Begriff definiert.", "Ich will euch den Begriff erklären.", "Der Begriff ist echt schwierig."], "a": "Im Folgenden wird der Begriff definiert.", "x": "Kişisiz edilgen." },
+        { "t": "choice", "q": "Die Daten deuten ___ hin, dass die Methode wirkt.", "o": ["dazu", "darauf", "darüber", "daran"], "a": "darauf", "x": "hindeuten auf." },
+        { "t": "choice", "q": "Die Arbeit befasst sich ___ der Frage der Integration.", "o": ["mit", "von", "über", "auf"], "a": "mit", "x": "sich befassen mit + Dativ." },
+        { "t": "choice", "q": "___ zufolge sind die Ergebnisse eindeutig.", "o": ["Des Autors", "Den Autor", "Die Autorin", "Der Autorin"], "a": "Der Autorin", "x": "zufolge (sonda) + Dativ." },
+        { "t": "choice", "q": "„knapp 30 Prozent“ =", "o": ["tam %30", "%30’dan çok fazla", "%30’un biraz altında", "%30’un biraz üstünde"], "a": "%30’un biraz altında", "x": "knapp = az altında; gut = az üstünde." },
+        { "t": "gap", "q": "Daraus lässt ___ schließen, dass die Nachfrage steigt.", "a": ["sich"], "x": "sich lassen + mastar." },
+        { "t": "gap", "q": "Zusammenfassend ist fest___, dass weitere Studien nötig sind. (festhalten, sein + zu)", "a": ["zuhalten"], "x": "fest|zu|halten." },
+        { "t": "order", "q": "“Hierbei” ile başla:", "w": ["hierbei", "ist", "der", "Kontext", "zu", "berücksichtigen"], "a": "Hierbei ist der Kontext zu berücksichtigen.", "x": "sein + zu + mastar." }
+      ],
+      "links": [
+        { "n": "grammis – Aktiv und Passiv", "u": "https://grammis.ids-mannheim.de/systematische-grammatik/928" },
+        { "n": "DWDS – örnek metinler", "u": "https://www.dwds.de" },
+        { "n": "Schubert – Wortschatz (ileri)", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_c1/c1_wortschatz1.htm" }
       ]
     }
   ]

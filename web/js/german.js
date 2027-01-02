@@ -104,7 +104,9 @@ export async function showGerman(level) {
       <div class="de-topics">
         ${topics.map((t, i) => {
           const best = G.prog.best[t.id];
-          return `<button class="de-topic ${G.prog.done[t.id] ? 'done' : ''}" data-de="topic" data-id="${esc(t.id)}">
+          // Bölüm değişince araya başlık girer; konu numarası seviye boyunca sürer
+          const sec = t.group && t.group !== topics[i - 1]?.group ? `<h3 class="de-group">${esc(t.group)}</h3>` : '';
+          return `${sec}<button class="de-topic ${G.prog.done[t.id] ? 'done' : ''}" data-de="topic" data-id="${esc(t.id)}">
             <span class="de-num">${G.prog.done[t.id] ? ic('check') : i + 1}</span>
             <span class="de-tt"><b>${esc(t.title)}</b><small class="muted">${esc(t.de || '')}</small>
               <span class="de-sum">${rich(t.summary || '')}</span></span>

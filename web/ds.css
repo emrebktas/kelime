@@ -853,3 +853,6 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 @media (max-width: 760px) {
   #ielts-pop { left: 8px; right: 8px; top: auto; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 36; animation-name: ds-pop; }
 }
+
+/* Mobilde kenar tetikleyicisi yer kaplamasın: ızgarada satır açıp kısa sayfaları aşağı itiyordu */
+@media (max-width: 760px) { #rail-hot { display: none; } }

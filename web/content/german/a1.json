@@ -1,7 +1,7 @@
 {
   "level": "A1",
   "title": "Başlangıç",
-  "intro": "Almancanın temel taşları: fiil çekimi, cümlede fiilin yeri (V2), artikeller, <b>Nominativ–Akkusativ–Dativ</b>’e giriş, modal ve ayrılabilen fiiller, Perfekt. Konular Goethe-Zertifikat A1 ve “Profile Deutsch” sıralamasına göre dizildi.",
+  "intro": "Almancanın temel taşları: <b>okunuş</b>, fiil çekimi, cümlede fiilin yeri (V2), artikeller, <b>Nominativ–Akkusativ–Dativ</b>’e giriş, sayılar, saat ve yer, modal ve ayrılabilen fiiller, Perfekt ile <i>war / hatte</i>. Konular kolaydan zora dizildi.",
   "sources": [
     { "n": "Goethe-Institut – Deutschprüfungen A1–C2", "u": "https://www.goethe.de/de/spr/prf.html" },
     { "n": "Lingolia Deutsch – Grammatik", "u": "https://deutsch.lingolia.com/de/grammatik" },
@@ -10,7 +10,87 @@
   ],
   "topics": [
     {
+      "id": "a1-aussprache",
+      "group": "Başlangıç ve cümle",
+      "title": "Alfabe, okunuş ve yazım",
+      "de": "Alphabet, Aussprache, Groß- und Kleinschreibung",
+      "summary": "Almanca büyük ölçüde <b>yazıldığı gibi okunur</b>; birkaç harf birleşimini (ei, ie, eu, ch, sch, st, sp) öğrenince her kelimeyi okuyabilirsin.",
+      "blocks": [
+        { "type": "table", "h": "Ünlüler ve ünlü birleşimleri", "head": ["Yazım", "Okunuş", "Örnek"], "rows": [
+          ["<b>ä</b>", "açık e", "das M<b>ä</b>dchen, sp<b>ä</b>t"],
+          ["<b>ö</b>, <b>ü</b>", "Türkçedeki ö, ü", "sch<b>ö</b>n, f<b>ü</b>nf"],
+          ["<b>ei</b>, <b>ai</b>", "ay", "m<b>ei</b>n, der M<b>ai</b>"],
+          ["<b>ie</b>", "uzun i", "v<b>ie</b>l, l<b>ie</b>ben"],
+          ["<b>eu</b>, <b>äu</b>", "oy", "n<b>eu</b>, die H<b>äu</b>ser"],
+          ["<b>au</b>", "au (tek hece)", "das H<b>au</b>s"],
+          ["ünlü + <b>h</b>", "ünlü uzar, h okunmaz", "f<b>ah</b>ren, <b>ih</b>r"]
+        ], "note": "En sık karışan çift: <b>ei</b> = ay, <b>ie</b> = uzun i. W<b>ei</b>n (şarap) ↔ W<b>ie</b>n (Viyana)." },
+        { "type": "table", "h": "Ünsüzler", "head": ["Yazım", "Okunuş", "Örnek"], "rows": [
+          ["<b>w</b>", "v", "das <b>W</b>asser"],
+          ["<b>v</b>", "çoğunlukla f; yabancı kelimelerde v", "der <b>V</b>ater, die <b>V</b>ase"],
+          ["<b>z</b>, <b>tz</b>", "ts", "<b>z</b>wei, die Ka<b>tz</b>e"],
+          ["<b>s</b> + ünlü", "z", "<b>s</b>ieben, le<b>s</b>en"],
+          ["<b>ß</b>, <b>ss</b>", "s", "hei<b>ß</b>en, das Wa<b>ss</b>er"],
+          ["<b>sch</b>", "ş", "die <b>Sch</b>ule"],
+          ["<b>st</b>-, <b>sp</b>- (hece başı)", "şt, şp", "die <b>St</b>adt, <b>sp</b>ielen"],
+          ["<b>ch</b> (a, o, u, au sonrası)", "gırtlaktan h", "das Bu<b>ch</b>, a<b>ch</b>t"],
+          ["<b>ch</b> (e, i, ä, ö, ü ve ünsüz sonrası)", "yumuşak, h ile ş arası", "i<b>ch</b>, mö<b>ch</b>ten"],
+          ["<b>j</b>", "y", "<b>j</b>a, das <b>J</b>ahr"],
+          ["<b>qu</b>", "kv", "die <b>Qu</b>alität"],
+          ["-<b>ig</b> (kelime sonu)", "standartta -iç’e yakın", "zwanz<b>ig</b>"]
+        ] },
+        { "type": "list", "h": "Söyleyişte dikkat", "items": [
+          "Kelime sonunda <b>b, d, g</b> sertleşir: <i>der Tag</i> → “tak”, <i>das Kind</i> → “kint”.",
+          "Çift ünsüzden önceki ünlü <b>kısa</b>dır: <i>offen, kommen</i>. Tek ünsüzden önceki çoğunlukla <b>uzun</b>: <i>der Ofen</i>.",
+          "ß uzun ünlü ya da ikili ünlüden sonra (<i>Straße, heißen</i>), ss kısa ünlüden sonra (<i>Wasser, müssen</i>) yazılır.",
+          "Vurgu çoğu kelimede ilk hecededir; be-, ge-, er-, ver- gibi ekler vurgusuzdur: <i>verstehen</i>."
+        ] },
+        { "type": "list", "h": "Büyük harf", "items": [
+          "<b>Bütün isimler</b> büyük harfle başlar: <i>der Tisch, die Liebe</i>.",
+          "Resmî hitap zamiri <b>Sie, Ihnen, Ihr</b> her yerde büyüktür.",
+          "<b>ich</b> cümle ortasında küçük yazılır (İngilizce “I” gibi değil).",
+          "Dil ve sıfatlar: <i>Ich lerne <b>D</b>eutsch</i> (isim), <i>ein <b>d</b>eutsches Buch</i> (sıfat)."
+        ] },
+        { "type": "tip", "h": "Adını harflemek", "text": "“Buchstabieren Sie bitte!” dendiğinde harflerin Almanca adını söylersin: A (a), B (be), C (tse), E (e), G (ge), H (ha), I (i), J (yot), K (ka), Q (ku), V (fau), W (ve), X (iks), Y (üpsilon), Z (tset). ş, ç, ğ, ı Almancada yoktur; “S mit Cedille” ya da düz harf denir." },
+        { "type": "tr", "text": "<b>z</b> ve <b>s</b> tuzaktır: Almanca <i>z</i> Türkçe “ts”, ünlü önündeki <i>s</i> ise Türkçe “z” gibidir. <i>Zeit</i> → “tsayt”, <i>Sie</i> → “zi”. Almancada <i>ı</i> sesi yazıda yoktur; <i>I</i> harfi hep “i”dir." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Ich spiele gern.", "Oynamayı severim. (sp → şp)"],
+          ["Die Straße ist sehr breit.", "Cadde çok geniş. (st → şt, ß → s)"],
+          ["Wie schreibt man das?", "Bu nasıl yazılıyor?"],
+          ["Können Sie das bitte buchstabieren?", "Bunu harf harf söyler misiniz?"],
+          ["Mein Nachbar kommt aus Wien.", "Komşum Viyanalı."],
+          ["Der Wein ist weiß.", "Şarap beyaz."],
+          ["Acht Bücher liegen auf dem Tisch.", "Masada sekiz kitap var."],
+          ["Zwei Katzen sitzen im Zimmer.", "Odada iki kedi oturuyor."]
+        ] }
+      ],
+      "mistakes": [
+        ["ich komme aus der türkei.", "Ich komme aus der Türkei.", "Cümle başı ve isimler büyük harfle."],
+        ["Kommen sie aus Berlin, Herr Klein?", "Kommen Sie aus Berlin, Herr Klein?", "Resmî hitap “Sie” büyük yazılır."],
+        ["die Strasse", "die Straße", "Uzun a’dan sonra ß (İsviçre’de ss yazılır)."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "„ei“ nasıl okunur? (mein)", "o": ["uzun i", "ey", "oy", "ay"], "a": "ay", "x": "mein → “mayn”." },
+        { "t": "choice", "q": "„ie“ nasıl okunur? (viel)", "o": ["iye", "oy", "uzun i", "ay"], "a": "uzun i", "x": "viel → “fiil”." },
+        { "t": "choice", "q": "„Zeit“ kelimesinin okunuşuna en yakın olan:", "o": ["zeyt", "tsayt", "tsiit", "zayt"], "a": "tsayt", "x": "z = ts, ei = ay." },
+        { "t": "choice", "q": "Hangisinde „st“ sesi „şt“ gibi okunur?", "o": ["die Stadt", "die Post", "das Fest", "der Gast"], "a": "die Stadt", "x": "Yalnız hece/kelime başında şt." },
+        { "t": "choice", "q": "„neu“ nasıl okunur?", "o": ["noy", "nay", "neu", "nö"], "a": "noy", "x": "eu = oy." },
+        { "t": "choice", "q": "Hangi kelimede „v“ f gibi okunur?", "o": ["die Vase", "das Video", "das Visum", "der Vater"], "a": "der Vater", "x": "Almanca kökenli kelimelerde v = f." },
+        { "t": "choice", "q": "Hangisi doğru yazılmış?", "o": ["Meine Mutter Trinkt Tee.", "Meine mutter trinkt Tee.", "Meine Mutter trinkt Tee.", "meine Mutter trinkt tee."], "a": "Meine Mutter trinkt Tee.", "x": "Cümle başı + bütün isimler büyük; fiil küçük." },
+        { "t": "choice", "q": "Hangisi doğru yazılmış?", "o": ["Heute Lerne ich deutsch.", "Heute lerne ich Deutsch.", "heute lerne ich Deutsch.", "Heute lerne Ich Deutsch."], "a": "Heute lerne ich Deutsch.", "x": "ich cümle içinde küçük, dil adı büyük." },
+        { "t": "choice", "q": "der Tag: sondaki g nasıl duyulur?", "o": ["ğ", "k", "g", "ş"], "a": "k", "x": "Kelime sonunda g → k." },
+        { "t": "choice", "q": "„Wasser“ nasıl okunur?", "o": ["vasa(r)", "fasser", "vazır", "wazer"], "a": "vasa(r)", "x": "w = v, ss = s; sondaki -er zayıf bir a gibi duyulur." },
+        { "t": "choice", "q": "Hangi kelimede „ch“ gırtlaktan, sert okunur?", "o": ["das Mädchen", "ich", "die Milch", "das Buch"], "a": "das Buch", "x": "a, o, u, au’dan sonra sert ch." },
+        { "t": "gap", "q": "ß harfi yoksa yerine ne yazılır? heißen → hei___en", "a": ["ss"], "x": "ß → ss." }
+      ],
+      "links": [
+        { "n": "mein-deutschbuch – Grammatik-Übersicht", "u": "https://mein-deutschbuch.de/grammatik/" },
+        { "n": "Duden – Rechtschreibregeln", "u": "https://www.duden.de/sprachwissen/rechtschreibregeln" }
+      ]
+    },
+    {
       "id": "a1-praesens",
+      "group": "Başlangıç ve cümle",
       "title": "Şahıs zamirleri ve Präsens",
       "de": "Personalpronomen · Präsens (regelmäßige Verben) · sein / haben",
       "summary": "Almancada fiil, öznenin şahsına göre ek alır. Kök + ek mantığı Türkçeye çok benzer: <i>gel-iyorum</i> ↔ <i>komm-e</i>.",
@@ -39,7 +119,15 @@
           ["<b>Wohnst</b> du in Berlin?", "Berlin’de mi oturuyorsun?"],
           ["Er <b>arbeitet</b> bei Siemens.", "O, Siemens’te çalışıyor."],
           ["Wir <b>sind</b> Studenten.", "Biz öğrenciyiz."],
-          ["<b>Haben</b> Sie Zeit?", "Vaktiniz var mı?"]
+          ["<b>Haben</b> Sie Zeit?", "Vaktiniz var mı?"],
+          ["Wie <b>heißen</b> Sie?", "Adınız nedir?"],
+          ["Meine Schwester <b>lernt</b> Medizin in Ankara.", "Kız kardeşim Ankara’da tıp okuyor."],
+          ["Ihr <b>tanzt</b> sehr gut!", "Çok iyi dans ediyorsunuz!"],
+          ["Was <b>kostet</b> das Brot?", "Ekmek ne kadar?"],
+          ["Ich <b>habe</b> heute keine Zeit.", "Bugün vaktim yok."],
+          ["<b>Seid</b> ihr schon zu Hause?", "Evde misiniz artık?"],
+          ["Die Kinder <b>spielen</b> Fußball.", "Çocuklar futbol oynuyor."],
+          ["Der Kurs <b>dauert</b> zwei Stunden.", "Kurs iki saat sürüyor."]
         ] }
       ],
       "mistakes": [
@@ -58,7 +146,14 @@
         { "t": "choice", "q": "Anna und Tom ___ aus England.", "o": ["kommt", "kommen", "kommst", "komme"], "a": "kommen", "x": "Anna und Tom = sie (çoğul) → -en." },
         { "t": "gap", "q": "Was ___ du? – Ich lerne Deutsch. (machen)", "a": ["machst"], "x": "du → -st" },
         { "t": "order", "w": ["ich", "bin", "Lehrerin"], "a": "Ich bin Lehrerin.", "x": "Meslek söylerken artikel kullanılmaz: Ich bin Lehrerin." },
-        { "t": "choice", "q": "Sie ___ (o, kadın) sehr nett.", "o": ["sind", "ist", "bist", "seid"], "a": "ist", "x": "sie (tekil, o) → ist." }
+        { "t": "choice", "q": "Sie ___ (o, kadın) sehr nett.", "o": ["sind", "ist", "bist", "seid"], "a": "ist", "x": "sie (tekil, o) → ist." },
+        { "t": "gap", "q": "Die Lehrerin ___ (öffnen) das Fenster.", "a": ["öffnet"], "x": "Kök öffn- → söylenebilmesi için araya -e-: öffnet." },
+        { "t": "choice", "q": "Warum ___ ihr so spät?", "o": ["kommst", "kommen", "komme", "kommt"], "a": "kommt", "x": "ihr → -t." },
+        { "t": "gap", "q": "Wie lange ___ (warten) du schon?", "a": ["wartest"], "x": "Kök -t ile bitiyor → wart<b>est</b>." },
+        { "t": "choice", "q": "Meine Eltern ___ einen Garten.", "o": ["hat", "habe", "haben", "habt"], "a": "haben", "x": "Meine Eltern = sie (çoğul) → haben." },
+        { "t": "gap", "q": "Ich ___ (sein) 28 Jahre alt.", "a": ["bin"], "x": "ich bin." },
+        { "t": "choice", "q": "Du ___ zu viel.", "o": ["arbeiten", "arbeitest", "arbeitet", "arbeitst"], "a": "arbeitest", "x": "arbeit- + -est." },
+        { "t": "order", "q": "“Anna mühendistir.” Cümleyi kur:", "w": ["Anna", "ist", "Ingenieurin"], "a": "Anna ist Ingenieurin.", "x": "Meslekte artikel kullanılmaz." }
       ],
       "links": [
         { "n": "Lingolia – Verben", "u": "https://deutsch.lingolia.com/de/grammatik/verben", "d": "kural özeti ve alıştırmalar" },
@@ -69,6 +164,7 @@
     },
     {
       "id": "a1-vokalwechsel",
+      "group": "Başlangıç ve cümle",
       "title": "Düzensiz fiiller (ünlü değişimi)",
       "de": "Unregelmäßige Verben im Präsens: e → i / ie, a → ä",
       "summary": "Bazı sık fiillerde <b>sadece du ve er/sie/es</b> şahıslarında kökteki ünlü değişir: <i>ich fahre → du fährst</i>, <i>ich spreche → er spricht</i>.",
@@ -90,7 +186,15 @@
           ["Er <b>spricht</b> Deutsch und Türkisch.", "O, Almanca ve Türkçe konuşuyor."],
           ["<b>Liest</b> du gern?", "Okumayı sever misin?"],
           ["Sie <b>nimmt</b> den Bus.", "O, otobüse biniyor."],
-          ["Ich <b>weiß</b> es nicht.", "Bilmiyorum."]
+          ["Ich <b>weiß</b> es nicht.", "Bilmiyorum."],
+          ["Mein Vater <b>schläft</b> noch.", "Babam hâlâ uyuyor."],
+          ["<b>Isst</b> du Fleisch?", "Et yer misin?"],
+          ["Die Ärztin <b>gibt</b> mir ein Rezept.", "Doktor bana bir reçete veriyor."],
+          ["Wann <b>trifft</b> Paul seine Freunde?", "Paul arkadaşlarıyla ne zaman buluşuyor?"],
+          ["Das Baby <b>sieht</b> dich an.", "Bebek sana bakıyor."],
+          ["Du <b>vergisst</b> immer deinen Schlüssel.", "Anahtarını hep unutuyorsun."],
+          ["Der Bus <b>hält</b> hier nicht.", "Otobüs burada durmuyor."],
+          ["Ihr <b>sprecht</b> zu schnell.", "Çok hızlı konuşuyorsunuz."]
         ] }
       ],
       "mistakes": [
@@ -108,7 +212,14 @@
         { "t": "choice", "q": "Ich ___ nicht, wo er wohnt.", "o": ["weiß", "weißt", "wisse", "wissen"], "a": "weiß", "x": "wissen: ich weiß." },
         { "t": "gap", "q": "Der Zug ___ (fahren) um 8 Uhr.", "a": ["fährt", "faehrt"], "x": "a → ä: er fährt." },
         { "t": "choice", "q": "___ ihr den Film?", "o": ["Seht", "Sieht", "Siehst", "Sehen"], "a": "Seht", "x": "ihr düzenli: seht." },
-        { "t": "order", "w": ["mein", "Bruder", "läuft", "jeden", "Morgen"], "a": "Mein Bruder läuft jeden Morgen.", "alt": ["Jeden Morgen läuft mein Bruder."], "x": "laufen: au → äu (er läuft)." }
+        { "t": "order", "w": ["mein", "Bruder", "läuft", "jeden", "Morgen"], "a": "Mein Bruder läuft jeden Morgen.", "alt": ["Jeden Morgen läuft mein Bruder."], "x": "laufen: au → äu (er läuft)." },
+        { "t": "gap", "q": "Was ___ (lesen) Paula gerade?", "a": ["liest"], "x": "e → ie: sie liest." },
+        { "t": "choice", "q": "Der Lehrer ___ uns viele Hausaufgaben.", "o": ["geben", "gibst", "gebt", "gibt"], "a": "gibt", "x": "geben: er gibt." },
+        { "t": "choice", "q": "___ ihr gern Gemüse?", "o": ["Ist", "Isst", "Esst", "Essen"], "a": "Esst", "x": "ihr’de ünlü değişmez: esst." },
+        { "t": "gap", "q": "Lena ___ (tragen) heute ein Kleid.", "a": ["trägt"], "x": "a → ä: sie trägt." },
+        { "t": "gap", "q": "Du ___ (vergessen) alles!", "a": ["vergisst"], "x": "e → i: du vergisst." },
+        { "t": "choice", "q": "Wann ___ du deine Mutter?", "o": ["treffst", "triffst", "trifft", "trefft"], "a": "triffst", "x": "treffen: du triffst." },
+        { "t": "order", "q": "Ja/Nein sorusu kur:", "w": ["sprichst", "du", "Türkisch"], "a": "Sprichst du Türkisch?", "x": "Evet/hayır sorusunda fiil başta." }
       ],
       "links": [
         { "n": "mein-deutschbuch – Unregelmäßige Verben", "u": "https://mein-deutschbuch.de/grammatikuebungen-unregelmaessige-verben/" },
@@ -117,6 +228,7 @@
     },
     {
       "id": "a1-satzbau",
+      "group": "Başlangıç ve cümle",
       "title": "Cümle yapısı: fiil 2. sırada",
       "de": "Satzbau: Aussagesatz (V2), W-Fragen, Ja/Nein-Fragen",
       "summary": "Almancanın altın kuralı: düz cümlede <b>çekimli fiil her zaman 2. pozisyondadır</b>. 1. pozisyona ne gelirse gelsin (özne, zaman, yer), fiil yerinden oynamaz.",
@@ -140,7 +252,15 @@
           ["Am Wochenende <b>spiele</b> ich Fußball.", "Hafta sonu futbol oynarım."],
           ["Woher <b>kommen</b> Sie?", "Nerelisiniz?"],
           ["<b>Sprichst</b> du Deutsch?", "Almanca konuşuyor musun?"],
-          ["Morgen <b>fahren</b> wir nach München.", "Yarın Münih’e gidiyoruz."]
+          ["Morgen <b>fahren</b> wir nach München.", "Yarın Münih’e gidiyoruz."],
+          ["Nach der Arbeit <b>gehe</b> ich einkaufen.", "İşten sonra alışverişe gidiyorum."],
+          ["Wann <b>beginnt</b> der Kurs?", "Kurs ne zaman başlıyor?"],
+          ["Warum <b>lernst</b> du Deutsch?", "Neden Almanca öğreniyorsun?"],
+          ["<b>Hast</b> du morgen Zeit?", "Yarın vaktin var mı?"],
+          ["Meistens <b>frühstücken</b> wir um acht.", "Çoğunlukla sekizde kahvaltı ederiz."],
+          ["Wie viele Geschwister <b>haben</b> Sie?", "Kaç kardeşiniz var?"],
+          ["In Köln <b>regnet</b> es oft.", "Köln’de sık sık yağmur yağar."],
+          ["Wer <b>ist</b> das?", "Bu kim?"]
         ] }
       ],
       "mistakes": [
@@ -157,7 +277,13 @@
         { "t": "choice", "q": "___ fährst du? – Nach Wien.", "o": ["Wohin", "Woher", "Wo", "Wie"], "a": "Wohin", "x": "Nereye? → Wohin." },
         { "t": "order", "w": ["um", "7", "Uhr", "stehe", "ich", "auf"], "a": "Um 7 Uhr stehe ich auf.", "alt": ["Ich stehe um 7 Uhr auf."], "x": "“Um 7 Uhr” tek bir öğedir (pozisyon 1); fiil arkasından gelir." },
         { "t": "choice", "q": "Hangisi doğru?", "o": ["Jetzt wir gehen nach Hause.", "Jetzt gehen wir nach Hause.", "Jetzt gehen nach Hause wir.", "Wir jetzt gehen nach Hause."], "a": "Jetzt gehen wir nach Hause.", "x": "Jetzt (1) – gehen (2) – wir." },
-        { "t": "gap", "q": "___ heißt du? – Ich heiße Elif.", "a": ["Wie"], "x": "İsim sorarken: Wie heißt du?" }
+        { "t": "gap", "q": "___ heißt du? – Ich heiße Elif.", "a": ["Wie"], "x": "İsim sorarken: Wie heißt du?" },
+        { "t": "choice", "q": "___ kostet die Karte? – 12 Euro.", "o": ["Wer", "Was", "Wo", "Wann"], "a": "Was", "x": "Fiyat sorusu: Was kostet …? / Wie viel kostet …?" },
+        { "t": "choice", "q": "___ Kinder haben Sie? – Zwei.", "o": ["Wie viele", "Wie viel", "Wie lange", "Wie alt"], "a": "Wie viele", "x": "Sayılabilir çoğul → wie viele." },
+        { "t": "gap", "q": "___ beginnt der Film? – Um acht.", "a": ["Wann"], "h": "Zaman soruluyor.", "x": "Zaman → wann." },
+        { "t": "order", "q": "“Yarın” ile başla:", "w": ["morgen", "fahren", "wir", "nach", "Bonn"], "a": "Morgen fahren wir nach Bonn.", "x": "Zaman başta → fiil 2., özne 3. sırada." },
+        { "t": "choice", "q": "Hangisi doğru bir Ja/Nein sorusudur?", "o": ["Kaffee du trinkst?", "Was trinkst du?", "Du trinkst Kaffee wo?", "Trinkst du Kaffee?"], "a": "Trinkst du Kaffee?", "x": "Ja/Nein sorusunda çekimli fiil ilk sırada." },
+        { "t": "gap", "q": "___ lernst du Deutsch? – Weil ich in Wien arbeite.", "a": ["Warum", "Wieso", "Weshalb"], "x": "Neden → warum." }
       ],
       "links": [
         { "n": "Lingolia – Satzbau", "u": "https://deutsch.lingolia.com/de/grammatik/satzbau" },
@@ -165,7 +291,62 @@
       ]
     },
     {
+      "id": "a1-konjunktionen",
+      "group": "Başlangıç ve cümle",
+      "title": "Cümleleri bağlamak: und, aber, oder, denn, sondern",
+      "de": "Konjunktionen auf Position 0 (ADUSO)",
+      "summary": "<b>A</b>ber, <b>d</b>enn, <b>u</b>nd, <b>s</b>ondern, <b>o</b>der: bu beş bağlaç cümlede yer kaplamaz (<b>0. konum</b>); arkasından normal cümle sırası gelir.",
+      "blocks": [
+        { "type": "table", "h": "Anlam ve virgül", "head": ["Bağlaç", "Anlam", "Virgül", "Örnek"], "rows": [
+          ["<b>und</b>", "ve", "gerekmez", "Ich koche <b>und</b> du spülst."],
+          ["<b>oder</b>", "veya", "gerekmez", "Trinkst du Tee <b>oder</b> Kaffee?"],
+          ["<b>aber</b>", "ama", "var", "Ich bin müde, <b>aber</b> ich arbeite."],
+          ["<b>denn</b>", "çünkü", "var", "Ich esse, <b>denn</b> ich habe Hunger."],
+          ["<b>sondern</b>", "(değil) … tersine", "var", "Das ist nicht Tee, <b>sondern</b> Kaffee."]
+        ] },
+        { "type": "table", "h": "0. konum ne demek?", "head": ["1. cümle", "0", "1", "2 (fiil)", "…"], "rows": [
+          ["Ich bin krank,", "<b>denn</b>", "ich", "<b>habe</b>", "Fieber."],
+          ["Er kommt heute nicht,", "<b>aber</b>", "morgen", "<b>hat</b>", "er Zeit."]
+        ] },
+        { "type": "tip", "h": "aber ↔ sondern", "text": "<b>sondern</b> yalnızca olumsuz bir cümleden sonra ve “onun yerine” anlamında gelir: nicht rot, <b>sondern</b> blau. Karşıtlık ekleniyorsa <b>aber</b>: nicht billig, <b>aber</b> gut." },
+        { "type": "tip", "h": "Aynı özne", "text": "Özne aynıysa und/oder/aber/sondern’den sonra tekrar edilmeyebilir: Ich gehe nach Hause und (ich) koche. <b>denn</b>’den sonra özne düşmez." },
+        { "type": "tr", "text": "Türkçedeki “çünkü” tam olarak <b>denn</b> gibi çalışır: ardından normal cümle gelir. A2’de göreceğin <b>weil</b> ise aynı anlamdadır ama fiili sona atar." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Ich heiße Deniz <b>und</b> ich komme aus Bursa.", "Adım Deniz ve Bursalıyım."],
+          ["Möchtest du hier bleiben <b>oder</b> gehen wir?", "Burada mı kalmak istersin yoksa gidelim mi?"],
+          ["Das Hotel ist klein, <b>aber</b> sehr schön.", "Otel küçük ama çok güzel."],
+          ["Ich lerne viel, <b>denn</b> ich habe bald eine Prüfung.", "Çok çalışıyorum çünkü yakında sınavım var."],
+          ["Sie kommt nicht am Montag, <b>sondern</b> am Dienstag.", "Pazartesi değil, salı geliyor."],
+          ["Er ist alt, <b>aber</b> er läuft jeden Tag.", "Yaşlı ama her gün koşuyor."],
+          ["Wir essen nicht im Restaurant, <b>sondern</b> zu Hause.", "Restoranda değil evde yiyoruz."],
+          ["Ruf mich an <b>oder</b> schreib mir!", "Beni ara ya da bana yaz!"]
+        ] }
+      ],
+      "mistakes": [
+        ["Ich bleibe hier, denn bin ich müde.", "Ich bleibe hier, denn ich bin müde.", "denn yer kaplamaz; özne hemen gelir."],
+        ["Das ist nicht mein Bruder, aber mein Cousin.", "Das ist nicht mein Bruder, sondern mein Cousin.", "Düzeltme → sondern."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Ich trinke keinen Kaffee, ___ Tee.", "o": ["dass", "denn", "weil", "sondern"], "a": "sondern", "x": "Olumsuz + yerine → sondern." },
+        { "t": "choice", "q": "Ich gehe ins Bett, ___ ich bin müde.", "o": ["oder", "sondern", "denn", "und dann"], "a": "denn", "x": "Neden → denn." },
+        { "t": "choice", "q": "Die Wohnung ist teuer, ___ sie ist sehr schön.", "o": ["oder", "aber", "sondern", "dass"], "a": "aber", "x": "Karşıtlık → aber." },
+        { "t": "choice", "q": "Fährst du mit dem Bus ___ mit dem Zug?", "o": ["oder", "denn", "aber", "sondern"], "a": "oder", "x": "Seçenek → oder." },
+        { "t": "choice", "q": "Ich lerne Deutsch, denn ___.", "o": ["ich arbeite in Wien", "ich in Wien arbeite", "in Wien ich arbeite", "arbeite ich in Wien"], "a": "ich arbeite in Wien", "x": "0. konum: özne + fiil." },
+        { "t": "gap", "q": "Meine Mutter kocht ___ mein Vater deckt den Tisch. (ve)", "a": ["und"], "x": "Ekleme → und." },
+        { "t": "gap", "q": "Er kommt nicht aus Spanien, ___ aus Portugal.", "a": ["sondern"], "x": "nicht … sondern." },
+        { "t": "gap", "q": "Ich kann heute nicht kommen, ___ ich muss arbeiten. (çünkü)", "a": ["denn"], "x": "denn + normal sıra (weil olsaydı fiil sona giderdi)." },
+        { "t": "choice", "q": "Hangisi doğru?", "o": ["Er ist krank, aber arbeitet er.", "Er ist krank, sondern er arbeitet.", "Er ist krank, aber er arbeiten.", "Er ist krank, aber er arbeitet."], "a": "Er ist krank, aber er arbeitet.", "x": "aber + özne + fiil." },
+        { "t": "order", "q": "Tamamla: Ich nehme einen Schirm, …", "w": ["denn", "es", "regnet", "heute"], "a": "denn es regnet heute", "x": "denn + özne + fiil." },
+        { "t": "order", "q": "Tamamla: Heute habe ich keine Zeit, …", "w": ["aber", "morgen", "komme", "ich", "gern"], "a": "aber morgen komme ich gern", "alt": ["aber ich komme morgen gern", "aber ich komme gern morgen"], "x": "aber + morgen (1) + fiil (2)." }
+      ],
+      "links": [
+        { "n": "mein-deutschbuch – Konjunktionen", "u": "https://mein-deutschbuch.de/konjunktionen/" },
+        { "n": "Lingolia – Konjunktionen", "u": "https://deutsch.lingolia.com/de/grammatik/satzbau/konjunktionen" }
+      ]
+    },
+    {
       "id": "a1-artikel",
+      "group": "İsim, artikel ve hâller",
       "title": "İsimler, artikeller ve çoğul",
       "de": "Nomen: Genus, bestimmter / unbestimmter Artikel, Plural",
       "summary": "Her Almanca ismin bir cinsiyeti vardır: <b>der</b> (eril), <b>die</b> (dişil), <b>das</b> (nötr). Çoğulda hepsi <b>die</b> olur. İsimler her zaman büyük harfle yazılır.",
@@ -192,7 +373,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["Das ist <b>ein</b> Handy. <b>Das</b> Handy ist neu.", "Bu bir cep telefonu. Telefon yeni."],
           ["Hier ist <b>eine</b> Apotheke.", "Burada bir eczane var."],
-          ["<b>Die</b> Kinder spielen im Park.", "Çocuklar parkta oynuyor."]
+          ["<b>Die</b> Kinder spielen im Park.", "Çocuklar parkta oynuyor."],
+          ["<b>Der</b> Tisch ist alt, aber <b>die</b> Stühle sind neu.", "Masa eski ama sandalyeler yeni."],
+          ["Ich habe <b>eine</b> Frage.", "Bir sorum var."],
+          ["<b>Das</b> Brötchen kostet 50 Cent.", "Küçük ekmek 50 sent."],
+          ["Wo sind <b>die</b> Schlüssel?", "Anahtarlar nerede?"],
+          ["Das sind <b>Äpfel</b> aus Italien.", "Bunlar İtalya’dan elmalar."],
+          ["<b>Die</b> Lehrerin heißt Frau Braun.", "Öğretmenin adı Bayan Braun."],
+          ["<b>Das</b> Wetter ist schön.", "Hava güzel."],
+          ["Hier wohnen zwei <b>Familien</b>.", "Burada iki aile yaşıyor."]
         ] }
       ],
       "mistakes": [
@@ -210,7 +399,14 @@
         { "t": "gap", "q": "eine Frau – drei ___", "a": ["Frauen"], "x": "die Frau, die Frauen (-en)." },
         { "t": "gap", "q": "ein Auto – viele ___", "a": ["Autos"], "x": "Yabancı kökenli: -s." },
         { "t": "choice", "q": "___ Information ist richtig.", "o": ["Der", "Die", "Das"], "a": "Die", "x": "-ion → die." },
-        { "t": "choice", "q": "Hier ist ___ Kino.", "o": ["ein", "eine"], "a": "ein", "x": "das Kino → ein." }
+        { "t": "choice", "q": "Hier ist ___ Kino.", "o": ["ein", "eine"], "a": "ein", "x": "das Kino → ein." },
+        { "t": "choice", "q": "___ Universität liegt im Zentrum.", "o": ["Der", "Die", "Das"], "a": "Die", "x": "-tät → die." },
+        { "t": "choice", "q": "___ Frühling beginnt im März.", "o": ["Das", "Der", "Die"], "a": "Der", "x": "Mevsimler → der." },
+        { "t": "choice", "q": "___ Häuschen ist klein und alt.", "o": ["Die", "Das", "Der"], "a": "Das", "x": "-chen → das." },
+        { "t": "gap", "q": "ein Buch – fünf ___", "a": ["Bücher"], "x": "Umlaut + -er: Bücher." },
+        { "t": "gap", "q": "ein Tisch – zwei ___", "a": ["Tische"], "x": "der Tisch → die Tische." },
+        { "t": "gap", "q": "ein Lehrer – drei ___", "a": ["Lehrer"], "x": "-er ile biten eril isimler çoğulda genelde değişmez." },
+        { "t": "choice", "q": "Hangisi çoğul?", "o": ["das Wohnen", "die Wohnungen", "die Wohnung", "der Wohnort"], "a": "die Wohnungen", "x": "-ung → çoğul -ungen." }
       ],
       "links": [
         { "n": "Lingolia – Nomen und Artikel", "u": "https://deutsch.lingolia.com/de/grammatik/nomen" },
@@ -219,7 +415,68 @@
       ]
     },
     {
+      "id": "a1-nullartikel",
+      "group": "İsim, artikel ve hâller",
+      "title": "Artikelsiz kullanım",
+      "de": "Nullartikel: Wann steht kein Artikel?",
+      "summary": "Almancada her ismin artikeli vardır ama <b>her cümlede kullanılmaz</b>: meslek, uyruk, şehir, çoğu ülke ve miktarsız maddeler artikelsizdir.",
+      "blocks": [
+        { "type": "table", "h": "Artikel ne zaman yok?", "head": ["Durum", "Örnek", "Türkçe"], "rows": [
+          ["Özel ad, şehir, çoğu ülke", "Ich wohne in <b>Berlin</b>, in <b>Deutschland</b>.", "Berlin’de, Almanya’da oturuyorum."],
+          ["Meslek, uyruk (sein/werden ile)", "Sie ist <b>Ärztin</b>. Er ist <b>Türke</b>.", "O doktor. O Türk."],
+          ["Madde, yiyecek (miktarsız)", "Ich trinke <b>Kaffee</b> mit <b>Milch</b>.", "Sütlü kahve içerim."],
+          ["Belirsiz çoğul", "Wir kaufen <b>Äpfel</b>.", "Elma alıyoruz."],
+          ["Dil, ders, enstrüman", "Ich lerne <b>Deutsch</b>. Sie spielt <b>Klavier</b>.", "Almanca öğreniyorum. Piyano çalıyor."],
+          ["Soyut kavram, duygu", "Hast du <b>Zeit</b>? Ich habe <b>Hunger</b>.", "Vaktin var mı? Açım."],
+          ["Miktar sözünden sonra", "ein Glas <b>Wasser</b>, ein Kilo <b>Tomaten</b>", "bir bardak su, bir kilo domates"]
+        ] },
+        { "type": "list", "h": "Artikelli ülkeler", "items": [
+          "<b>die</b> Türkei, <b>die</b> Schweiz, <b>die</b> Ukraine, <b>die</b> Slowakei",
+          "<b>der</b> Iran, <b>der</b> Irak, <b>der</b> Libanon (artikelsiz de görülür)",
+          "Çoğul: <b>die</b> USA, <b>die</b> Niederlande",
+          "Cümlede çekilir: Ich komme <b>aus der</b> Türkei. Ich fahre <b>in die</b> Türkei. Ich wohne <b>in den</b> USA."
+        ] },
+        { "type": "tip", "h": "ein, der ya da hiç", "text": "İlk kez söz edilen tekil şey → <b>ein</b> (Da ist ein Hund). Bilinen şey → <b>der</b> (Der Hund ist groß). ein’in çoğulu yoktur → artikelsiz (Da sind Hunde)." },
+        { "type": "tip", "h": "Sıfat gelince", "text": "Meslek bir sıfatla nitelenirse artikel geri gelir: Sie ist Ärztin. → Sie ist <b>eine gute</b> Ärztin." },
+        { "type": "tr", "text": "Türkçede “kahve içiyorum” ile “kahve<b>yi</b> içiyorum” arasındaki fark, Almancada artikelle verilir: <i>Ich trinke Kaffee</i> (genel) ↔ <i>Ich trinke <b>den</b> Kaffee</i> (belli bir kahve)." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Mein Bruder ist <b>Koch</b>.", "Kardeşim aşçı."],
+          ["Ich esse gern <b>Obst</b>.", "Meyve yemeyi severim."],
+          ["Wir fahren im Sommer in <b>die</b> Türkei.", "Yazın Türkiye’ye gidiyoruz."],
+          ["Hast du <b>Geschwister</b>?", "Kardeşin var mı?"],
+          ["Sie spielt <b>Gitarre</b>.", "Gitar çalıyor."],
+          ["Ich habe <b>Durst</b>.", "Susadım."],
+          ["Ein Kilo <b>Kartoffeln</b>, bitte!", "Bir kilo patates lütfen!"],
+          ["Er spricht <b>Arabisch</b> und <b>Türkisch</b>.", "Arapça ve Türkçe konuşuyor."],
+          ["Der <b>Kaffee</b> hier ist gut.", "Buradaki kahve güzel."]
+        ] }
+      ],
+      "mistakes": [
+        ["Ich bin ein Lehrer.", "Ich bin Lehrer.", "Meslekte artikel kullanılmaz."],
+        ["Ich komme aus Türkei.", "Ich komme aus der Türkei.", "Türkei artikellidir."],
+        ["Ich habe einen Hunger.", "Ich habe Hunger.", "Hunger/Durst/Zeit/Angst artikelsiz."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Mein Vater ist ___. (meslek)", "o": ["ein Ingenieur", "Ingenieur", "der Ingenieur", "einen Ingenieur"], "a": "Ingenieur", "x": "Meslek, sein ile → artikelsiz." },
+        { "t": "choice", "q": "Ich komme aus ___.", "o": ["der Türkei", "dem Türkei", "Türkei", "die Türkei"], "a": "der Türkei", "x": "aus + Dativ: der Türkei." },
+        { "t": "choice", "q": "Wir wohnen in ___.", "o": ["das Österreich", "der Österreich", "dem Österreich", "Österreich"], "a": "Österreich", "x": "Çoğu ülke artikelsiz." },
+        { "t": "choice", "q": "Sie ist ___ gute Lehrerin.", "o": ["–", "der", "eine", "einen"], "a": "eine", "x": "Sıfat varsa artikel gelir." },
+        { "t": "choice", "q": "Hast du ___ Zeit?", "o": ["eine", "einen", "– (artikel yok)", "der"], "a": "– (artikel yok)", "x": "Zeit haben kalıbı artikelsiz." },
+        { "t": "choice", "q": "Ich möchte ein Glas ___.", "o": ["vom Wasser", "Wasser", "ein Wasser", "das Wasser"], "a": "Wasser", "x": "Miktar + artikelsiz madde." },
+        { "t": "choice", "q": "Da steht ein Auto. ___ Auto ist rot.", "o": ["Das", "Ein", "Der", "Die"], "a": "Das", "x": "İlk söz → ein, bilinen → das." },
+        { "t": "choice", "q": "Er fährt im Juli in ___ Schweiz.", "o": ["der", "den", "–", "die"], "a": "die", "x": "Wohin? → Akk.: in die Schweiz." },
+        { "t": "gap", "q": "Ich wohne in ___ Schweiz. (Wo?)", "a": ["der"], "x": "Wo? → Dativ: in der Schweiz." },
+        { "t": "choice", "q": "Hangisi doğru?", "o": ["Meine Tochter spielt ein Klavier.", "Meine Tochter spielt das Klavier gern ein.", "Meine Tochter spielt dem Klavier.", "Meine Tochter spielt Klavier."], "a": "Meine Tochter spielt Klavier.", "x": "Enstrüman çalmak → artikelsiz." },
+        { "t": "order", "q": "“Dostum mühendis ve Almanca öğreniyor.” Özneyle başla:", "w": ["mein", "Freund", "ist", "Ingenieur", "und", "lernt", "Deutsch"], "a": "Mein Freund ist Ingenieur und lernt Deutsch.", "x": "Meslek ve dil artikelsiz." }
+      ],
+      "links": [
+        { "n": "mein-deutschbuch – Nullartikel", "u": "https://mein-deutschbuch.de/nullartikel/" },
+        { "n": "Lingolia – Artikel", "u": "https://deutsch.lingolia.com/de/grammatik/nomen/artikel" }
+      ]
+    },
+    {
       "id": "a1-negation",
+      "group": "İsim, artikel ve hâller",
       "title": "Olumsuzluk: nicht ve kein",
       "de": "Negation mit nicht und kein",
       "summary": "<b>kein</b>, belirsiz artikelli (ein) ya da artikelsiz isimleri olumsuz yapar; <b>nicht</b> ise fiili, sıfatı, belirli artikelli ismi ya da cümlenin bir bölümünü.",
@@ -243,7 +500,15 @@
           ["Ich trinke <b>keinen</b> Kaffee.", "Kahve içmem."],
           ["Er wohnt <b>nicht</b> in München.", "O Münih’te oturmuyor."],
           ["Wir haben <b>keine</b> Kinder.", "Çocuğumuz yok."],
-          ["Hast du keinen Hunger? – <b>Doch!</b>", "Aç değil misin? – Açım tabii!"]
+          ["Hast du keinen Hunger? – <b>Doch!</b>", "Aç değil misin? – Açım tabii!"],
+          ["Das ist <b>nicht</b> teuer.", "Bu pahalı değil."],
+          ["Ich verstehe das <b>nicht</b>.", "Bunu anlamıyorum."],
+          ["Sie hat <b>keinen</b> Führerschein.", "Onun ehliyeti yok."],
+          ["Wir fahren <b>nicht</b> mit dem Bus.", "Otobüsle gitmiyoruz."],
+          ["Ich habe heute <b>keine</b> Lust.", "Bugün canım istemiyor."],
+          ["Das ist <b>keine</b> gute Idee.", "Bu iyi bir fikir değil."],
+          ["Kommst du <b>nicht</b>? – <b>Doch</b>, natürlich!", "Gelmiyor musun? – Tabii ki geliyorum!"],
+          ["<b>Nicht</b> heute, sondern morgen.", "Bugün değil, yarın."]
         ] }
       ],
       "mistakes": [
@@ -261,7 +526,14 @@
         { "t": "order", "w": ["ich", "komme", "morgen", "nicht"], "a": "Ich komme morgen nicht.", "alt": ["Morgen komme ich nicht."], "x": "Tüm cümle olumsuz: nicht sonda." },
         { "t": "order", "w": ["er", "kann", "nicht", "schwimmen"], "a": "Er kann nicht schwimmen.", "x": "nicht mastardan önce gelir." },
         { "t": "gap", "q": "Sie trinkt ___ Milch. (olumsuz)", "a": ["keine"], "x": "die Milch, artikelsiz → keine." },
-        { "t": "choice", "q": "Das ist ___ mein Handy.", "o": ["kein", "nicht"], "a": "nicht", "x": "Possessiv artikelli isim (mein) → nicht." }
+        { "t": "choice", "q": "Das ist ___ mein Handy.", "o": ["kein", "nicht"], "a": "nicht", "x": "Possessiv artikelli isim (mein) → nicht." },
+        { "t": "choice", "q": "Ich esse ___ Fleisch. Ich bin Vegetarierin.", "o": ["kein", "keine", "nicht", "keinen"], "a": "kein", "x": "das Fleisch, artikelsiz isim → kein." },
+        { "t": "choice", "q": "Wir wohnen ___ in Berlin, wir wohnen in Potsdam.", "o": ["doch", "keine", "kein", "nicht"], "a": "nicht", "x": "Yer bilgisini olumsuzlama → nicht." },
+        { "t": "gap", "q": "Er hat ___ Auto. (olumsuz)", "a": ["kein"], "x": "das Auto → Akk. kein." },
+        { "t": "choice", "q": "Hast du kein Geld? – ___, aber nicht viel.", "o": ["Nein", "Ja", "Doch", "Nicht"], "a": "Doch", "x": "Olumsuz soruya olumlu cevap → doch." },
+        { "t": "gap", "q": "Ich finde den Film ___ gut. (olumsuz)", "a": ["nicht"], "x": "Sıfatın önünde nicht." },
+        { "t": "choice", "q": "Hangisi doğru?", "o": ["Ich nicht kenne den Mann.", "Ich kenne den Mann nicht.", "Ich kenne nicht den Mann nicht.", "Ich kenne kein den Mann."], "a": "Ich kenne den Mann nicht.", "x": "Cümlenin tümü olumsuzken nicht nesneden sonra, sonda." },
+        { "t": "gap", "q": "Wir haben ___ Brot mehr. (olumsuz, das Brot)", "a": ["kein"], "x": "kein … mehr = artık yok." }
       ],
       "links": [
         { "n": "mein-deutschbuch – Personalpronomen 2 / Negation", "u": "https://mein-deutschbuch.de/grammatikuebungen-personalpronomen-2/" },
@@ -270,6 +542,7 @@
     },
     {
       "id": "a1-akkusativ",
+      "group": "İsim, artikel ve hâller",
       "title": "Akkusativ (-i hâli)",
       "de": "Akkusativ: Artikel, Personalpronomen, Verben mit Akkusativ",
       "summary": "Fiilin doğrudan etkilediği nesne Akkusativ’dedir (Türkçedeki belirtme hâli <i>-i</i>). <b>Sadece eril (der) değişir:</b> der → <b>den</b>, ein → <b>einen</b>.",
@@ -292,7 +565,15 @@
           ["Ich brauche <b>einen</b> Stift.", "Bir kaleme ihtiyacım var."],
           ["Kennst du <b>den</b> Mann?", "Adamı tanıyor musun?"],
           ["Ich liebe <b>dich</b>.", "Seni seviyorum."],
-          ["Der Kuchen ist lecker. Ich nehme <b>ihn</b>.", "Pasta lezzetli. Onu alıyorum."]
+          ["Der Kuchen ist lecker. Ich nehme <b>ihn</b>.", "Pasta lezzetli. Onu alıyorum."],
+          ["Ich nehme <b>den</b> Salat und <b>eine</b> Cola.", "Salatayı ve bir kola alıyorum."],
+          ["Hast du <b>keinen</b> Regenschirm?", "Şemsiyen yok mu?"],
+          ["Wir suchen <b>eine</b> Wohnung in Köln.", "Köln’de bir daire arıyoruz."],
+          ["Siehst du <b>das</b> Haus dort?", "Oradaki evi görüyor musun?"],
+          ["Ich rufe <b>Sie</b> morgen an.", "Sizi yarın arayacağım."],
+          ["Er versteht <b>uns</b> nicht.", "Bizi anlamıyor."],
+          ["Meine Tochter isst <b>einen</b> Apfel.", "Kızım bir elma yiyor."],
+          ["<b>Wen</b> fragst du?", "Kime soruyorsun?"]
         ] }
       ],
       "mistakes": [
@@ -311,7 +592,14 @@
         { "t": "choice", "q": "Die Tasche ist schön. Ich nehme ___.", "o": ["ihn", "sie", "es"], "a": "sie", "x": "die Tasche → sie." },
         { "t": "choice", "q": "___ suchst du? – Meinen Schlüssel.", "o": ["Wer", "Wen", "Was", "Wem"], "a": "Was", "x": "Eşya için: Was?" },
         { "t": "choice", "q": "___ besuchst du? – Meinen Freund.", "o": ["Wer", "Wen", "Wem"], "a": "Wen", "x": "Kişi, Akkusativ: Wen?" },
-        { "t": "order", "w": ["ich", "brauche", "einen", "neuen", "Computer"], "a": "Ich brauche einen neuen Computer.", "x": "brauchen + Akkusativ." }
+        { "t": "order", "w": ["ich", "brauche", "einen", "neuen", "Computer"], "a": "Ich brauche einen neuen Computer.", "x": "brauchen + Akkusativ." },
+        { "t": "choice", "q": "Möchtest du ___ Tee?", "o": ["einem", "einen", "ein", "eine"], "a": "einen", "x": "der Tee → Akk. einen." },
+        { "t": "gap", "q": "Ich finde ___ Schlüssel nicht. (mein)", "a": ["meinen"], "x": "der Schlüssel → meinen." },
+        { "t": "choice", "q": "Hört ihr ___? Wir stehen vor der Tür!", "o": ["uns", "ihr", "wir", "unser"], "a": "uns", "x": "wir → Akk. uns." },
+        { "t": "gap", "q": "Das Hemd ist schön. Ich kaufe ___.", "a": ["es"], "x": "das Hemd → es." },
+        { "t": "choice", "q": "Der Arzt fragt ___ Patientin.", "o": ["das", "den", "der", "die"], "a": "die", "x": "Dişil Akk. = Nom.: die." },
+        { "t": "gap", "q": "Ich kenne ___ nicht. Wer ist das? (o, erkek)", "a": ["ihn"], "x": "er → ihn." },
+        { "t": "order", "q": "Özneyle başla:", "w": ["wir", "brauchen", "einen", "großen", "Tisch"], "a": "Wir brauchen einen großen Tisch.", "x": "der Tisch → einen großen." }
       ],
       "links": [
         { "n": "Schubert – Akkusativ", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap3_akkusativ.htm" },
@@ -322,6 +610,7 @@
     },
     {
       "id": "a1-dativ",
+      "group": "İsim, artikel ve hâller",
       "title": "Dativ’e giriş (-e hâli)",
       "de": "Dativ: Artikel, Personalpronomen, Verben mit Dativ, mit / bei / von / zu",
       "summary": "Dativ çoğunlukla “kime?” sorusunun cevabıdır (Türkçedeki yönelme hâli <i>-e</i>). Ayrıca bazı fiiller ve edatlar (mit, bei, von, zu, aus, nach …) her zaman Dativ ister.",
@@ -348,7 +637,15 @@
           ["Ich fahre <b>mit dem</b> Fahrrad.", "Bisikletle gidiyorum."],
           ["Das Buch gehört <b>mir</b>.", "Kitap benim."],
           ["Wie gefällt <b>Ihnen</b> Berlin?", "Berlin’i nasıl buluyorsunuz?"],
-          ["Ich gehe <b>zum</b> Arzt.", "Doktora gidiyorum."]
+          ["Ich gehe <b>zum</b> Arzt.", "Doktora gidiyorum."],
+          ["Ich helfe <b>meiner</b> Schwester.", "Kız kardeşime yardım ediyorum."],
+          ["Tut <b>dir</b> der Kopf weh?", "Başın mı ağrıyor?"],
+          ["Die Kinder spielen mit <b>dem</b> Ball.", "Çocuklar topla oynuyor."],
+          ["Ich komme gerade <b>vom</b> Sport.", "Spordan geliyorum."],
+          ["<b>Mir</b> ist kalt.", "Üşüyorum."],
+          ["Die Suppe schmeckt <b>uns</b> sehr gut.", "Çorba çok hoşumuza gitti."],
+          ["Er wohnt bei <b>seinen</b> Großeltern.", "Büyükanne ve büyükbabasının yanında yaşıyor."],
+          ["Ich danke <b>Ihnen</b>!", "Size teşekkür ederim!"]
         ] }
       ],
       "mistakes": [
@@ -366,7 +663,14 @@
         { "t": "choice", "q": "Er kommt ___ Spanien.", "o": ["von", "aus", "bei"], "a": "aus", "x": "Ülkeden gelmek: aus." },
         { "t": "choice", "q": "Die Pizza schmeckt ___ (ona, erkek) nicht.", "o": ["ihn", "ihm", "er", "ihr"], "a": "ihm", "x": "schmecken + Dativ: ihm." },
         { "t": "gap", "q": "Ich spiele mit den ___. (Kind, çoğul)", "a": ["Kindern"], "x": "Çoğul Dativ: isim de -n alır." },
-        { "t": "choice", "q": "___ gehört der Schlüssel?", "o": ["Wer", "Wen", "Wem"], "a": "Wem", "x": "gehören + Dativ → Wem?" }
+        { "t": "choice", "q": "___ gehört der Schlüssel?", "o": ["Wer", "Wen", "Wem"], "a": "Wem", "x": "gehören + Dativ → Wem?" },
+        { "t": "choice", "q": "Ich danke ___ für die Hilfe.", "o": ["du", "dir", "dich", "dein"], "a": "dir", "x": "danken + Dativ." },
+        { "t": "gap", "q": "Der Hund gehört ___ Nachbarin. (die Nachbarin)", "a": ["der"], "x": "Dişil Dativ → der." },
+        { "t": "choice", "q": "Wir fahren mit ___ Bus.", "o": ["dem", "der", "den", "das"], "a": "dem", "x": "mit + Dativ; der Bus → dem." },
+        { "t": "gap", "q": "Gefällt ___ das Zimmer? (Sie, resmî)", "a": ["Ihnen"], "x": "Sie → Dativ Ihnen." },
+        { "t": "choice", "q": "Nach der Schule gehe ich ___ Oma.", "o": ["zu meine", "zum", "zu meinem", "zu meiner"], "a": "zu meiner", "x": "die Oma → zu meiner." },
+        { "t": "gap", "q": "Ich telefoniere mit ___ Bruder. (mein)", "a": ["meinem"], "x": "der Bruder → meinem." },
+        { "t": "order", "q": "Özneyle başla:", "w": ["die", "Jacke", "gehört", "meinem", "Freund"], "a": "Die Jacke gehört meinem Freund.", "x": "gehören + Dativ." }
       ],
       "links": [
         { "n": "mein-deutschbuch – Verben mit Dativ", "u": "https://mein-deutschbuch.de/grammatikuebungen-verben-mit-dativ/" },
@@ -376,14 +680,20 @@
     },
     {
       "id": "a1-possessiv",
+      "group": "İsim, artikel ve hâller",
       "title": "İyelik artikelleri",
       "de": "Possessivartikel: mein, dein, sein, ihr, unser, euer, Ihr",
       "summary": "“benim, senin, onun…” Almancada <b>artikel</b> gibi ismin önüne gelir ve <b>ein/kein</b> ile aynı ekleri alır.",
       "blocks": [
         { "type": "table", "h": "Kime ait?", "head": ["Sahip", "Kök", "Türkçe"], "rows": [
-          ["ich", "<b>mein</b>", "benim"], ["du", "<b>dein</b>", "senin"], ["er / es", "<b>sein</b>", "onun (eril/nötr sahip)"],
-          ["sie", "<b>ihr</b>", "onun (dişil sahip)"], ["wir", "<b>unser</b>", "bizim"], ["ihr", "<b>euer</b>", "sizin (samimi)"],
-          ["sie", "<b>ihr</b>", "onların"], ["Sie", "<b>Ihr</b>", "sizin (resmî)"]
+          ["ich", "<b>mein</b>", "benim"],
+          ["du", "<b>dein</b>", "senin"],
+          ["er / es", "<b>sein</b>", "onun (eril/nötr sahip)"],
+          ["sie", "<b>ihr</b>", "onun (dişil sahip)"],
+          ["wir", "<b>unser</b>", "bizim"],
+          ["ihr", "<b>euer</b>", "sizin (samimi)"],
+          ["sie", "<b>ihr</b>", "onların"],
+          ["Sie", "<b>Ihr</b>", "sizin (resmî)"]
         ] },
         { "type": "table", "h": "Ekler (ein gibi)", "head": ["", "maskulin", "feminin", "neutral", "Plural"], "rows": [
           ["Nominativ", "mein Sohn", "mein<b>e</b> Tochter", "mein Kind", "mein<b>e</b> Kinder"],
@@ -396,7 +706,15 @@
           ["Das ist <b>mein</b> Mann und das ist <b>meine</b> Tochter.", "Bu kocam, bu da kızım."],
           ["Herr Wolf sucht <b>seinen</b> Schlüssel.", "Bay Wolf anahtarını arıyor."],
           ["Lisa ruft <b>ihre</b> Mutter an.", "Lisa annesini arıyor."],
-          ["Ist das <b>Ihr</b> Koffer?", "Bu sizin bavulunuz mu?"]
+          ["Ist das <b>Ihr</b> Koffer?", "Bu sizin bavulunuz mu?"],
+          ["<b>Unser</b> Lehrer kommt aus Bern.", "Öğretmenimiz Bern’den."],
+          ["Wo ist <b>eure</b> Wohnung?", "Daireniz nerede?"],
+          ["Sie liebt <b>ihren</b> Beruf.", "Mesleğini seviyor."],
+          ["Er zeigt mir <b>sein</b> Zimmer.", "Bana odasını gösteriyor."],
+          ["Das sind <b>meine</b> Großeltern.", "Bunlar büyükannem ve büyükbabam."],
+          ["Herr Kaya, hier ist <b>Ihr</b> Ausweis.", "Bay Kaya, kimliğiniz burada."],
+          ["Ich finde <b>mein</b> Handy nicht.", "Telefonumu bulamıyorum."],
+          ["Die Katze hat <b>ihr</b> Futter nicht gefressen.", "Kedi mamasını yememiş."]
         ] }
       ],
       "mistakes": [
@@ -414,7 +732,14 @@
         { "t": "gap", "q": "Kinder, wo ist ___ Lehrerin? (sizin)", "a": ["eure"], "x": "euer + e → eure." },
         { "t": "choice", "q": "Ich fahre mit ___ Auto. (benim)", "o": ["mein", "meinem", "meinen", "meiner"], "a": "meinem", "x": "mit + Dativ; das Auto → meinem." },
         { "t": "choice", "q": "Die Kinder spielen mit ___ Hund. (onların)", "o": ["ihrem", "ihren", "seinem", "ihr"], "a": "ihrem", "x": "Sahip çoğul → ihr; der Hund Dativ → ihrem." },
-        { "t": "order", "w": ["Ali", "ruft", "seine", "Mutter", "an"], "a": "Ali ruft seine Mutter an.", "x": "anrufen ayrılabilir: an sona." }
+        { "t": "order", "w": ["Ali", "ruft", "seine", "Mutter", "an"], "a": "Ali ruft seine Mutter an.", "x": "anrufen ayrılabilir: an sona." },
+        { "t": "choice", "q": "Peter sucht ___ Brille. (kendi gözlüğü)", "o": ["seine", "ihr", "sein", "ihre"], "a": "seine", "x": "Sahip er, die Brille → seine." },
+        { "t": "choice", "q": "Die Frau sucht ___ Mann. (kendi kocası)", "o": ["ihr", "seinen", "ihre", "ihren"], "a": "ihren", "x": "Sahip sie, der Mann (Akk.) → ihren." },
+        { "t": "gap", "q": "Wir lieben ___ Stadt. (bizim)", "a": ["unsere"], "x": "die Stadt → unsere." },
+        { "t": "gap", "q": "Ist das ___ Fahrrad, Paul? (senin)", "a": ["dein"], "x": "das Fahrrad → dein." },
+        { "t": "choice", "q": "Wie heißen ___ Kinder, Frau Öz?", "o": ["deine", "ihre", "Ihre", "eure"], "a": "Ihre", "x": "Resmî hitap → büyük harfle Ihre." },
+        { "t": "gap", "q": "Habt ihr ___ Tickets? (sizin)", "a": ["eure"], "x": "ihr → eure (ortadaki e düşer)." },
+        { "t": "choice", "q": "Das Mädchen spielt mit ___ Puppe.", "o": ["seine", "seiner", "seinem", "ihren"], "a": "seiner", "x": "das Mädchen dilbilgisel olarak nötr → sein-; die Puppe Dativ → seiner." }
       ],
       "links": [
         { "n": "mein-deutschbuch – Pronomen / Verbbegleiter", "u": "https://mein-deutschbuch.de/grammatikuebungen-personalpronomen/" },
@@ -422,7 +747,278 @@
       ]
     },
     {
+      "id": "a1-zahlen",
+      "group": "Sayı, zaman ve yer",
+      "title": "Sayılar, tarih ve fiyat",
+      "de": "Zahlen, Ordnungszahlen, Datum, Preise",
+      "summary": "Almancada 21–99 arasında <b>önce birler, sonra onlar</b> söylenir: 21 = <i>einundzwanzig</i> (bir-ve-yirmi). Tarihte sıra sayısı kullanılır.",
+      "blocks": [
+        { "type": "table", "h": "0–100", "head": ["Sayı", "Yazı", "Sayı", "Yazı"], "rows": [
+          ["0–3", "null, eins, zwei, drei", "16", "sech<b>zehn</b> (s düşer)"],
+          ["4–6", "vier, fünf, sechs", "17", "sieb<b>zehn</b> (en düşer)"],
+          ["7–9", "sieben, acht, neun", "20", "<b>zwanzig</b>"],
+          ["10, 11, 12", "zehn, elf, zwölf", "30", "drei<b>ßig</b> (ß ile)"],
+          ["13", "drei<b>zehn</b>", "60, 70", "sechzig, siebzig"],
+          ["14", "vier<b>zehn</b>", "100", "(ein)hundert"]
+        ], "note": "21 = <b>einundzwanzig</b>, 48 = <b>achtundvierzig</b>. Birleşik ve küçük harfle yazılır; <b>eins</b> birleşince <b>ein-</b> olur." },
+        { "type": "table", "h": "Büyük sayılar", "head": ["Sayı", "Okunuş"], "rows": [
+          ["101", "hunderteins"],
+          ["365", "dreihundertfünfundsechzig"],
+          ["1.000", "(ein)tausend (binlik ayırıcı nokta)"],
+          ["2.500", "zweitausendfünfhundert"],
+          ["1.000.000", "eine Million (isimdir, büyük yazılır)"],
+          ["3,5", "drei <b>Komma</b> fünf (ondalık virgül)"]
+        ] },
+        { "type": "table", "h": "Sıra sayıları", "head": ["Aralık", "Ek", "Örnek"], "rows": [
+          ["1.–19.", "-<b>te</b>", "der zwei<b>te</b>, der zehn<b>te</b>"],
+          ["20. ve sonrası", "-<b>ste</b>", "der zwanzig<b>ste</b>, der einunddreißig<b>ste</b>"],
+          ["düzensiz", "–", "der <b>erste</b>, der <b>dritte</b>, der <b>siebte</b>, der <b>achte</b>"]
+        ], "note": "Rakamla yazınca nokta konur: der 3. Mai." },
+        { "type": "table", "h": "Tarih ve yıl", "head": ["Soru", "Cevap"], "rows": [
+          ["Welcher Tag ist heute?", "Heute ist <b>der</b> dritt<b>e</b> Mai. (Nominativ: -e)"],
+          ["Wann hast du Geburtstag?", "<b>Am</b> dritt<b>en</b> Mai. (am: -en)"],
+          ["Wann bist du geboren?", "Ich bin <b>1998</b> geboren. (neunzehnhundertachtundneunzig)"],
+          ["2000 sonrası", "2026 = zweitausendsechsundzwanzig"]
+        ], "note": "Yılın önünde <b>in</b> yok: <i>Ich bin 1998 geboren</i> (ya da <i>im Jahr 1998</i>)." },
+        { "type": "tip", "h": "Fiyat okuma", "text": "4,99 € = <b>vier Euro neunundneunzig</b>. 0,50 € = fünfzig Cent. Euro ve Cent sayıdan sonra çoğul eki almaz: zehn Euro." },
+        { "type": "tr", "text": "Türkçede “yirmi bir”, Almancada “bir-ve-yirmi”. Telefon numarası not alırken ters yazma: <i>siebenundfünfzig</i> = 57, 75 değil. Türkçede “üç çocuk” tekildir; Almancada sayıdan sonra isim <b>çoğul</b> olur: <i>drei Kind<b>er</b></i>." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Ich bin <b>vierunddreißig</b> Jahre alt.", "Otuz dört yaşındayım."],
+          ["Das macht <b>zwölf Euro fünfzig</b>.", "12,50 euro ediyor."],
+          ["Heute ist der <b>erste</b> Januar.", "Bugün 1 Ocak."],
+          ["Mein Sohn hat am <b>siebten</b> Juli Geburtstag.", "Oğlumun doğum günü 7 Temmuz."],
+          ["Wir wohnen im <b>dritten</b> Stock.", "Üçüncü katta oturuyoruz."],
+          ["Das Haus ist <b>hundert</b> Jahre alt.", "Ev yüz yaşında."],
+          ["Meine Nummer ist null eins sieben sechs.", "Numaram 0176."],
+          ["Sie ist <b>1985</b> geboren.", "1985 doğumlu."],
+          ["Es sind <b>minus fünf</b> Grad.", "Eksi beş derece."]
+        ] }
+      ],
+      "mistakes": [
+        ["zwanzigundein", "einundzwanzig", "Önce birler basamağı."],
+        ["Ich bin in 1998 geboren.", "Ich bin 1998 geboren.", "Yıldan önce “in” kullanılmaz."],
+        ["Heute ist der dritten Mai.", "Heute ist der dritte Mai.", "Nominativ → -e; am dritten."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "47 = ?", "o": ["vierundsiebzig", "vierzigsieben", "siebenundvierzig", "siebenvierzig"], "a": "siebenundvierzig", "x": "Birler + und + onlar." },
+        { "t": "choice", "q": "dreiundsechzig = ?", "o": ["36", "63", "613", "360"], "a": "63", "x": "drei + und + sechzig." },
+        { "t": "gap", "q": "17 = ___ (yazıyla)", "a": ["siebzehn"], "x": "sieben’in -en’i düşer." },
+        { "t": "gap", "q": "30 = ___ (yazıyla)", "a": ["dreißig"], "x": "-zig yerine -ßig." },
+        { "t": "gap", "q": "21 = ___ (yazıyla)", "a": ["einundzwanzig"], "x": "eins → ein-." },
+        { "t": "choice", "q": "4,20 € nasıl okunur?", "o": ["vier Euro zwanzig", "vierundzwanzig Euro", "vier Komma zwanzig Cent", "vier zwanzig Euros"], "a": "vier Euro zwanzig", "x": "Euro araya girer." },
+        { "t": "choice", "q": "Heute ist der ___ März. (1.)", "o": ["ersten", "eins", "einte", "erste"], "a": "erste", "x": "Nominativ: der erste." },
+        { "t": "choice", "q": "Ich habe am ___ August Geburtstag. (3.)", "o": ["dritte", "dreiten", "drei", "dritten"], "a": "dritten", "x": "am + Dativ → -en; drei → dritt-." },
+        { "t": "choice", "q": "Ich bin ___ geboren.", "o": ["am 1990", "in 1990", "1990", "um 1990"], "a": "1990", "x": "Yıl edatsız ya da “im Jahr 1990”." },
+        { "t": "gap", "q": "der 7. Mai = der ___ Mai (yazıyla)", "a": ["siebte", "siebente"], "x": "sieben → siebte." },
+        { "t": "choice", "q": "1.500 kaçtır?", "o": ["on beş", "bin beş yüz", "bir virgül beş", "yüz elli"], "a": "bin beş yüz", "x": "Nokta binlik ayırıcıdır." },
+        { "t": "order", "q": "“Doğum günü” cümlesi, “Meine Mutter” ile başla:", "w": ["meine", "Mutter", "hat", "am", "zehnten", "Juni", "Geburtstag"], "a": "Meine Mutter hat am zehnten Juni Geburtstag.", "x": "am + -ten." }
+      ],
+      "links": [
+        { "n": "Schubert – Zahlen (Hören)", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap1_hoeren2.htm" },
+        { "n": "mein-deutschbuch – Zahlwörter", "u": "https://mein-deutschbuch.de/zahlwoerter/" }
+      ]
+    },
+    {
+      "id": "a1-zeit",
+      "group": "Sayı, zaman ve yer",
+      "title": "Zaman ifadeleri ve saat",
+      "de": "Temporale Präpositionen: am, um, im, von … bis, ab · Uhrzeit",
+      "summary": "<b>um</b> saat, <b>am</b> gün ve gün bölümleri, <b>im</b> ay, mevsim ve yıl için. Resmî ve gayriresmî saat söyleyişi de bu konuda.",
+      "blocks": [
+        { "type": "table", "h": "Hangi edat?", "head": ["Edat", "Ne için?", "Örnek"], "rows": [
+          ["<b>um</b>", "saat", "um 8 Uhr, um halb drei"],
+          ["<b>am</b>", "günler, tarih, gün bölümleri", "am Montag, am 3. Mai, am Abend, am Wochenende"],
+          ["<b>in der</b>", "nacht", "in der Nacht"],
+          ["<b>im</b>", "aylar, mevsimler", "im Juli, im Winter"],
+          ["(–) / <b>im Jahr</b>", "yıl", "2024 / im Jahr 2024"],
+          ["<b>von … bis</b>", "başlangıç–bitiş", "von 9 bis 17 Uhr"],
+          ["<b>ab</b>", "-den itibaren", "ab Montag, ab 18 Uhr"]
+        ] },
+        { "type": "table", "h": "Saat", "head": ["Saat", "Gayriresmî", "Resmî"], "rows": [
+          ["8:00", "acht (Uhr)", "acht Uhr"],
+          ["8:15", "<b>Viertel nach</b> acht", "acht Uhr fünfzehn"],
+          ["8:30", "<b>halb neun</b>", "acht Uhr dreißig"],
+          ["8:45", "<b>Viertel vor</b> neun", "acht Uhr fünfundvierzig"],
+          ["8:20", "zwanzig nach acht / zehn vor halb neun", "acht Uhr zwanzig"],
+          ["20:00", "acht (Uhr abends)", "zwanzig Uhr"]
+        ] },
+        { "type": "tip", "h": "halb tuzağı", "text": "<b>halb neun</b> = 8:30 (dokuza yarım var), 9:30 değil! Bir sonraki saate göre söylenir." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Der Kurs beginnt <b>um</b> halb zehn.", "Kurs dokuz buçukta başlıyor."],
+          ["<b>Am</b> Wochenende schlafe ich lange.", "Hafta sonu geç saate kadar uyurum."],
+          ["<b>Im</b> August fahren wir in Urlaub.", "Ağustosta tatile gidiyoruz."],
+          ["Die Praxis ist <b>von</b> 8 <b>bis</b> 12 Uhr geöffnet.", "Muayenehane 8’den 12’ye kadar açık."],
+          ["<b>Um</b> wie viel Uhr fängt der Film an?", "Film saat kaçta başlıyor?"],
+          ["Ich habe <b>am</b> 3. Mai Geburtstag.", "Doğum günüm 3 Mayıs’ta."],
+          ["Es ist <b>Viertel nach</b> sechs.", "Saat altıyı çeyrek geçiyor."],
+          ["Der Laden ist <b>ab</b> zehn Uhr geöffnet.", "Dükkân saat ondan itibaren açık."],
+          ["<b>Im</b> Winter ist es früh dunkel.", "Kışın hava erken kararır."],
+          ["<b>Am</b> Montag habe ich einen Termin.", "Pazartesi randevum var."],
+          ["Es ist <b>fünf vor halb</b> neun.", "Saat 8:25."],
+          ["<b>In der</b> Nacht hat es geschneit.", "Gece kar yağdı."]
+        ] }
+      ],
+      "mistakes": [
+        ["im Montag", "am Montag", "Günler → am."],
+        ["am Juli", "im Juli", "Aylar → im."],
+        ["in 2020", "2020 / im Jahr 2020", "Yıl edatsız ya da “im Jahr” ile."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Ich komme ___ Freitag.", "o": ["um", "am", "im"], "a": "am", "x": "Gün → am." },
+        { "t": "choice", "q": "Der Zug fährt ___ 14:20 Uhr.", "o": ["um", "am", "im"], "a": "um", "x": "Saat → um." },
+        { "t": "choice", "q": "___ Sommer ist es heiß.", "o": ["Am", "Im", "Um"], "a": "Im", "x": "Mevsim → im." },
+        { "t": "choice", "q": "7:30 = ?", "o": ["halb sieben", "halb acht", "Viertel vor acht"], "a": "halb acht", "x": "Sekize yarım saat var: halb acht." },
+        { "t": "choice", "q": "10:45 = ?", "o": ["Viertel nach zehn", "Viertel vor elf", "halb elf"], "a": "Viertel vor elf", "x": "11’e çeyrek var." },
+        { "t": "gap", "q": "Wir haben ___ Abend Zeit.", "a": ["am"], "x": "Gün bölümü → am Abend." },
+        { "t": "gap", "q": "Ich arbeite von 9 ___ 17 Uhr.", "a": ["bis"], "x": "von … bis (…den …e kadar)." },
+        { "t": "choice", "q": "Mein Geburtstag ist ___ 12. März.", "o": ["im", "am", "um"], "a": "am", "x": "Tarih → am." },
+        { "t": "choice", "q": "___ der Nacht schlafe ich.", "o": ["Am", "In", "Im"], "a": "In", "x": "Özel durum: in der Nacht." },
+        { "t": "gap", "q": "___ nächster Woche habe ich Urlaub. (-den itibaren)", "a": ["Ab"], "x": "ab + Dativ: ab nächster Woche." },
+        { "t": "choice", "q": "8:15 = ?", "o": ["halb neun", "Viertel nach acht", "Viertel nach neun", "Viertel vor acht"], "a": "Viertel nach acht", "x": "Çeyrek geçe → Viertel nach." },
+        { "t": "choice", "q": "12:30 = ?", "o": ["halb eins", "Viertel nach zwölf", "halb zwölf", "halb zwei"], "a": "halb eins", "x": "halb = bir sonraki saate yarım kala." },
+        { "t": "gap", "q": "Ich stehe ___ sieben Uhr auf.", "a": ["um"], "x": "Saat → um." },
+        { "t": "gap", "q": "___ Dienstag habe ich Deutschkurs.", "a": ["Am"], "x": "Günler → am." },
+        { "t": "choice", "q": "___ Juli haben die Kinder Ferien.", "o": ["An", "Am", "Um", "Im"], "a": "Im", "x": "Aylar → im." },
+        { "t": "choice", "q": "Wir frühstücken ___ Morgen.", "o": ["um", "in der", "am", "im"], "a": "am", "x": "Günün bölümleri → am (istisna: in der Nacht)." },
+        { "t": "choice", "q": "9:25 günlük dilde:", "o": ["fünf nach halb neun", "fünf nach halb zehn", "fünf vor halb zehn", "fünf vor halb neun"], "a": "fünf vor halb zehn", "x": "Yarıma (9:30 = halb zehn) 5 var." }
+      ],
+      "links": [
+        { "n": "Lingolia – Präpositionen", "u": "https://deutsch.lingolia.com/de/grammatik/praepositionen" },
+        { "n": "Schubert – Welche Präposition ist richtig?", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap2_praepositionen.htm" }
+      ]
+    },
+    {
+      "id": "a1-lokal",
+      "group": "Sayı, zaman ve yer",
+      "title": "Nerede, nereye, nereden?",
+      "de": "Wo? Wohin? Woher? · in, nach, zu, bei, aus, von",
+      "summary": "Yer sorusunun üç yönü vardır: <b>Wo?</b> (nerede), <b>Wohin?</b> (nereye), <b>Woher?</b> (nereden). Edat, gidilen yerin türüne göre seçilir.",
+      "blocks": [
+        { "type": "table", "h": "Hangi yer, hangi edat?", "head": ["Yer türü", "Wohin? (nereye)", "Wo? (nerede)", "Woher? (nereden)"], "rows": [
+          ["Şehir, artikelsiz ülke", "<b>nach</b> Berlin", "<b>in</b> Berlin", "<b>aus</b> Berlin"],
+          ["Artikelli ülke", "<b>in die</b> Türkei", "<b>in der</b> Türkei", "<b>aus der</b> Türkei"],
+          ["Kişi, doktor, firma", "<b>zum</b> Arzt, <b>zu</b> Anna", "<b>beim</b> Arzt, <b>bei</b> Anna", "<b>vom</b> Arzt, <b>von</b> Anna"],
+          ["Kapalı mekân", "<b>ins</b> Kino, <b>in die</b> Schule", "<b>im</b> Kino, <b>in der</b> Schule", "<b>aus dem</b> Kino, <b>aus der</b> Schule"],
+          ["Hedef nokta", "<b>zum</b> Bahnhof, <b>zur</b> Post", "<b>am</b> Bahnhof, <b>bei der</b> Post", "<b>vom</b> Bahnhof, <b>von der</b> Post"],
+          ["Ev", "<b>nach Hause</b>", "<b>zu Hause</b>", "<b>von zu Hause</b>"],
+          ["Su kenarı", "<b>ans</b> Meer", "<b>am</b> Meer", "<b>vom</b> Meer"]
+        ] },
+        { "type": "list", "h": "Kaynaşan edatlar", "items": [
+          "in + dem = <b>im</b>, in + das = <b>ins</b>",
+          "an + dem = <b>am</b>, an + das = <b>ans</b>",
+          "zu + dem = <b>zum</b>, zu + der = <b>zur</b>",
+          "bei + dem = <b>beim</b>, von + dem = <b>vom</b>"
+        ] },
+        { "type": "tip", "h": "nach Hause ↔ zu Hause", "text": "<b>nach Hause</b> = eve (hareket), <b>zu Hause</b> = evde (durum). Ich gehe nach Hause. Ich bin zu Hause." },
+        { "type": "tip", "h": "in mi zu mu?", "text": "<b>in</b> içeri girip orada bulunmayı, <b>zu</b> hedefe varmayı vurgular: Ich gehe <b>in die</b> Bank (içeri) / <b>zur</b> Bank (bankaya doğru)." },
+        { "type": "tr", "text": "Türkçede ismin sonundaki ek yön bildirir: okul<b>a</b> / okul<b>da</b> / okul<b>dan</b>. Almancada bu işi <b>edat + artikel</b> yapar: <i>in die Schule / in der Schule / aus der Schule</i>. “Doktora” için <i>in</i> değil <i>zu</i> gerekir, çünkü kişidir." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Ich fliege morgen <b>nach</b> Istanbul.", "Yarın İstanbul’a uçuyorum."],
+          ["Meine Eltern leben <b>in der</b> Türkei.", "Ailem Türkiye’de yaşıyor."],
+          ["Gehst du heute <b>zum</b> Zahnarzt?", "Bugün dişçiye gidiyor musun?"],
+          ["Ich war gestern <b>bei</b> meiner Oma.", "Dün büyükannemdeydim."],
+          ["Wir gehen am Abend <b>ins</b> Theater.", "Akşam tiyatroya gidiyoruz."],
+          ["Die Kinder sind <b>in der</b> Schule.", "Çocuklar okulda."],
+          ["Wann kommst du <b>nach Hause</b>?", "Eve ne zaman geliyorsun?"],
+          ["Sie kommt gerade <b>vom</b> Einkaufen.", "Alışverişten geliyor."],
+          ["Wie komme ich <b>zum</b> Bahnhof?", "İstasyona nasıl giderim?"]
+        ] }
+      ],
+      "mistakes": [
+        ["Ich gehe nach Türkei.", "Ich fahre in die Türkei.", "Artikelli ülke → in die."],
+        ["Ich gehe in den Arzt.", "Ich gehe zum Arzt.", "Kişiye → zu."],
+        ["Ich bin nach Hause.", "Ich bin zu Hause.", "Durum → zu Hause."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Wir fliegen ___ Italien.", "o": ["aus", "in", "nach", "zu"], "a": "nach", "x": "Artikelsiz ülke, yön → nach." },
+        { "t": "choice", "q": "Meine Tante wohnt ___ Türkei.", "o": ["zur", "in der", "nach der", "in die"], "a": "in der", "x": "Wo? + artikelli ülke → in der." },
+        { "t": "choice", "q": "Ich habe Fieber. Ich gehe ___ Arzt.", "o": ["zum", "in den", "nach", "beim"], "a": "zum", "x": "Kişi, yön → zu." },
+        { "t": "choice", "q": "Wo ist Papa? – Er ist ___ Arzt.", "o": ["zum", "vom", "im", "beim"], "a": "beim", "x": "Kişi, yer → bei." },
+        { "t": "choice", "q": "Es ist spät. Ich gehe jetzt ___.", "o": ["zu Hause", "im Haus", "nach dem Haus", "nach Hause"], "a": "nach Hause", "x": "Yön → nach Hause." },
+        { "t": "gap", "q": "Heute Abend bleibe ich zu ___.", "a": ["Hause"], "x": "Durum → zu Hause." },
+        { "t": "gap", "q": "Am Samstag gehen wir ___ Kino. (in + das)", "a": ["ins"], "x": "Wohin? → ins." },
+        { "t": "gap", "q": "Entschuldigung, wie komme ich ___ Post? (zu + der)", "a": ["zur"], "x": "die Post → zur." },
+        { "t": "choice", "q": "Woher kommst du? – ___ Ankara.", "o": ["Zu", "In", "Aus", "Nach"], "a": "Aus", "x": "Köken → aus." },
+        { "t": "choice", "q": "Im Sommer fahren wir ___ Meer.", "o": ["im", "ans", "am", "nach"], "a": "ans", "x": "Kıyıya → ans Meer." },
+        { "t": "choice", "q": "___ gehst du? – In die Schule.", "o": ["Wohin", "Wo", "Wer", "Woher"], "a": "Wohin", "x": "Yön sorusu → wohin." },
+        { "t": "order", "q": "Özneyle başla:", "w": ["ich", "komme", "gerade", "von", "der", "Arbeit"], "a": "Ich komme gerade von der Arbeit.", "x": "Faaliyet/iş yerinden → von." }
+      ],
+      "links": [
+        { "n": "mein-deutschbuch – Lokale Präpositionen", "u": "https://mein-deutschbuch.de/lokale-praepositionen/" },
+        { "n": "Lingolia – Lokale Präpositionen", "u": "https://deutsch.lingolia.com/de/grammatik/praepositionen/lokal" },
+        { "n": "Schubert – Präpositionen", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap2_praepositionen.htm" }
+      ]
+    },
+    {
+      "id": "a1-adverbien",
+      "group": "Sayı, zaman ve yer",
+      "title": "gern, sehr, oft: sık zarflar",
+      "de": "gern – lieber – am liebsten · sehr / viel · Häufigkeit: immer, oft, manchmal, nie",
+      "summary": "“Sevmek” için ayrı fiil gerekmez: <b>fiil + gern</b>. Zarflar çekilmez; çoğunlukla çekimli fiilden sonra gelir.",
+      "blocks": [
+        { "type": "table", "h": "gern – lieber – am liebsten", "head": ["Derece", "Örnek", "Türkçe"], "rows": [
+          ["<b>gern</b>", "Ich schwimme <b>gern</b>.", "Yüzmeyi severim."],
+          ["<b>lieber</b>", "Ich lese <b>lieber</b>.", "Okumayı tercih ederim."],
+          ["<b>am liebsten</b>", "<b>Am liebsten</b> schlafe ich.", "En çok uyumayı severim."],
+          ["<b>nicht gern</b>", "Ich putze <b>nicht gern</b>.", "Temizlik yapmayı sevmem."]
+        ] },
+        { "type": "table", "h": "Ne sıklıkta?", "head": ["Zarf", "Yaklaşık", "Örnek"], "rows": [
+          ["<b>immer</b>", "%100", "Er kommt <b>immer</b> zu spät."],
+          ["<b>meistens</b>", "%85", "<b>Meistens</b> koche ich."],
+          ["<b>oft</b>", "%70", "Ich bin <b>oft</b> müde."],
+          ["<b>manchmal</b>", "%40", "<b>Manchmal</b> gehen wir essen."],
+          ["<b>selten</b>", "%10", "Ich sehe <b>selten</b> fern."],
+          ["<b>nie</b>", "%0", "Sie raucht <b>nie</b>."]
+        ] },
+        { "type": "table", "h": "sehr, viel, viele, zu", "head": ["Sözcük", "Kullanım", "Örnek"], "rows": [
+          ["<b>sehr</b>", "sıfat/zarfı güçlendirir", "<b>sehr</b> schön, <b>sehr</b> gern"],
+          ["<b>viel</b>", "fiille ya da sayılamayanla", "Ich arbeite <b>viel</b>. <b>viel</b> Zeit"],
+          ["<b>viele</b>", "sayılabilen çoğulla", "<b>viele</b> Freunde"],
+          ["<b>zu</b>", "“gereğinden fazla”", "Das ist <b>zu</b> teuer."],
+          ["<b>auch</b> / <b>nur</b>", "de, da / sadece", "Ich komme <b>auch</b>. Ich habe <b>nur</b> fünf Euro."]
+        ] },
+        { "type": "tip", "h": "gern mi mögen mi?", "text": "Bir <b>etkinliği</b> sevmek: fiil + gern (Ich koche gern). Bir <b>şeyi/kişiyi</b> sevmek: mögen (Ich mag Pizza. Ich mag dich)." },
+        { "type": "tip", "h": "nie tek başına olumsuz", "text": "nie zaten “asla” demektir, yanına nicht gelmez: Ich trinke <b>nie</b> Bier." },
+        { "type": "tr", "text": "Türkçede “çok güzel” ve “çok çalışıyor” aynı “çok”tur. Almancada ayrılır: <b>sehr</b> schön ama arbeitet <b>viel</b>. “Çok param var” → <b>viel</b> Geld, “çok kitabım var” → <b>viele</b> Bücher." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["Ich tanze <b>sehr gern</b>.", "Dans etmeyi çok severim."],
+          ["Trinkst du <b>lieber</b> Tee oder Kaffee?", "Çay mı kahve mi tercih edersin?"],
+          ["<b>Am liebsten</b> esse ich Suppe.", "En çok çorba severim."],
+          ["Wir gehen <b>oft</b> spazieren.", "Sık sık yürüyüşe çıkarız."],
+          ["Er ist <b>nie</b> pünktlich.", "Hiç dakik değildir."],
+          ["Ich habe <b>viel</b> Arbeit.", "Çok işim var."],
+          ["Das T-Shirt ist <b>zu</b> klein.", "Tişört fazla küçük."],
+          ["Kommst du <b>auch</b> mit?", "Sen de geliyor musun?"],
+          ["<b>Manchmal</b> koche ich türkisch.", "Bazen Türk yemeği yaparım."]
+        ] }
+      ],
+      "mistakes": [
+        ["Ich gern esse Fisch.", "Ich esse gern Fisch.", "Fiil 2. sırada, gern ondan sonra."],
+        ["Ich arbeite sehr.", "Ich arbeite viel.", "Fiille “çok” → viel."],
+        ["Ich trinke nie nicht Kaffee.", "Ich trinke nie Kaffee.", "nie zaten olumsuzdur."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "Ich spiele ___ Fußball. (severim)", "o": ["sehr", "gern", "liebe", "mag"], "a": "gern", "x": "fiil + gern." },
+        { "t": "choice", "q": "Ich ___ Schokolade. (severim)", "o": ["mag", "liebe zu", "gern", "sehr"], "a": "mag", "x": "Şey → mögen." },
+        { "t": "choice", "q": "Das Essen ist ___ gut!", "o": ["viel", "gern", "viele", "sehr"], "a": "sehr", "x": "Sıfat → sehr." },
+        { "t": "choice", "q": "Sie hat ___ Freunde.", "o": ["viel", "zu", "viele", "sehr"], "a": "viele", "x": "Sayılabilen çoğul → viele." },
+        { "t": "choice", "q": "Ich habe heute nicht ___ Zeit.", "o": ["sehr", "viele", "viel", "gern"], "a": "viel", "x": "Sayılamayan → viel." },
+        { "t": "gap", "q": "Ich trinke gern Tee, aber ___ trinke ich Kaffee. (daha çok severim)", "a": ["lieber"], "x": "gern → lieber." },
+        { "t": "gap", "q": "Am ___ gehe ich ins Kino. (en çok severim)", "a": ["liebsten"], "x": "am liebsten." },
+        { "t": "choice", "q": "%0 hangi zarftır?", "o": ["selten", "nie", "oft", "manchmal"], "a": "nie", "x": "nie = asla." },
+        { "t": "choice", "q": "50 Euro für ein Brot? Das ist ___ teuer!", "o": ["zu", "viele", "gern", "viel"], "a": "zu", "x": "Gereğinden fazla → zu." },
+        { "t": "gap", "q": "Ich habe ___ zwei Euro, mehr nicht. (sadece)", "a": ["nur"], "x": "nur = sadece." },
+        { "t": "order", "q": "Özneyle başla:", "w": ["ich", "sehe", "abends", "oft", "fern"], "a": "Ich sehe abends oft fern.", "alt": ["Ich sehe oft abends fern."], "x": "Fiil 2., ön ek sonda." }
+      ],
+      "links": [
+        { "n": "mein-deutschbuch – Modaladverbien", "u": "https://mein-deutschbuch.de/modaladverbien/" },
+        { "n": "mein-deutschbuch – Temporaladverbien", "u": "https://mein-deutschbuch.de/temporaladverbien/" },
+        { "n": "Lingolia – Adverbien", "u": "https://deutsch.lingolia.com/de/grammatik/adverbien" }
+      ]
+    },
+    {
       "id": "a1-modalverben",
+      "group": "Fiiller",
       "title": "Modal fiiller",
       "de": "Modalverben: können, müssen, wollen, möchten, dürfen, sollen",
       "summary": "Modal fiil 2. pozisyonda çekilir, asıl fiil <b>mastar hâlinde cümlenin sonuna</b> gider. Bu yapıya “Satzklammer” (cümle parantezi) denir.",
@@ -454,7 +1050,15 @@
           ["<b>Kannst</b> du mir <b>helfen</b>?", "Bana yardım edebilir misin?"],
           ["Wir <b>müssen</b> jetzt <b>gehen</b>.", "Şimdi gitmemiz gerek."],
           ["<b>Möchten</b> Sie etwas <b>trinken</b>?", "Bir şey içmek ister misiniz?"],
-          ["Kinder <b>dürfen</b> hier nicht <b>spielen</b>.", "Çocukların burada oynaması yasak."]
+          ["Kinder <b>dürfen</b> hier nicht <b>spielen</b>.", "Çocukların burada oynaması yasak."],
+          ["<b>Darf</b> ich hier sitzen?", "Buraya oturabilir miyim?"],
+          ["Ich <b>kann</b> heute leider nicht kommen.", "Maalesef bugün gelemem."],
+          ["Ihr <b>müsst</b> leise sein.", "Sessiz olmalısınız."],
+          ["Der Arzt sagt, ich <b>soll</b> viel trinken.", "Doktor çok su içmemi söylüyor."],
+          ["<b>Willst</b> du mit uns essen?", "Bizimle yemek ister misin?"],
+          ["Sie <b>müssen</b> das Formular nicht ausfüllen.", "Formu doldurmanız gerekmiyor."],
+          ["Wo <b>kann</b> man hier Fahrkarten kaufen?", "Burada nereden bilet alınabilir?"],
+          ["Ich <b>möchte</b> bitte zahlen.", "Hesabı ödemek istiyorum lütfen."]
         ] }
       ],
       "mistakes": [
@@ -473,7 +1077,14 @@
         { "t": "gap", "q": "Ich ___ (dürfen) heute länger fernsehen.", "a": ["darf"], "x": "ich darf." },
         { "t": "choice", "q": "Meine Mutter sagt, ich ___ mein Zimmer aufräumen.", "o": ["soll", "darf", "kann"], "a": "soll", "x": "Başkasının isteği → sollen." },
         { "t": "choice", "q": "Hangisi doğru?", "o": ["Wir wollen fahren nach Italien.", "Wir wollen nach Italien fahren.", "Wir nach Italien wollen fahren."], "a": "Wir wollen nach Italien fahren.", "x": "Modal 2., mastar sonda." },
-        { "t": "gap", "q": "Was ___ Sie trinken? – Ein Wasser, bitte. (möchten)", "a": ["möchten", "moechten"], "x": "Sie möchten." }
+        { "t": "gap", "q": "Was ___ Sie trinken? – Ein Wasser, bitte. (möchten)", "a": ["möchten", "moechten"], "x": "Sie möchten." },
+        { "t": "choice", "q": "Ich habe Zahnschmerzen. Ich ___ zum Zahnarzt gehen. (zorunluluk)", "o": ["darf", "will", "möchte", "muss"], "a": "muss", "x": "Zorunluluk → müssen." },
+        { "t": "gap", "q": "___ wir hier fotografieren? (izin: dürfen)", "a": ["Dürfen"], "x": "İzin sorusu → dürfen." },
+        { "t": "choice", "q": "Mein kleiner Bruder ist vier. Er ___ noch nicht lesen. (beceri)", "o": ["will", "darf", "kann", "soll"], "a": "kann", "x": "Beceri → können." },
+        { "t": "gap", "q": "Ihr ___ (müssen) noch die Hausaufgaben machen.", "a": ["müsst"], "x": "ihr müsst." },
+        { "t": "order", "q": "Özneyle başla:", "w": ["wir", "müssen", "morgen", "früh", "aufstehen"], "a": "Wir müssen morgen früh aufstehen.", "x": "Mastar sonda: aufstehen birleşik." },
+        { "t": "choice", "q": "___ ich das Fenster aufmachen? – Ja, bitte, es ist warm.", "o": ["Will", "Soll", "Möchte", "Muss"], "a": "Soll", "x": "Teklif: Soll ich …? = …-ayım mı?" },
+        { "t": "gap", "q": "Er ___ (wollen) Arzt werden.", "a": ["will"], "x": "er will (ek yok)." }
       ],
       "links": [
         { "n": "Schubert – Modalverben", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap8_modalverben.htm" },
@@ -483,6 +1094,7 @@
     },
     {
       "id": "a1-trennbar",
+      "group": "Fiiller",
       "title": "Ayrılabilen fiiller",
       "de": "Trennbare und untrennbare Verben",
       "summary": "<b>aufstehen, einkaufen, anrufen</b> gibi fiillerde ön ek, çekimli cümlede <b>ayrılıp sona gider</b>: <i>Ich stehe um 7 Uhr auf.</i>",
@@ -505,7 +1117,15 @@
         { "type": "examples", "h": "Örnekler", "items": [
           ["Wann <b>fängt</b> der Film <b>an</b>?", "Film ne zaman başlıyor?"],
           ["Ich <b>räume</b> am Samstag mein Zimmer <b>auf</b>.", "Cumartesi odamı toplarım."],
-          ["Kannst du mich <b>abholen</b>?", "Beni alabilir misin?"]
+          ["Kannst du mich <b>abholen</b>?", "Beni alabilir misin?"],
+          ["Ich <b>stehe</b> jeden Tag um sechs <b>auf</b>.", "Her gün altıda kalkıyorum."],
+          ["<b>Mach</b> bitte das Licht <b>aus</b>!", "Lütfen ışığı kapat!"],
+          ["Wann <b>kommt</b> der Zug in Ulm <b>an</b>?", "Tren Ulm’a ne zaman varıyor?"],
+          ["Wir <b>laden</b> zwanzig Leute <b>ein</b>.", "Yirmi kişi davet ediyoruz."],
+          ["Ich <b>bezahle</b> die Rechnung.", "Hesabı ödüyorum."],
+          ["<b>Nimmst</b> du einen Pullover <b>mit</b>?", "Yanına kazak alıyor musun?"],
+          ["Der Unterricht <b>hört</b> um eins <b>auf</b>.", "Ders birde bitiyor."],
+          ["Sie <b>erzählt</b> gern Geschichten.", "Hikâye anlatmayı sever."]
         ] }
       ],
       "mistakes": [
@@ -523,7 +1143,14 @@
         { "t": "order", "w": ["ich", "möchte", "dich", "einladen"], "a": "Ich möchte dich einladen.", "x": "Modal varsa fiil sonda bitişik." },
         { "t": "choice", "q": "Hangisi doğru?", "o": ["Wir besuchen morgen Tante Eva.", "Wir suchen morgen Tante Eva be.", "Wir morgen besuchen Tante Eva."], "a": "Wir besuchen morgen Tante Eva.", "x": "be- ayrılmaz; fiil 2. sırada." },
         { "t": "order", "w": ["der", "Zug", "fährt", "um", "10", "Uhr", "ab"], "a": "Der Zug fährt um 10 Uhr ab.", "alt": ["Um 10 Uhr fährt der Zug ab."], "x": "abfahren → ab sona." },
-        { "t": "gap", "q": "Sie ___ jeden Abend fern. (fernsehen)", "a": ["sieht"], "x": "e → ie: sie sieht … fern." }
+        { "t": "gap", "q": "Sie ___ jeden Abend fern. (fernsehen)", "a": ["sieht"], "x": "e → ie: sie sieht … fern." },
+        { "t": "gap", "q": "Steigen Sie bitte am Hauptbahnhof ___! (umsteigen)", "a": ["um"], "x": "um|steigen ayrılır." },
+        { "t": "gap", "q": "Mach bitte die Tür ___! Es ist kalt. (kapatmak)", "a": ["zu"], "x": "zu|machen = kapatmak." },
+        { "t": "choice", "q": "Hangisi ayrılan bir fiildir?", "o": ["bekommen", "mitkommen", "verkaufen", "erklären"], "a": "mitkommen", "x": "mit- ayrılır; be-, ver-, er- ayrılmaz." },
+        { "t": "choice", "q": "Hangisi ayrılmayan bir fiildir?", "o": ["bezahlen", "aufmachen", "einkaufen", "abholen"], "a": "bezahlen", "x": "be- ayrılmaz." },
+        { "t": "gap", "q": "Ich ___ dich um sieben vom Bahnhof ab. (abholen)", "a": ["hole"], "x": "ich hole … ab." },
+        { "t": "order", "q": "Soru kur:", "w": ["kommst", "du", "heute", "Abend", "mit"], "a": "Kommst du heute Abend mit?", "x": "mit|kommen → mit sonda." },
+        { "t": "choice", "q": "Ich kann heute nicht ___.", "o": ["mit kommen", "komme mit", "mitzukommen", "mitkommen"], "a": "mitkommen", "x": "Modal fiille mastar birleşik, zu’suz." }
       ],
       "links": [
         { "n": "mein-deutschbuch – Trennbare Verben", "u": "https://mein-deutschbuch.de/grammatikuebungen-trennbare-verben/" },
@@ -532,6 +1159,7 @@
     },
     {
       "id": "a1-imperativ",
+      "group": "Fiiller",
       "title": "Emir kipi",
       "de": "Imperativ: du, ihr, Sie",
       "summary": "Rica, talimat ve öneri için kullanılır. Üç biçimi vardır: <b>du</b>-, <b>ihr</b>- ve <b>Sie</b>-Imperativ. Fiil cümlenin başına gelir.",
@@ -551,7 +1179,15 @@
           ["<b>Mach</b> bitte das Fenster <b>zu</b>!", "Pencereyi kapatır mısın lütfen!"],
           ["<b>Seid</b> bitte leise, Kinder!", "Çocuklar, lütfen sessiz olun!"],
           ["<b>Nehmen Sie</b> Platz!", "Buyurun oturun!"],
-          ["<b>Iss</b> nicht so viel Schokolade!", "Bu kadar çikolata yeme!"]
+          ["<b>Iss</b> nicht so viel Schokolade!", "Bu kadar çikolata yeme!"],
+          ["<b>Sprechen Sie</b> bitte langsam!", "Lütfen yavaş konuşun!"],
+          ["<b>Hilf</b> mir bitte!", "Lütfen bana yardım et!"],
+          ["<b>Hab</b> keine Angst!", "Korkma!"],
+          ["<b>Kommt</b> rein, das Essen ist fertig!", "İçeri gelin, yemek hazır!"],
+          ["<b>Geh</b> geradeaus und dann links.", "Düz git, sonra sola dön."],
+          ["<b>Nimm</b> den Regenschirm mit!", "Şemsiyeyi yanına al!"],
+          ["<b>Ruhen Sie</b> sich <b>aus</b>!", "Dinlenin!"],
+          ["<b>Lasst</b> uns <b>gehen</b>!", "Hadi gidelim!"]
         ] }
       ],
       "mistakes": [
@@ -569,7 +1205,14 @@
         { "t": "order", "w": ["ruf", "mich", "morgen", "an"], "a": "Ruf mich morgen an!", "x": "anrufen → Ruf … an!" },
         { "t": "choice", "q": "(du, essen) ___ dein Gemüse!", "o": ["Esse", "Iss", "Isst", "Ess"], "a": "Iss", "x": "du isst → Iss!" },
         { "t": "gap", "q": "(Sie, sein) ___ Sie bitte so nett und helfen Sie mir!", "a": ["Seien"], "x": "Seien Sie …!" },
-        { "t": "order", "w": ["macht", "bitte", "eure", "Hausaufgaben"], "a": "Macht bitte eure Hausaufgaben!", "x": "ihr-Imperativ: Macht!" }
+        { "t": "order", "w": ["macht", "bitte", "eure", "Hausaufgaben"], "a": "Macht bitte eure Hausaufgaben!", "x": "ihr-Imperativ: Macht!" },
+        { "t": "gap", "q": "(du, sprechen) ___ bitte lauter!", "a": ["Sprich"], "x": "e → i kalır, -st düşer: Sprich!" },
+        { "t": "gap", "q": "(du, schlafen) ___ gut!", "a": ["Schlaf", "Schlafe"], "x": "a → ä emir kipinde olmaz: Schlaf!" },
+        { "t": "choice", "q": "(ihr, geben) ___ mir bitte die Hefte!", "o": ["Gibt", "Gib", "Geben", "Gebt"], "a": "Gebt", "x": "ihr emri = ihr çekimi, zamirsiz: Gebt!" },
+        { "t": "choice", "q": "(Sie, ausfüllen) Hangisi doğru?", "o": ["Füllen bitte das Formular aus!", "Füllt Sie bitte das Formular aus!", "Füllen Sie bitte das Formular aus!", "Ausfüllen Sie bitte das Formular!"], "a": "Füllen Sie bitte das Formular aus!", "x": "Fiil + Sie, ön ek sonda." },
+        { "t": "gap", "q": "(du, sein) ___ vorsichtig!", "a": ["Sei"], "x": "sein → Sei!" },
+        { "t": "gap", "q": "(du, nehmen) ___ noch ein Stück Kuchen!", "a": ["Nimm"], "x": "nehmen → Nimm!" },
+        { "t": "order", "q": "du için emir:", "w": ["mach", "bitte", "das", "Fenster", "auf"], "a": "Mach bitte das Fenster auf!", "alt": ["Bitte mach das Fenster auf!", "Mach das Fenster bitte auf!"], "x": "auf|machen: ön ek sonda." }
       ],
       "links": [
         { "n": "mein-deutschbuch – Imperativ", "u": "https://mein-deutschbuch.de/grammatikuebungen-imperativ/" },
@@ -577,7 +1220,64 @@
       ]
     },
     {
+      "id": "a1-man-es",
+      "group": "Fiiller",
+      "title": "man ve es",
+      "de": "man · es: Wetter, es gibt, Wie geht es?",
+      "summary": "<b>man</b> genel özne (“insan, kişi”), <b>es</b> ise hava, saat ve kalıplarda kullanılan boş öznedir. Almancada cümle neredeyse hiç öznesiz kurulmaz.",
+      "blocks": [
+        { "type": "table", "h": "man", "head": ["Almanca", "Türkçe"], "rows": [
+          ["Hier darf <b>man</b> nicht rauchen.", "Burada sigara içilmez."],
+          ["Wie sagt <b>man</b> das auf Deutsch?", "Bu Almanca nasıl denir?"],
+          ["In Köln spricht <b>man</b> Deutsch.", "Köln’de Almanca konuşulur."]
+        ], "note": "man hep tekil 3. şahıs fiil alır: man <b>kann</b>, man <b>spricht</b>. Küçük ve tek n ile yazılır; <b>der Mann</b> (adam) ile karışmasın." },
+        { "type": "table", "h": "es ile kalıplar", "head": ["Konu", "Örnek", "Türkçe"], "rows": [
+          ["Hava", "<b>Es</b> regnet. <b>Es</b> schneit. <b>Es</b> ist kalt.", "Yağmur yağıyor. Kar yağıyor. Hava soğuk."],
+          ["Saat, zaman", "<b>Es</b> ist acht Uhr. <b>Es</b> ist spät.", "Saat sekiz. Geç oldu."],
+          ["Varlık", "<b>Es gibt</b> hier einen Park.", "Burada bir park var."],
+          ["Hâl hatır", "Wie geht <b>es</b> dir? Mir geht <b>es</b> gut.", "Nasılsın? İyiyim."],
+          ["Beğeni", "Hier gefällt <b>es</b> mir.", "Burası hoşuma gidiyor."]
+        ] },
+        { "type": "tip", "h": "es gibt + Akkusativ", "text": "Tekil de çoğul da aynı: Es <b>gibt</b> ein<b>en</b> Supermarkt. Es <b>gibt</b> zwei Supermärkte." },
+        { "type": "tip", "h": "es gibt ↔ sein", "text": "<b>es gibt</b> bir şeyin varlığını, <b>sein</b> nerede olduğunu söyler: Es gibt hier eine Bank. <b>Die</b> Bank <b>ist</b> dort." },
+        { "type": "tr", "text": "Türkçede “Yağıyor”, “Geç oldu” öznesizdir. Almancada boş yeri <b>es</b> doldurur: <i><b>Es</b> regnet</i>. “-ılır/-ilir”li genel anlatım için de en kolay yol <b>man</b>dır." },
+        { "type": "examples", "h": "Örnekler", "items": [
+          ["<b>Es</b> ist heute sehr heiß.", "Bugün hava çok sıcak."],
+          ["Wie ist das Wetter? – <b>Es</b> ist windig.", "Hava nasıl? – Rüzgârlı."],
+          ["Kann <b>man</b> hier mit Karte zahlen?", "Burada kartla ödenebiliyor mu?"],
+          ["<b>Es gibt</b> heute Fisch.", "Bugün balık var."],
+          ["Wie geht <b>es</b> Ihren Eltern?", "Anne babanız nasıl?"],
+          ["<b>Man</b> muss hier leise sein.", "Burada sessiz olmak gerekir."],
+          ["<b>Es</b> tut mir leid.", "Üzgünüm."],
+          ["In der Stadt <b>gibt es</b> viele Cafés.", "Şehirde çok kafe var."]
+        ] }
+      ],
+      "mistakes": [
+        ["Regnet heute.", "Es regnet heute.", "es zorunlu."],
+        ["Hier Mann darf nicht parken.", "Hier darf man nicht parken.", "man küçük ve fiilden sonra."],
+        ["Es geben viele Läden.", "Es gibt viele Läden.", "Hep es gibt."]
+      ],
+      "exercises": [
+        { "t": "choice", "q": "___ schneit!", "o": ["Das", "Es", "Er", "Man"], "a": "Es", "x": "Hava → es." },
+        { "t": "choice", "q": "Hier darf ___ nicht telefonieren.", "o": ["man", "es", "Mann", "einer Mann"], "a": "man", "x": "Genel özne → man." },
+        { "t": "choice", "q": "In dieser Straße ___ zwei Bäckereien.", "o": ["es gibt", "sind es", "geben es", "gibt es"], "a": "gibt es", "x": "Yer başta: gibt es." },
+        { "t": "gap", "q": "Wie geht ___ dir?", "a": ["es"], "x": "Wie geht es …?" },
+        { "t": "gap", "q": "Was ___ man in Deutschland zum Frühstück? (essen)", "a": ["isst"], "x": "man + 3. tekil." },
+        { "t": "choice", "q": "Es gibt hier ___ guten Arzt.", "o": ["eine", "einem", "einen", "ein"], "a": "einen", "x": "es gibt + Akkusativ." },
+        { "t": "choice", "q": "___ ist schon spät.", "o": ["Man", "Er", "Es", "Die Uhr"], "a": "Es", "x": "Zaman → es." },
+        { "t": "choice", "q": "„Burada Türkçe konuşulur.“", "o": ["Hier man spricht Türkisch.", "Hier spricht man Türkisch.", "Hier sprechen man Türkisch.", "Hier spricht Mann Türkisch."], "a": "Hier spricht man Türkisch.", "x": "Fiil 2., man + tekil." },
+        { "t": "choice", "q": "Wo ist die Post? – Die Post ___ dort links.", "o": ["ist", "gibt", "es gibt", "hat"], "a": "ist", "x": "Yeri bilinen şey → sein." },
+        { "t": "order", "q": "Soru kur:", "w": ["gibt", "es", "hier", "einen", "Supermarkt"], "a": "Gibt es hier einen Supermarkt?", "x": "es gibt sorusu: fiil başta." },
+        { "t": "order", "q": "“Auf Deutsch” ile bitir:", "w": ["wie", "sagt", "man", "das", "auf", "Deutsch"], "a": "Wie sagt man das auf Deutsch?", "x": "W-sözcüğü + fiil + man." }
+      ],
+      "links": [
+        { "n": "mein-deutschbuch – Pronomen „es“", "u": "https://mein-deutschbuch.de/pronomen-es/" },
+        { "n": "Lingolia – es", "u": "https://deutsch.lingolia.com/de/grammatik/pronomen/es" }
+      ]
+    },
+    {
       "id": "a1-perfekt",
+      "group": "Fiiller",
       "title": "Perfekt (geçmiş zaman, konuşma dili)",
       "de": "Perfekt: haben / sein + Partizip II",
       "summary": "Günlük konuşmada geçmiş zaman Perfekt ile anlatılır: <b>haben / sein</b> 2. pozisyonda, <b>Partizip II</b> sonda. <i>Ich <b>habe</b> Pizza <b>gegessen</b>.</i>",
@@ -600,7 +1300,15 @@
           ["Was <b>hast</b> du am Wochenende <b>gemacht</b>?", "Hafta sonu ne yaptın?"],
           ["Wir <b>sind</b> ans Meer <b>gefahren</b>.", "Denize gittik."],
           ["Ich <b>habe</b> meine Oma <b>besucht</b>.", "Anneannemi ziyaret ettim."],
-          ["Der Film <b>hat</b> um 8 Uhr <b>angefangen</b>.", "Film saat 8’de başladı."]
+          ["Der Film <b>hat</b> um 8 Uhr <b>angefangen</b>.", "Film saat 8’de başladı."],
+          ["Ich <b>habe</b> gut <b>geschlafen</b>.", "İyi uyudum."],
+          ["Wann <b>bist</b> du nach Hause <b>gekommen</b>?", "Eve ne zaman geldin?"],
+          ["Wir <b>haben</b> Pizza <b>gegessen</b>.", "Pizza yedik."],
+          ["<b>Haben</b> Sie das Formular <b>ausgefüllt</b>?", "Formu doldurdunuz mu?"],
+          ["Sie <b>ist</b> zu spät <b>aufgestanden</b>.", "Çok geç kalktı."],
+          ["Er <b>hat</b> mich nicht <b>angerufen</b>.", "Beni aramadı."],
+          ["Ich <b>habe</b> meinen Schlüssel <b>vergessen</b>.", "Anahtarımı unuttum."],
+          ["Was <b>ist</b> <b>passiert</b>?", "Ne oldu?"]
         ] }
       ],
       "mistakes": [
@@ -619,7 +1327,14 @@
         { "t": "choice", "q": "Wann ___ du heute aufgestanden?", "o": ["hast", "bist", "ist"], "a": "bist", "x": "aufstehen → sein." },
         { "t": "order", "w": ["ich", "habe", "gestern", "einen", "Film", "gesehen"], "a": "Ich habe gestern einen Film gesehen.", "alt": ["Gestern habe ich einen Film gesehen."], "x": "haben 2., Partizip sonda." },
         { "t": "gap", "q": "Wir sind zu Hause ___. (bleiben)", "a": ["geblieben"], "x": "bleiben → sein + geblieben." },
-        { "t": "choice", "q": "Letzte Woche ___ ich krank.", "o": ["war", "habe", "bin gewesen ist"], "a": "war", "x": "sein için Präteritum: war." }
+        { "t": "choice", "q": "Letzte Woche ___ ich krank.", "o": ["war", "habe", "bin gewesen ist"], "a": "war", "x": "sein için Präteritum: war." },
+        { "t": "gap", "q": "Hast du schon ___? (essen)", "a": ["gegessen"], "x": "essen → gegessen." },
+        { "t": "gap", "q": "Ich habe einen Brief ___. (schreiben)", "a": ["geschrieben"], "x": "schreiben → geschrieben." },
+        { "t": "choice", "q": "Der Zug ___ pünktlich angekommen.", "o": ["sind", "ist", "haben", "hat"], "a": "ist", "x": "Hareket → sein." },
+        { "t": "choice", "q": "Wir haben lange ___.", "o": ["telefoniert", "getelefoniert", "getelefonieren", "telefoniertet"], "a": "telefoniert", "x": "-ieren fiilleri ge- almaz." },
+        { "t": "gap", "q": "Wir haben unsere Freunde ___. (besuchen)", "a": ["besucht"], "x": "be- → ge- yok: besucht." },
+        { "t": "choice", "q": "Gestern ___ wir keine Zeit.", "o": ["haben", "waren", "hattet", "hatten"], "a": "hatten", "x": "haben geçmişte genelde Präteritum: wir hatten." },
+        { "t": "order", "q": "“Anna” ile başla:", "w": ["Anna", "ist", "nach", "Hause", "gegangen"], "a": "Anna ist nach Hause gegangen.", "x": "gehen → ist gegangen, Partizip sonda." }
       ],
       "links": [
         { "n": "Schubert – Partizip II regelmäßig", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap5_partizip_zwei1.htm" },
@@ -629,56 +1344,65 @@
       ]
     },
     {
-      "id": "a1-zeit",
-      "title": "Zaman ifadeleri ve saat",
-      "de": "Temporale Präpositionen: am, um, im, von … bis, ab · Uhrzeit",
-      "summary": "<b>um</b> saat, <b>am</b> gün ve gün bölümleri, <b>im</b> ay, mevsim ve yıl için. Resmî ve gayriresmî saat söyleyişi de bu konuda.",
+      "id": "a1-war-hatte",
+      "group": "Fiiller",
+      "title": "war ve hatte: “idim” ve “vardı”",
+      "de": "Präteritum von sein und haben",
+      "summary": "Geçmişten konuşurken çoğu fiil Perfekt’e girer; ama <b>sein</b> ve <b>haben</b> konuşmada bile <b>war</b> ve <b>hatte</b> biçiminde kullanılır.",
       "blocks": [
-        { "type": "table", "h": "Hangi edat?", "head": ["Edat", "Ne için?", "Örnek"], "rows": [
-          ["<b>um</b>", "saat", "um 8 Uhr, um halb drei"],
-          ["<b>am</b>", "günler, tarih, gün bölümleri", "am Montag, am 3. Mai, am Abend, am Wochenende"],
-          ["<b>in der</b>", "nacht", "in der Nacht"],
-          ["<b>im</b>", "aylar, mevsimler", "im Juli, im Winter"],
-          ["(–) / <b>im Jahr</b>", "yıl", "2024 / im Jahr 2024"],
-          ["<b>von … bis</b>", "başlangıç–bitiş", "von 9 bis 17 Uhr"],
-          ["<b>ab</b>", "-den itibaren", "ab Montag, ab 18 Uhr"]
+        { "type": "table", "h": "Çekim", "head": ["Zamir", "sein → war", "haben → hatte"], "rows": [
+          ["ich", "war", "hatte"],
+          ["du", "war<b>st</b>", "hatte<b>st</b>"],
+          ["er / sie / es", "war", "hatte"],
+          ["wir", "war<b>en</b>", "hatte<b>n</b>"],
+          ["ihr", "war<b>t</b>", "hatte<b>t</b>"],
+          ["sie / Sie", "war<b>en</b>", "hatte<b>n</b>"]
+        ], "note": "ich ve er/sie/es biçimi aynıdır ve ek almaz." },
+        { "type": "table", "h": "Bugün ↔ dün", "head": ["Präsens", "Präteritum"], "rows": [
+          ["Ich <b>bin</b> zu Hause.", "Ich <b>war</b> zu Hause."],
+          ["Wir <b>haben</b> Hunger.", "Wir <b>hatten</b> Hunger."],
+          ["<b>Ist</b> das Wetter gut?", "<b>War</b> das Wetter gut?"],
+          ["Es <b>gibt</b> keinen Kaffee.", "Es <b>gab</b> keinen Kaffee."]
         ] },
-        { "type": "table", "h": "Saat", "head": ["Saat", "Gayriresmî", "Resmî"], "rows": [
-          ["8:00", "acht (Uhr)", "acht Uhr"],
-          ["8:15", "<b>Viertel nach</b> acht", "acht Uhr fünfzehn"],
-          ["8:30", "<b>halb neun</b>", "acht Uhr dreißig"],
-          ["8:45", "<b>Viertel vor</b> neun", "acht Uhr fünfundvierzig"],
-          ["8:20", "zwanzig nach acht / zehn vor halb neun", "acht Uhr zwanzig"],
-          ["20:00", "acht (Uhr abends)", "zwanzig Uhr"]
+        { "type": "list", "h": "Geçmiş zaman sözcükleri", "items": [
+          "<b>gestern</b> dün · <b>vorgestern</b> evvelsi gün · <b>gestern Abend</b> dün akşam",
+          "<b>letzte Woche</b> geçen hafta · <b>letztes Jahr</b> geçen yıl · <b>letzten Monat</b> geçen ay",
+          "<b>vor</b> zwei Tagen iki gün önce · <b>früher</b> eskiden"
         ] },
-        { "type": "tip", "h": "halb tuzağı", "text": "<b>halb neun</b> = 8:30 (dokuza yarım var), 9:30 değil! Bir sonraki saate göre söylenir." },
+        { "type": "tip", "h": "Gitmek yerine war", "text": "“Dün sinemaya gittim” günlük dilde çoğunlukla <b>Ich war gestern im Kino</b> diye söylenir. Fransa’ya gittin mi? → <b>Warst du schon mal in Frankreich?</b>" },
+        { "type": "tr", "text": "war = “idim/idin/idi”, hatte = “-m vardı”: <i>Ich war müde</i> “yorgundum”, <i>Ich hatte ein Auto</i> “bir arabam vardı”." },
         { "type": "examples", "h": "Örnekler", "items": [
-          ["Der Kurs beginnt <b>um</b> halb zehn.", "Kurs dokuz buçukta başlıyor."],
-          ["<b>Am</b> Wochenende schlafe ich lange.", "Hafta sonu geç saate kadar uyurum."],
-          ["<b>Im</b> August fahren wir in Urlaub.", "Ağustosta tatile gidiyoruz."],
-          ["Die Praxis ist <b>von</b> 8 <b>bis</b> 12 Uhr geöffnet.", "Muayenehane 8’den 12’ye kadar açık."]
+          ["Gestern <b>war</b> ich beim Arzt.", "Dün doktordaydım."],
+          ["<b>Warst</b> du schon in Wien?", "Viyana’da hiç bulundun mu?"],
+          ["Wir <b>hatten</b> viel Spaß.", "Çok eğlendik."],
+          ["Das Essen <b>war</b> lecker.", "Yemek lezzetliydi."],
+          ["<b>Hattet</b> ihr ein Hotel?", "Oteliniz var mıydı?"],
+          ["Früher <b>hatte</b> ich lange Haare.", "Eskiden uzun saçlarım vardı."],
+          ["Wo <b>waren</b> Sie letzte Woche?", "Geçen hafta neredeydiniz?"],
+          ["Letztes Jahr <b>war</b> mein Sohn im Kindergarten.", "Geçen yıl oğlum anaokulundaydı."]
         ] }
       ],
       "mistakes": [
-        ["im Montag", "am Montag", "Günler → am."],
-        ["am Juli", "im Juli", "Aylar → im."],
-        ["in 2020", "2020 / im Jahr 2020", "Yıl edatsız ya da “im Jahr” ile."]
+        ["Ich wart krank.", "Ich war krank.", "ich ve er/sie/es ek almaz."],
+        ["Gestern ich war im Kino.", "Gestern war ich im Kino.", "Fiil 2. sırada."],
+        ["Ich bin gestern müde.", "Ich war gestern müde.", "Geçmiş → war."]
       ],
       "exercises": [
-        { "t": "choice", "q": "Ich komme ___ Freitag.", "o": ["um", "am", "im"], "a": "am", "x": "Gün → am." },
-        { "t": "choice", "q": "Der Zug fährt ___ 14:20 Uhr.", "o": ["um", "am", "im"], "a": "um", "x": "Saat → um." },
-        { "t": "choice", "q": "___ Sommer ist es heiß.", "o": ["Am", "Im", "Um"], "a": "Im", "x": "Mevsim → im." },
-        { "t": "choice", "q": "7:30 = ?", "o": ["halb sieben", "halb acht", "Viertel vor acht"], "a": "halb acht", "x": "Sekize yarım saat var: halb acht." },
-        { "t": "choice", "q": "10:45 = ?", "o": ["Viertel nach zehn", "Viertel vor elf", "halb elf"], "a": "Viertel vor elf", "x": "11’e çeyrek var." },
-        { "t": "gap", "q": "Wir haben ___ Abend Zeit.", "a": ["am"], "x": "Gün bölümü → am Abend." },
-        { "t": "gap", "q": "Ich arbeite von 9 ___ 17 Uhr.", "a": ["bis"], "x": "von … bis (…den …e kadar)." },
-        { "t": "choice", "q": "Mein Geburtstag ist ___ 12. März.", "o": ["im", "am", "um"], "a": "am", "x": "Tarih → am." },
-        { "t": "choice", "q": "___ der Nacht schlafe ich.", "o": ["Am", "In", "Im"], "a": "In", "x": "Özel durum: in der Nacht." },
-        { "t": "gap", "q": "___ nächster Woche habe ich Urlaub. (-den itibaren)", "a": ["Ab"], "x": "ab + Dativ: ab nächster Woche." }
+        { "t": "gap", "q": "Gestern ___ ich sehr müde. (sein)", "a": ["war"], "x": "ich war." },
+        { "t": "gap", "q": "Wir ___ kein Geld. (haben, geçmiş)", "a": ["hatten"], "x": "wir hatten." },
+        { "t": "choice", "q": "Wo ___ du gestern?", "o": ["wart", "waren", "warst", "war"], "a": "warst", "x": "du warst." },
+        { "t": "choice", "q": "___ ihr im Urlaub?", "o": ["Waren", "Wart", "Warst", "War"], "a": "Wart", "x": "ihr wart." },
+        { "t": "choice", "q": "Mein Opa ___ einen Hund.", "o": ["hatte", "hatten", "war", "hattet"], "a": "hatte", "x": "Sahiplik → hatte." },
+        { "t": "gap", "q": "Frau Kaya, ___ Sie gestern im Büro? (sein)", "a": ["waren"], "x": "Sie waren." },
+        { "t": "choice", "q": "Hangisi geçmişi anlatır?", "o": ["Ist das Wetter schlecht?", "Das Wetter ist schlecht.", "Das Wetter wird schlecht.", "Das Wetter war schlecht."], "a": "Das Wetter war schlecht.", "x": "war = geçmiş." },
+        { "t": "choice", "q": "___ Jahr waren wir in Spanien.", "o": ["Letzten", "Letzter", "Letzte", "Letztes"], "a": "Letztes", "x": "das Jahr → letztes Jahr." },
+        { "t": "gap", "q": "Warum ___ du keine Zeit? (haben, geçmiş)", "a": ["hattest"], "x": "du hattest." },
+        { "t": "order", "q": "“Gestern” ile başla:", "w": ["gestern", "hatten", "wir", "Besuch"], "a": "Gestern hatten wir Besuch.", "x": "Zaman + fiil + özne." },
+        { "t": "order", "q": "Soru kur:", "w": ["warst", "du", "schon", "mal", "in", "Italien"], "a": "Warst du schon mal in Italien?", "x": "Evet/hayır sorusu: fiil başta." }
       ],
       "links": [
-        { "n": "Lingolia – Präpositionen", "u": "https://deutsch.lingolia.com/de/grammatik/praepositionen" },
-        { "n": "Schubert – Welche Präposition ist richtig?", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap2_praepositionen.htm" }
+        { "n": "Schubert – Präteritum von haben und sein", "u": "https://www.schubert-verlag.de/aufgaben/uebungen_a1/a1_kap4_haben_sein.htm" },
+        { "n": "mein-deutschbuch – haben", "u": "https://mein-deutschbuch.de/das-verb-haben/" }
       ]
     }
   ]
