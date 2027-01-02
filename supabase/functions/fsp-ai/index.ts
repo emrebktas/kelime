@@ -3,6 +3,7 @@
 // Gemini anahtarı sadece burada, Supabase'in gizli değişkenlerinde (GEMINI_API_KEY) durur;
 // uygulamaya, depoya ya da APK'ya hiç inmez. Sadece giriş yapmış kullanıcılar çağırabilir.
 // Model GEMINI_MODEL, yedek model GEMINI_FALLBACK_MODEL gizli değişkeniyle değiştirilebilir.
+// Yalnızca değerlendirme (evaluate) OpenAI kullanır: OPENAI_API_KEY tanımlıysa FSP_EVAL_MODEL, olmazsa Gemini.
 //
 // İstek: POST { action, ... }
 //   patient   { case, history, level }          → { reply }           Teil 1: simüle hasta
@@ -22,6 +23,13 @@ const FALLBACK_MODEL = Deno.env.get('GEMINI_FALLBACK_MODEL') ?? 'gemini-3.5-flas
 // GEMINI_BASE_URL sadece yerel testte sahte sunucuya yönlendirmek için
 const GEMINI_BASE = Deno.env.get('GEMINI_BASE_URL') ?? 'https://generativelanguage.googleapis.com';
 const GEMINI_URL = (model: string) => `${GEMINI_BASE}/v1beta/models/${model}:generateContent`;
+// Değerlendirme modeli (OpenAI). Düşünme düzeyi: low | medium | high; yükseldikçe yavaşlar
+const EVAL_MODEL = Deno.env.get('FSP_EVAL_MODEL') || 'gpt-6.2-sol';
+const EVAL_EFFORT = Deno.env.get('FSP_EVAL_EFFORT') || 'low';
+// OPENAI_BASE_URL sadece yerel testte sahte sunucuya yönlendirmek için
+const OPENAI_BASE = Deno.env.get('OPENAI_BASE_URL') ?? 'https://api.openai.com';
+const EVAL_TOTAL_MS = 140_000; // OpenAI + Gemini yedeği toplamı (Edge Function süre sınırı)
+const EVAL_OPENAI_MS = 95_000; // kalan süre Gemini yedeğine ayrılır
 const DAILY_LIMIT = Number(Deno.env.get('FSP_DAILY_LIMIT') ?? 600); // kişi başı, son 24 saatte birim
 const COST = { turn: 1, evaluate: 8, muster: 4, case: 6, answer: 2, translate: 1 };
 const MAX_TURNS = 80;
@@ -408,6 +416,39 @@ function parseJson(text: string): Record<string, unknown> | null {
   try { return JSON.parse(m[0]); } catch { return null; }
 }
 
+/* ------------------------------------------------------------------ OpenAI (yalnızca değerlendirme) */
+
+/** JSON döndüren tek istek. Hata, zaman aşımı, yarım ya da bozuk cevapta null döner; çağıran Gemini'ye geçer. */
+async function callOpenAI(apiKey: string, system: string, user: string, maxTokens: number, timeoutMs: number): Promise<Record<string, unknown> | null> {
+  try {
+    const res = await fetch(`${OPENAI_BASE}/v1/chat/completions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      // temperature gönderilmez: düşünen modeller yalnızca varsayılanı kabul eder
+      body: JSON.stringify({
+        model: EVAL_MODEL,
+        messages: [{ role: 'developer', content: system }, { role: 'user', content: user }],
+        response_format: { type: 'json_object' },
+        reasoning_effort: EVAL_EFFORT,
+        max_completion_tokens: maxTokens, // düşünme jetonları da bu sınıra dahil
+        store: false,
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) {
+      console.error('OpenAI hata', EVAL_MODEL, res.status, (await res.text()).slice(0, 800));
+      return null;
+    }
+    const choice = (await res.json()).choices?.[0];
+    const raw = choice?.finish_reason === 'stop' ? parseJson(String(choice.message?.content ?? '')) : null;
+    if (!raw) console.error('OpenAI eksik cevap', EVAL_MODEL, choice?.finish_reason);
+    return raw;
+  } catch (e) {
+    console.error('OpenAI ulaşılamadı', EVAL_MODEL, String(e));
+    return null;
+  }
+}
+
 /* ------------------------------------------------------------------ rapor temizliği */
 
 const num = (v: unknown) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
@@ -553,10 +594,15 @@ Deno.serve(async (req) => {
     }
     const quota = await useQuota(COST.evaluate);
     if (quota) return quota;
+    const system = evaluatePrompt(part, c, body.konjunktiv !== false);
+    const deadline = Date.now() + EVAL_TOTAL_MS;
+    const openaiKey = Deno.env.get('OPENAI_API_KEY');
+    const best = openaiKey ? await callOpenAI(openaiKey, system, material, 24000, EVAL_OPENAI_MS) : null;
+    if (best) return reply({ report: { ...cleanReport(best, part), model: EVAL_MODEL, at: Math.floor(Date.now() / 1000) } });
     const r = await callGemini(apiKey, {
-      system: evaluatePrompt(part, c, body.konjunktiv !== false),
+      system,
       turns: [{ role: 'user', text: material }],
-      json: true, maxTokens: 24000, temperature: 0.2, timeoutMs: 140_000, think: 'medium',
+      json: true, maxTokens: 24000, temperature: 0.2, timeoutMs: deadline - Date.now(), think: 'medium',
     });
     if (!r.text) return fail(r);
     const raw = parseJson(r.text);
