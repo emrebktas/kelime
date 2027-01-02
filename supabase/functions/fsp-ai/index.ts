@@ -209,19 +209,35 @@ Ablauf und Regeln:
 - Insgesamt etwa 6–9 Fragen. Wenn alles besprochen ist, bedanke dich, beende das Gespräch und schreibe am Ende genau: [ENDE]
 - Kein Markdown.${levelRules(OBERARZT_LEVEL[level])}`;
 
-const REPORT_SHAPE = `{
- "gesamt": 0-100,
- "ergebnis": "bestanden" | "knapp" | "nicht bestanden",
- "fazit": "2-4 Sätze auf Türkisch",
- "kategorien": [{"name": "...", "punkte": 0-100, "kommentar": "Türkisch, 1-2 Sätze"}],
+// Alan sırası bilinçli: model önce kanıtı (hatalar, eksikler) yazar, puanı ondan sonra verir.
+// Toplam puan ve sonuç modelden istenmez; scoreReport kategorilerden hesaplar.
+const reportShape = (part: number) => `{
+ "korrekturen": [{"original": "wörtlich aus dem Text", "korrigiert": "korrekte deutsche Fassung", "typ": "Grammatik|Wortwahl|Fachsprache|Register|Konjunktiv${part === 2 ? '|Rechtschreibung' : ''}", "erklaerung": "ausführlich auf Türkisch, 2-4 Sätze", "beispiel": "ein weiterer richtiger deutscher Satz mit derselben Regel"}],
  "fehlend": ["fehlende Pflichtpunkte, kurz, auf Deutsch"],
  "fehlend_so": [{"punkt": "derselbe Punkt wie in fehlend", "formulierung": "1-2 vollständige deutsche Sätze, wie man es in dieser Situation richtig gefragt, gesagt oder geschrieben hätte"}],
- "korrekturen": [{"original": "wörtlich aus dem Text", "korrigiert": "korrekte deutsche Fassung", "typ": "Grammatik|Wortwahl|Fachsprache|Register|Konjunktiv|Rechtschreibung", "erklaerung": "ausführlich auf Türkisch, 2-4 Sätze", "beispiel": "ein weiterer richtiger deutscher Satz mit derselben Regel"}],
  "besser": [{"statt": "...", "besser": "...", "warum": "1-3 Sätze auf Türkisch"}],
- "staerken": ["Türkisch"],
  "vokabeln": [{"de": "nützlicher Fachbegriff oder Redemittel mit Artikel", "tr": "Türkisch"}],
- "uebung": [{"fokus": "Fehlertyp, z. B. Konjunktiv I|Artikel|Wortstellung|Präpositionen|Fachsprache|Register", "aufgabe": "kurze Übungsaufgabe auf Deutsch (Lücke, Umformung oder Satzbildung)", "loesung": "Lösung auf Deutsch", "erklaerung_tr": "kurze Erklärung auf Türkisch"}]
+ "uebung": [{"fokus": "Fehlertyp, z. B. Konjunktiv I|Artikel|Wortstellung|Präpositionen|Fachsprache|Register", "aufgabe": "kurze Übungsaufgabe auf Deutsch (Lücke, Umformung oder Satzbildung)", "loesung": "Lösung auf Deutsch", "erklaerung_tr": "kurze Erklärung auf Türkisch"}],
+ "staerken": ["Türkisch"],
+ "kategorien": [{"name": "...", "kommentar": "Türkisch, 1-2 Sätze, Begründung der Punktzahl", "punkte": 0-100}],
+ "fazit": "2-4 Sätze auf Türkisch"
 }`;
+
+const SCORE_SCALE = `Punkteskala für jede Kategorie (Zwischenwerte sind erlaubt und erwünscht):
+- 90–100: durchgehend sicher, präzise und angemessen; höchstens einzelne Flüchtigkeitsfehler. Inhalte vollständig.
+- 80–89: sicher; wenige Fehler, die nie stören. Nur Nebensächliches fehlt.
+- 70–79: Prüfungsniveau erreicht; Fehler kommen vor, der Sinn bleibt immer klar. Die wichtigen Inhalte sind da, einzelne Punkte fehlen.
+- 60–69: knapp darunter; häufige Fehler oder Ungenauigkeiten, der Zuhörer/Leser muss gelegentlich nachdenken oder nachfragen. Mehrere wichtige Punkte fehlen.
+- 40–59: deutlich darunter; Fehler erschweren wiederholt das Verständnis, oder große Teile fehlen.
+- 1–39: nur in Ansätzen erkennbar. 0: keine bewertbare Leistung (z. B. leerer Abschnitt).
+Sprachliche Kategorien misst du an Art, Häufigkeit und Wirkung der Fehler im Verhältnis zur Textmenge, inhaltliche Kategorien am Anteil der erfüllten Pflichtpunkte. Die Punktzahl muss zu den genannten Korrekturen und fehlenden Punkten passen. Derselbe Mangel zählt nur in der Kategorie, zu der er gehört. Sehr wenig Text ist kein Beleg für hohe Sprachpunkte.`;
+
+// Teil 1 ve 3: cevap mikrofonla da verilebildiği için metinde tanıma hataları olabilir
+const SPEECH_NOTE = `Das Protokoll gibt gesprochene Sprache wieder und kann aus einer automatischen Spracherkennung stammen.
+- Groß-/Kleinschreibung, Zeichensetzung, Rechtschreibung und fehlende Satzgrenzen sind keine Fehler: nicht korrigieren, nicht abwerten.
+- Passt ein Wort nicht in den Zusammenhang, klingt aber ähnlich wie ein passendes, ist es vermutlich ein Erkennungsfehler: nicht korrigieren, nicht abwerten, das gemeinte Wort annehmen.
+- Kurze Ellipsen, Füllwörter und Selbstkorrekturen sind in gesprochener Sprache normal.
+- Echte Fehler in Grammatik, Wortwahl, Fachsprache und Register zählen weiterhin.`;
 
 function evaluatePrompt(part: number, c: Case, konjunktiv: boolean) {
   const common = `Du bist strenge/r, faire/r Prüfer/in der Fachsprachprüfung Zahnmedizin (Niveau B2–C1) einer deutschen Landeszahnärztekammer.
@@ -231,12 +247,16 @@ Erklärungen und Kommentare schreibst du auf Türkisch, Korrekturen und Formulie
 ${caseSheet(c)}
 
 Antworte NUR mit gültigem JSON in genau dieser Form (keine Erklärung, kein Codeblock):
-${REPORT_SHAPE}
+${reportShape(part)}
+Halte die Reihenfolge der Felder ein: erst die Belege, dann die Punkte.
+
+${SCORE_SCALE}
+${part === 2 ? '' : `\n${SPEECH_NOTE}\n`}
 - "korrekturen": bis zu 15 echte Fehler, die wichtigsten zuerst, wörtlich zitiert; keine erfundenen Fehler. Bei fehlerfreiem Text weniger Einträge. "erklaerung" sagt genau, was falsch ist, warum es falsch ist und welche Regel gilt (z. B. Kasus nach der Präposition, Verbstellung im Nebensatz), sodass die Kandidatin es beim nächsten Mal selbst richtig machen kann. Nicht nur "yanlış artikel" schreiben. "beispiel" ist ein neuer Satz aus dem Praxisalltag, keine Wiederholung der Korrektur.
 - "fehlend_so": zu jedem Punkt aus "fehlend" (höchstens 12, die wichtigsten zuerst; "punkt" wörtlich wie in "fehlend") die fertige Formulierung.
 - "besser": 3–6 Vorschläge für natürlichere oder präzisere Formulierungen.
 - "vokabeln": 5–10 Begriffe/Redemittel, die in diesem Fall nützlich gewesen wären.
-- "ergebnis": ab 70 bestanden, 60–69 knapp, darunter nicht bestanden.
+- "fazit": nenne keine Gesamtpunktzahl und nicht, ob bestanden wurde; beides wird aus den Kategorien berechnet.
 - "kategorien": jede Kategorie mit eigenem, begründetem Wert; nicht alle gleich bewerten.
 - "uebung": genau 3 kurze Übungen zum häufigsten Fehlertyp des Kandidaten (bei wenigen Fehlern zu einem typischen sprachlichen Prüfungsthema dieses Falls). Neue Sätze verwenden, nicht nur die Korrekturen wiederholen.`;
   if (part === 1) {
@@ -258,7 +278,7 @@ ${konjunktiv
 Fachsprache, Passiv/Nominalstil und vollständige Sätze werden erwartet.
 "kategorien" genau: Aktuelle Anamnese · Allgemeinanamnese · Röntgenbefund · Therapieplan · Grammatik (inkl. Rechtschreibung) · Wortschatz · Medizinische Fachsprache (Nominalstil, Passiv) · Struktur${konjunktiv ? ' · Indirekte Rede' : ''}.
 "fehlend": wichtige Inhalte, die im Brief fehlen.
-Zusätzlich das Feld "abschnitte": [{"name": "Aktuelle Anamnese|Allgemeinanamnese|Röntgenbefund|Therapieplan", "verbessert": "vollständig korrigierte, stilistisch gute Fassung des Abschnitts des Kandidaten (Deutsch)"}].`;
+Zusätzlich das Feld "abschnitte": [{"name": "Aktuelle Anamnese|Allgemeinanamnese|Röntgenbefund|Therapieplan", "verbessert": "vollständig korrigierte, stilistisch gute Fassung des Abschnitts des Kandidaten (Deutsch)"}], im JSON vor "kategorien".`;
   }
   return `${common}
 
@@ -456,22 +476,63 @@ const num = (v: unknown) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)
 const objs = (v: unknown, max: number) =>
   (Array.isArray(v) ? v : []).filter((x) => x && typeof x === 'object').slice(0, max) as Record<string, unknown>[];
 
+// Kategori ağırlıkları (bölüm başına). Anahtar, parantezsiz kategori adının içinde aranır.
+// Flüssigkeit düşük: modele ses ya da süre gitmiyor, yalnızca metinden tahmin ediliyor.
+const WEIGHTS: Record<number, Record<string, number>> = {
+  1: {
+    grammatik: 15, wortschatz: 10, fachsprache: 10, flüssigkeit: 5, verständlichkeit: 15,
+    gesprächsführung: 10, vollständigkeit: 15, struktur: 5, plausibilität: 5, kommunikation: 10,
+  },
+  2: {
+    'aktuelle anamnese': 12, allgemeinanamnese: 12, röntgenbefund: 12, therapieplan: 12,
+    grammatik: 18, wortschatz: 10, fachsprache: 14, struktur: 10, 'indirekte rede': 10,
+  },
+  3: {
+    grammatik: 15, wortschatz: 10, fachsprache: 20, flüssigkeit: 5, verständlichkeit: 15,
+    gesprächsführung: 10, struktur: 10, plausibilität: 5, kommunikation: 10,
+  },
+};
+const MIN_WEIGHT = 80; // tanınan kategorilerin ağırlığı bundan azsa puan güvenilir değil
+
+/** Toplam puan: kategorilerin ağırlıklı ortalaması. Kategoriler eksikse null. */
+function scoreReport(kategorien: unknown, part: number): number | null {
+  const seen = new Set<string>();
+  let sum = 0;
+  let weight = 0;
+  for (const k of objs(kategorien, 12)) {
+    const name = str(k.name, 200).replace(/\s*\(.*$/, '').toLowerCase();
+    const key = Object.keys(WEIGHTS[part]).find((w) => name.includes(w));
+    const points = typeof k.punkte === 'string' ? parseFloat(k.punkte) : k.punkte;
+    if (!key || seen.has(key) || typeof points !== 'number' || !Number.isFinite(points)) continue;
+    seen.add(key);
+    sum += num(points) * WEIGHTS[part][key];
+    weight += WEIGHTS[part][key];
+  }
+  return weight >= MIN_WEIGHT ? Math.round(sum / weight) : null;
+}
+
+/** Modelin raporunu sınırlar içinde okur; puanlanamayan raporda null döner. */
 function cleanReport(r: Record<string, unknown>, part: number) {
-  const gesamt = num(r.gesamt);
-  const ergebnis = ['bestanden', 'knapp', 'nicht bestanden'].includes(String(r.ergebnis))
-    ? String(r.ergebnis) : gesamt >= 70 ? 'bestanden' : gesamt >= 60 ? 'knapp' : 'nicht bestanden';
+  const gesamt = scoreReport(r.kategorien, part);
+  if (gesamt === null) {
+    console.error('Rapor puanlanamadı, eksik kategori', part, objs(r.kategorien, 12).map((k) => str(k.name, 40)).join(' | '));
+    return null;
+  }
+  const ergebnis = gesamt >= 70 ? 'bestanden' : gesamt >= 60 ? 'knapp' : 'nicht bestanden';
   return {
     part,
     gesamt,
     ergebnis,
     fazit: str(r.fazit, 1500),
-    kategorien: objs(r.kategorien, 12).map((k) => ({ name: str(k.name, 80), punkte: num(k.punkte), kommentar: str(k.kommentar, 600) })).filter((k) => k.name),
+    kategorien: objs(r.kategorien, 12).map((k) => ({ name: str(k.name, 80), punkte: num(typeof k.punkte === 'string' ? parseFloat(k.punkte) : k.punkte), kommentar: str(k.kommentar, 600) })).filter((k) => k.name),
     fehlend: list(r.fehlend, 30, 300),
     // Eksik noktaların hazır cümleleri (eski raporlarda yok; istemci yokluğunu tolere eder)
     fehlend_so: objs(r.fehlend_so, 15).map((k) => ({ punkt: str(k.punkt, 300), formulierung: str(k.formulierung, 600) })).filter((k) => k.formulierung),
     korrekturen: objs(r.korrekturen, 25).map((k) => ({
       original: str(k.original, 500), korrigiert: str(k.korrigiert, 500), typ: str(k.typ, 40), erklaerung: str(k.erklaerung, 1200), beispiel: str(k.beispiel, 400),
-    })).filter((k) => k.original && k.korrigiert),
+    }))
+      // Konuşmada yazım hatası olmaz; model yine de yazarsa atılır
+      .filter((k) => k.original && k.korrigiert && (part === 2 || k.typ !== 'Rechtschreibung')),
     besser: objs(r.besser, 10).map((k) => ({ statt: str(k.statt, 400), besser: str(k.besser, 400), warum: str(k.warum, 700) })).filter((k) => k.besser),
     staerken: list(r.staerken, 8, 400),
     vokabeln: objs(r.vokabeln, 14).map((k) => ({ de: str(k.de, 120), tr: str(k.tr, 160) })).filter((k) => k.de),
@@ -628,7 +689,8 @@ Deno.serve(async (req) => {
     const deadline = Date.now() + EVAL_TOTAL_MS;
     if (take.provider === 'gpt') {
       const best = await callOpenAI(openaiKey!, system, material, 24000, EVAL_OPENAI_MS);
-      if (best) return reply({ report: { ...cleanReport(best, part), model: EVAL_MODEL, at: Math.floor(Date.now() / 1000) } });
+      const report = best && cleanReport(best, part);
+      if (report) return reply({ report: { ...report, model: EVAL_MODEL, at: Math.floor(Date.now() / 1000) } });
       // GPT cevap vermedi: hak geri verilir, Gemini izni ve hakkı varsa onunla sürer
       await returnEval(admin, take.id);
       take = await takeEval(admin, user.id, true);
@@ -640,10 +702,11 @@ Deno.serve(async (req) => {
       json: true, maxTokens: 24000, temperature: 0.2, timeoutMs: deadline - Date.now(), think: 'medium',
     });
     const raw = r.text ? parseJson(r.text) : null;
-    if (!raw) await returnEval(admin, take.id);
+    const report = raw && cleanReport(raw, part);
+    if (!report) await returnEval(admin, take.id);
     if (!r.text) return fail(r);
-    if (!raw) return reply({ error: 'Yapay zekâ geçerli bir değerlendirme döndürmedi. Tekrar dene.' }, 502);
-    return reply({ report: { ...cleanReport(raw, part), model: r.model ?? MODEL, at: Math.floor(Date.now() / 1000) } });
+    if (!report) return reply({ error: 'Yapay zekâ geçerli bir değerlendirme döndürmedi. Tekrar dene.' }, 502);
+    return reply({ report: { ...report, model: r.model ?? MODEL, at: Math.floor(Date.now() / 1000) } });
   }
 
   if (action === 'muster') {
